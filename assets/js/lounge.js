@@ -1,20 +1,18 @@
 /* The lounge: the latest GitHub Discussions of this repo, collected into data/lounge.json on every deploy
-   and whenever a discussion changes (scripts/build_lounge.py). The home page shows the newest five
-   ([data-lounge="home"]); lounge.html shows them all with a category filter ([data-lounge="page"]).
-   Writing happens on GitHub: each category's button opens a new discussion in it. */
+   and whenever a discussion changes (scripts/build_lounge.py), together with the team's own posts
+   (data/articles.json, shown as 연재 once their date comes). Posts marked "pin" stay on top.
+   The home page shows the pinned posts and the newest few ([data-lounge="home"]); lounge.html shows
+   everything with a board filter ([data-lounge="page"]). Writing happens on GitHub. */
 (() => {
   "use strict";
   const ROOT = new URL("../../", document.currentScript ? document.currentScript.src : location.href).href;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  /* the four boards in the order people meet them; any other category GitHub has comes after */
-  const BOARDS = [
-    { name: "질문", verb: "질문하기", hint: "분석, 실험, 커리어 무엇이든", line: "main" },
-    { name: "공유", verb: "공유하기", hint: "내 글, 좋은 자료와 발표", line: "behavior" },
-    { name: "회고", verb: "회고 쓰기", hint: "프로젝트, 스터디, 이직 후기", line: "ml" },
-    { name: "소식", verb: "소식 알리기", hint: "모집, 행사, 채용", line: "exp" },
-  ];
-  const board = (name) => BOARDS.find((b) => b.name === name);
-  const lineOf = (name) => (board(name) || { line: "ai" }).line;
+  /* the boards in the order people meet them; 연재 is the team's posts, the rest are GitHub Discussions categories */
+  const SERIES = "연재";
+  const BOARDS = ["질문", "공유", "회고", "소식"];
+  const REPO = "CausalInferenceLab/CausalInferenceLab.github.io";
+  const HOME_LATEST = 3;
+  const todayKST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
   function ago(iso) {
     const t = Date.parse(iso);
@@ -27,79 +25,75 @@
     return `${d.getUTCFullYear()}.${d.getUTCMonth() + 1}.${d.getUTCDate()}`;
   }
 
-  function writeUrl(data, cat) {
-    const repo = data.repo || "CausalInferenceLab/CausalInferenceLab.github.io";
-    return cat && cat.slug ? `https://github.com/${repo}/discussions/new?category=${encodeURIComponent(cat.slug)}` : `https://github.com/${repo}/discussions/new/choose`;
+  /* one shape for both kinds of rows */
+  function fromTalk(p) {
+    return {
+      kind: "talk", board: p.category, title: p.title, url: p.url, ext: true, excerpt: p.excerpt,
+      who: p.builder || p.login, avatar: p.avatar, builder: !!p.builder, at: p.at,
+      comments: p.comments || 0, upvotes: p.upvotes || 0, answered: !!p.answered,
+    };
   }
-
-  /* the write buttons: one per board that exists on GitHub, or one plain button before the boards are made */
-  function writeHTML(data, where) {
-    const cats = data.categories || [];
-    const ours = BOARDS.map((b) => ({ b, c: cats.find((c) => c.name === b.name) })).filter((x) => x.c);
-    const ev = (cat) => `data-event="lounge_write" data-event-params='${esc(JSON.stringify({ category: cat, placement: where }))}'`;
-    if (!ours.length) return `<p class="lg-write"><a class="btn" href="${esc(writeUrl(data))}" target="_blank" rel="noopener" ${ev("any")}>글쓰기</a></p>`;
-    return `<ul class="lg-write">${ours.map(({ b, c }) => `<li><a class="lg-w l-${b.line}" href="${esc(writeUrl(data, c))}" target="_blank" rel="noopener" ${ev(b.name)}><b>${esc(b.verb)}</b><span>${esc(b.hint)}</span></a></li>`).join("")}</ul>`;
+  function fromArticle(a, github) {
+    const login = github.get(a.author) || "";
+    return {
+      kind: "series", board: SERIES, sub: a.series || "", slug: a.slug, title: a.title,
+      url: a.url || `article.html#${a.slug}`, ext: !!a.url, excerpt: a.summary || "",
+      who: a.author || "인과추론팀", avatar: login ? `https://avatars.githubusercontent.com/${encodeURIComponent(login)}` : "",
+      builder: !!login, at: `${a.date}T09:00:00+09:00`, pin: !!a.pin,
+    };
   }
+  const newestFirst = (a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0);
+  const ordered = (rows) => [...rows.filter((r) => r.pin).sort(newestFirst), ...rows.filter((r) => !r.pin).sort(newestFirst)];
 
-  function postHTML(p, where) {
-    const badge = p.builder ? '<span class="lg-badge">Builder</span>' : "";
-    const meta = [
-      p.answered ? '<span class="lg-done">답변 채택</span>' : "",
-      p.comments ? `<span>답 ${p.comments}</span>` : (p.category === "질문" ? '<span class="lg-wait">답을 기다려요</span>' : ""),
-      p.upvotes ? `<span>추천 ${p.upvotes}</span>` : "",
-    ].filter(Boolean).join("");
-    return `<li class="lg-post l-${lineOf(p.category)}">
-      <a class="lg-main" href="${esc(p.url)}" target="_blank" rel="noopener" data-event="lounge_open" data-event-params='${esc(JSON.stringify({ category: p.category, placement: where }))}'>
-        <span class="lg-cat">${esc(p.category)}</span>
-        <span class="lg-t">${esc(p.title)}</span>
-        ${p.excerpt ? `<span class="lg-x">${esc(p.excerpt)}</span>` : ""}
-      </a>
-      <p class="lg-meta"><span class="lg-who"><span class="avatar sm" aria-hidden="true">${esc(p.login.slice(0, 1).toUpperCase())}${p.avatar ? `<img src="${esc(`${p.avatar}${p.avatar.includes("?") ? "&" : "?"}s=64`)}" alt="" loading="lazy" data-fallback="1">` : ""}</span>${esc(p.builder || p.login)}${badge}</span><span>${esc(ago(p.at))}</span>${meta}</p>
+  const writeUrl = (data) => `https://github.com/${data.repo || REPO}/discussions/new/choose`;
+  const writeBtn = (data, where) => `<a class="btn lg-btn" href="${esc(writeUrl(data))}" target="_blank" rel="noopener" data-event="lounge_write" data-event-params='${esc(JSON.stringify({ category: "any", placement: where }))}'>글쓰기</a>`;
+
+  function rowHTML(r, where) {
+    const ev = r.kind === "series"
+      ? `data-event="read_post" data-event-params='${esc(JSON.stringify({ post: r.slug, placement: `lounge_${where}` }))}' data-post`
+      : `data-event="lounge_open" data-event-params='${esc(JSON.stringify({ category: r.board, placement: where }))}'`;
+    const pic = r.avatar ? `<img src="${esc(`${r.avatar}${r.avatar.includes("?") ? "&" : "?"}s=64`)}" alt="" loading="lazy" data-fallback="1">` : "";
+    const meta = r.kind === "talk" ? [
+      r.answered ? '<span class="lg-done">답변 채택</span>' : "",
+      r.comments ? `<span>답 ${r.comments}</span>` : (r.board === "질문" ? '<span class="lg-wait">답을 기다려요</span>' : ""),
+      r.upvotes ? `<span>추천 ${r.upvotes}</span>` : "",
+    ].filter(Boolean).join("") : "";
+    return `<li class="lg-r${r.kind === "series" ? " is-ours" : ""}">
+      <p class="lg-src"><span class="avatar sm" aria-hidden="true">${esc(String(r.who).slice(0, 1).toUpperCase())}${pic}</span><span class="lg-by">${esc(r.who)}</span>${r.kind === "talk" && r.builder ? '<span class="lg-badge">Builder</span>' : ""}<span class="lg-where"><b>${esc(r.board)}</b>${r.sub ? `<span class="lg-sub"> › ${esc(r.sub)}</span>` : ""}</span><span>${esc(ago(r.at))}</span>${r.pin ? '<span class="lg-pin">고정</span>' : ""}</p>
+      <a class="lg-h" href="${esc(r.url)}"${r.ext ? ' target="_blank" rel="noopener"' : ""} ${ev}>${esc(r.title)}</a>
+      ${r.excerpt ? `<p class="lg-x">${esc(r.excerpt)}</p>` : ""}
+      ${meta ? `<p class="lg-meta">${meta}</p>` : ""}
     </li>`;
   }
+  const listHTML = (rows, where) => `<ol class="lg-res">${rows.map((r) => rowHTML(r, where)).join("")}</ol>`;
 
-  function emptyHTML(data, where) {
-    return `<div class="lg-empty"><p><b>아직 올라온 글이 없습니다.</b> 첫 질문이나 회고를 올려 주세요. GitHub 계정이면 누구나 쓸 수 있습니다.</p>${writeHTML(data, where)}</div>`;
+  function renderHome(el, data, rows) {
+    const pins = rows.filter((r) => r.pin);
+    const shown = [...pins, ...rows.filter((r) => !r.pin).slice(0, HOME_LATEST)];
+    el.innerHTML = `<div class="lg-head"><p>데이터 실무자가 묻고 나누는 곳입니다. 인과추론팀의 연재도 여기에 올라옵니다.</p>${writeBtn(data, "home")}</div>
+      ${shown.length ? listHTML(shown, "home") : '<p class="lg-none">아직 올라온 글이 없습니다. 첫 질문을 올려 주세요.</p>'}
+      <p class="lg-more"><a href="lounge.html" data-event="lounge_more" data-event-params='{"placement":"home"}'>라운지 전체 보기<span aria-hidden="true"> →</span></a></p>`;
   }
 
-  function renderHome(el, data) {
-    const posts = (data.posts || []).slice(0, 5);
-    const waiting = (data.posts || []).filter((p) => p.category === "질문" && !p.comments && !p.answered).slice(0, 3);
-    const wait = waiting.length ? `<div class="lg-waiting"><p class="lg-wk">답을 기다리는 질문 ${waiting.length}개</p><ul>${waiting.map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener" data-event="lounge_open" data-event-params='${esc(JSON.stringify({ category: p.category, placement: "home_waiting" }))}'>${esc(p.title)}</a><span>${esc(p.builder || p.login)} · ${esc(ago(p.at))}</span></li>`).join("")}</ul></div>` : "";
-    el.innerHTML = posts.length
-      ? `${writeHTML(data, "home")}${wait}<ol class="lg-list">${posts.map((p) => postHTML(p, "home")).join("")}</ol>
-         <p class="lg-more"><a href="lounge.html" data-event="lounge_more" data-event-params='{"placement":"home"}'>라운지 전체 보기<span aria-hidden="true"> →</span></a></p>`
-      : emptyHTML(data, "home");
-  }
-
-  function renderPage(el, data) {
-    const posts = data.posts || [];
-    const cats = BOARDS.filter((b) => (data.categories || []).some((c) => c.name === b.name) || posts.some((p) => p.category === b.name));
+  function renderPage(el, data, rows) {
+    const boards = [SERIES, ...BOARDS.filter((b) => (data.categories || []).some((c) => c.name === b) || rows.some((r) => r.board === b))];
     const params = new URLSearchParams(location.search);
-    let pick = cats.some((b) => b.name === params.get("c")) ? params.get("c") : "";
-    let sort = params.get("sort") === "hot" ? "hot" : "new";
+    let pick = boards.includes(params.get("c")) ? params.get("c") : "";
     const draw = () => {
-      const shown = posts.filter((p) => !pick || p.category === pick)
-        .sort((a, b) => (sort === "hot" ? (b.comments + b.upvotes) - (a.comments + a.upvotes) : 0) || (a.at < b.at ? 1 : -1));
-      const count = (name) => posts.filter((p) => !name || p.category === name).length;
-      const tab = (name, label) => `<button type="button" class="chip${pick === name ? " on" : ""}" aria-pressed="${pick === name}" data-lg-cat="${esc(name)}">${esc(label)}<span class="lg-n">${count(name)}</span></button>`;
-      el.innerHTML = `${writeHTML(data, "lounge")}
-        <div class="lg-tools">
-          <div class="lg-tabs" role="group" aria-label="게시판">${tab("", "전체")}${cats.map((b) => tab(b.name, b.name)).join("")}</div>
-          <div class="lg-sort" role="group" aria-label="정렬"><button type="button" class="chip${sort === "new" ? " on" : ""}" aria-pressed="${sort === "new"}" data-lg-sort="new">최신순</button><button type="button" class="chip${sort === "hot" ? " on" : ""}" aria-pressed="${sort === "hot"}" data-lg-sort="hot">반응순</button></div>
-        </div>
-        ${shown.length ? `<ol class="lg-list lg-grid">${shown.map((p) => postHTML(p, "lounge")).join("")}</ol>` : `<p class="lg-none">${pick ? `${esc(pick)} 게시판에 아직 글이 없습니다.` : "아직 올라온 글이 없습니다."}</p>`}
-        <p class="lg-more"><a href="https://github.com/${esc(data.repo || "CausalInferenceLab/CausalInferenceLab.github.io")}/discussions" target="_blank" rel="noopener">GitHub에서 모든 글 보기<span aria-hidden="true"> ↗</span></a></p>`;
+      const shown = rows.filter((r) => !pick || r.board === pick);
+      const f = (name, label) => `<button type="button" class="lg-f" aria-pressed="${pick === name}" data-lg-cat="${esc(name)}">${esc(label)}</button>`;
+      el.innerHTML = `<div class="lg-bar"><div class="lg-fs" role="group" aria-label="게시판">${f("", "전체")}${boards.map((b) => f(b, b)).join("")}</div>${writeBtn(data, "lounge")}</div>
+        ${shown.length ? listHTML(shown, "lounge") : `<p class="lg-none">${esc(pick)} 게시판에 아직 글이 없습니다.</p>`}
+        <p class="lg-more"><a href="https://github.com/${esc(data.repo || REPO)}/discussions" target="_blank" rel="noopener">GitHub에서 토론 모두 보기<span aria-hidden="true"> ↗</span></a></p>`;
     };
     el.addEventListener("click", (e) => {
-      const c = e.target.closest("[data-lg-cat]"), s = e.target.closest("[data-lg-sort]");
-      if (!c && !s) return;
-      if (c) { pick = c.dataset.lgCat; window.hubTrack && window.hubTrack("lounge_filter", { category: pick || "all" }); }
-      if (s) sort = s.dataset.lgSort;
+      const c = e.target.closest("[data-lg-cat]");
+      if (!c) return;
+      pick = c.dataset.lgCat;
+      window.hubTrack && window.hubTrack("lounge_filter", { category: pick || "all" });
       const q = new URLSearchParams(location.search);
       if (pick) q.set("c", pick); else q.delete("c");
-      if (sort === "hot") q.set("sort", "hot"); else q.delete("sort");
-      history.replaceState(null, "", `${location.pathname}${q.toString() ? `?${q}` : ""}`);
+      history.replaceState(null, "", `${location.pathname}${q.toString() ? `?${q}` : ""}${location.hash}`);
       draw();
     });
     draw();
@@ -125,11 +119,11 @@
       groups.push({ key, n: 1, first: x });
     });
     if (!groups.length) { el.innerHTML = '<p class="lg-none">최근 소식이 아직 없습니다.</p>'; return; }
-    el.innerHTML = `<ol class="lg-list rn-list">${groups.slice(0, 12).map(({ n, first: x }) => {
+    el.innerHTML = `<ol class="lg-res rn-list">${groups.slice(0, 12).map(({ n, first: x }) => {
       const who = names.get(x.login.toLowerCase()) || x.login;
       const url = x.url && /^https:\/\/github\.com\//.test(x.url) ? x.url : `https://github.com/CausalInferenceLab/${encodeURIComponent(x.repo)}`;
       const line = x.kind === "star" ? `${esc(who)}님이 <b>${esc(x.repo)}</b>에 ${KIND.star(n)}` : `${esc(who)}님이 <b>${esc(x.repo)}</b>에 ${KIND[x.kind](n)}`;
-      return `<li class="lg-post rn-${esc(x.kind)}"><a class="rn-main" href="${esc(url)}" target="_blank" rel="noopener" data-event="repo_news_open" data-event-params='${esc(JSON.stringify({ repo: x.repo, kind: x.kind }))}'>
+      return `<li class="lg-r rn-${esc(x.kind)}"><a class="rn-main" href="${esc(url)}" target="_blank" rel="noopener" data-event="repo_news_open" data-event-params='${esc(JSON.stringify({ repo: x.repo, kind: x.kind }))}'>
         <span class="avatar sm" aria-hidden="true">${esc(who.slice(0, 1).toUpperCase())}<img src="https://github.com/${esc(encodeURIComponent(x.login))}.png?size=64" alt="" loading="lazy" data-fallback="1"></span>
         <span class="rn-tx"><span class="rn-t">${line}</span>${x.title ? `<span class="rn-x">${esc(x.title)}${n > 1 ? ` 외 ${n - 1}개` : ""}</span>` : ""}</span><span class="rn-at">${esc(ago(x.at))}</span></a></li>`;
     }).join("")}</ol><p class="lg-more"><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub에서 팀 레포 보기<span aria-hidden="true"> ↗</span></a></p>`;
@@ -183,11 +177,19 @@
 
   async function start() {
     wireTabs();
+    const rules = document.getElementById("rules");
+    if (rules && location.hash === "#rules") rules.open = true;
     const boxes = [...document.querySelectorAll("[data-lounge]")];
     if (!boxes.length) return;
-    let data = { posts: [], categories: [] };
-    try { const r = await fetch(`${ROOT}data/lounge.json`, { cache: "no-cache" }); if (r.ok) data = await r.json(); } catch (e) { /* the empty lounge still offers the write button */ }
-    boxes.forEach((el) => (el.dataset.lounge === "page" ? renderPage(el, data) : renderHome(el, data)));
+    const get = (f, empty) => fetch(`${ROOT}data/${f}`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
+    const [data, articles, people] = await Promise.all([get("lounge.json", { posts: [], categories: [] }), get("articles.json", []), get("builders.json", [])]);
+    const github = new Map((Array.isArray(people) ? people : []).filter((p) => p.github).map((p) => [p.name, p.github]));
+    const today = todayKST();
+    const rows = ordered([
+      ...(data.posts || []).map(fromTalk),
+      ...(Array.isArray(articles) ? articles : []).filter((a) => a && a.title && a.date && String(a.date) <= today).map((a) => fromArticle(a, github)),
+    ]);
+    boxes.forEach((el) => (el.dataset.lounge === "page" ? renderPage(el, data, rows) : renderHome(el, data, rows)));
     const n = document.getElementById("n-lounge");
     if (n && (data.posts || []).length) n.textContent = String(data.posts.length);
   }
