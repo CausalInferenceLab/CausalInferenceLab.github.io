@@ -42,19 +42,20 @@
     <g fill="none" stroke="url(#hp-g)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path class="hp-k1" d="M283 579 L258 607 L291 639"/><path class="hp-k2" d="M322 574 L306 656"/><path class="hp-k3" d="M351 589 L384 622 L353 655"/></g>
     <rect class="hp-caret" x="402" y="596" width="11" height="58" rx="4" fill="#8be6c4"/></svg>`;
 
-  let data = null, terms = [], defs = {}, events = [], posts = [], loading = null, root, panel, log, input, opener;
+  let data = null, terms = [], defs = {}, events = [], posts = [], things = [], loading = null, root, panel, log, input, opener;
   /* what Pseudo remembers within one conversation, so "더 보여 주세요" or "영상은요?" make sense */
   const mem = { topic: null, shown: 0, term: null };
 
   function load() {
     if (!loading) {
       const get = (p) => fetch(p).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-      loading = Promise.all([get("data/topics.json"), get("data/glossary.json"), get("data/pseudo.json"), get("data/events.json"), get("data/articles.json")]).then(([t, g, ps, ev, ar]) => {
+      loading = Promise.all([get("data/topics.json"), get("data/glossary.json"), get("data/pseudo.json"), get("data/events.json"), get("data/articles.json"), get("data/starts.json"), get("data/featured.json"), get("data/map.json")]).then(([t, g, ps, ev, ar, st, ft, mp]) => {
         data = t && Array.isArray(t.topics) ? t : { topics: [] };
         terms = g && Array.isArray(g.sections) ? g.sections.flatMap((s) => s.terms || []).filter((x) => x && x.ko && /^term-/.test(x.id || "")) : [];
         defs = (ps && ps.defs) || {};
         events = Array.isArray(ev) ? ev : [];
         posts = Array.isArray(ar) ? ar : [];
+        things = siteThings(Array.isArray(st) ? st : [], Array.isArray(ft) ? ft : [], (mp && mp.paid) || []);
       });
     }
     return loading;
@@ -78,7 +79,8 @@
     }
     return diff + (a.length - i) + (b.length - j) <= 1;
   }
-  /* every glossary term the question names, longest first, without overlaps */
+  /* every glossary term the question names, longest first, without overlaps; termHit is how long the best match was */
+  let termHit = 0;
   function findTerms(q) {
     const nq = norm(q), lq = String(q).toLowerCase(), toks = lq.match(/[a-z][a-z0-9-]{3,}/g) || [];
     const hits = [];
@@ -96,20 +98,30 @@
       if (s) hits.push({ x, s, at });
     });
     hits.sort((a, b) => b.s - a.s);
+    termHit = hits.length ? hits[0].at.length : 0;
     const out = [];
     hits.forEach((h) => { if (!out.some((o) => o.at.includes(h.at) || h.at.includes(o.at))) out.push(h); });
     return out.slice(0, 3).map((h) => h.x);
   }
+  /* the question without its asking tail: "합성통제가 뭐예요" → "합성통제" */
+  const core = (q) => norm(String(q).replace(/\s*(이|가|은|는|을|를|이란|란)?\s*(뭐|무엇|뭔|뭘|무슨|어떻게|알려|설명|궁금|처음|자료|공부).*$/, ""));
+  /* topicHit: the longest single name or key that matched, so a longer topic name can beat a shorter term */
+  let topicHit = 0;
   function findTopic(q) {
-    const nq = norm(q), lq = String(q).toLowerCase();
+    const nq = norm(q), lq = String(q).toLowerCase(), cq = core(q);
     let best = null, score = 0;
+    topicHit = 0;
     (data.topics || []).forEach((t) => {
-      let s = 0;
+      let s = 0, one = 0;
       [t.name, ...(t.keys || [])].forEach((k) => {
-        if (/[가-힣]/.test(k)) { const n = norm(k); if (n.length >= 2 && nq.includes(n)) s += n.length; }
-        else if (k.length >= 2 && word(k, lq)) s += k.length + 1;
+        if (/[가-힣]/.test(k)) {
+          const n = norm(k);
+          if (n.length >= 2 && nq.includes(n)) { s += n.length; one = Math.max(one, n.length); }
+          /* a shortened name: "회귀불연속" for 회귀 불연속 설계, "합성통제" for 합성통제법 */
+          else if (cq.length >= 4 && /^[가-힣]+$/.test(cq) && n.includes(cq)) { s += cq.length - 0.5; one = Math.max(one, cq.length); }
+        } else if (k.length >= 2 && word(k, lq)) { s += k.length + 1; one = Math.max(one, k.length); }
       });
-      if (s > score) { best = t; score = s; }
+      if (s > score) { best = t; score = s; topicHit = one; }
     });
     return best;
   }
@@ -120,6 +132,7 @@
   const SYN = [
     [/통계(를|가|는)?\s*(잘\s*)?(몰라|모르|약해|기초)|통계\s*기초/, "topic:stats"],
     [/실험\s*설계|실험을?\s*(어떻게|설계)/, "topic:ab-basics"],
+    [/^\s*(온라인\s*)?(통제\s*)?실험(이|은|이란)?\s*(뭐.*|무엇.*)?$/, "topic:ab-basics"],
     [/머신\s*러닝|machine learning|\bml\b/i, "topic:hte"],
     [/p\s*-?\s*hacking|피\s*해킹/i, "term:term-다중-검정-거짓-발견률-FDR"],
     [/업리프트|uplift/i, "term:term-업리프트-모델링"],
@@ -172,7 +185,8 @@
     broken: /(깨지면|위반|안 맞으면|만족 안|성립 안|틀리면)/,
     book: /(책|도서|교재)/,
     predict: /(예측|forecast|predict)/i,
-    effect: /(효과|영향|성과|임팩트)/
+    effect: /(효과|영향|성과|임팩트)/,
+    noexp: /실험.{0,8}(못|안\s*되|없이|불가|어렵|힘들)|관측\s*데이터/
   };
   const KINDS = ["video", "read", "code", "slides", "case", "post"];
   function wantKind(q) { return INTENT.video.test(q) ? "video" : INTENT.code.test(q) ? "code" : INTENT.slides.test(q) ? "slides" : null; }
@@ -323,12 +337,43 @@
 
 
 
+  /* what the hub itself holds besides topics and terms: the main materials, the open-source projects, the book and lecture */
+  const THING_KEYS = {
+    webbook: /웹\s*북|web\s*book|brave|브레이브/i, youtube: /입문\s*영상|causal\s*studio|코절\s*스튜디오/i, awesome: /awesome|어썸/i,
+    marketing_science: /marketing\s*science|마케팅\s*사이언스/i, Lang2SQL: /lang\s*2\s*sql|text.?to.?sql|랭투/i,
+    "policy-effect-analytics-agent": /정책\s*효과\s*분석|policy.?effect/i, ccwr: /(^|[^a-z])ccwr($|[^a-z])/i
+  };
+  const OSS = /에이전트|agent|오픈\s*소스|open\s*source/i, PAID = /실무로\s*통하는|종이\s*책|번역서|한빛|hanbit|유료\s*강의|온라인\s*강의|인강|사고력\s*강화|ai\s*인과추론\s*실무/i;
+  function siteThings(starts, featured, paid) {
+    const out = [];
+    starts.forEach((f) => { if (THING_KEYS[f.target]) out.push({ id: f.target, re: THING_KEYS[f.target], title: f.title, desc: f.desc, url: f.url, note: "주요 자료" }); });
+    featured.forEach((f) => { if (f.url) out.push({ id: f.repo, re: THING_KEYS[f.repo] || null, oss: true, title: f.short || f.title, desc: f.desc, url: f.url, note: f.tag || "오픈소스" }); });
+    paid.forEach((p) => { const l = (p.links || [])[0]; if (l) out.push({ id: p.id, paid: true, title: p.title, url: l.url, note: `${p.type} · 한빛미디어` }); });
+    return out;
+  }
+  function siteAnswer(q) {
+    const one = things.find((x) => x.re && x.re.test(q));
+    if (one) return { text: one.oss ? `${one.title}${topicMark(one.title)} ${one.desc}${end(one.desc)}.` : `팀의 주요 자료 ‘${one.title}’${end(one.title)}. ${String(one.desc).replace(/\s*·\s*/g, ", ")}${end(one.desc)}.`, links: [{ title: one.title, url: one.url, note: one.note }], chips: one.oss ? ["다른 오픈소스도 있어요?"] : ["처음인데 뭐부터 볼까요?"], matched: `site:${one.id}` };
+    if (PAID.test(q)) {
+      const paid = things.filter((x) => x.paid), book = things.find((x) => x.id === "webbook");
+      if (paid.length) return { text: "『실무로 통하는 인과추론 with 파이썬』은 팀이 옮긴 책이고, 이 책으로 만든 강의도 있어요. 둘 다 한빛미디어에서 볼 수 있어요. 무료로 먼저 보려면 웹북부터 보세요.", links: [...paid, ...(book ? [book] : [])].slice(0, 3).map((x) => ({ title: x.title, url: x.url, note: x.note })), chips: ["처음인데 뭐부터 볼까요?"], matched: "site:paid" };
+    }
+    if (OSS.test(q)) {
+      const oss = things.filter((x) => x.oss);
+      if (oss.length) return { text: "팀이 함께 만들고 있는 오픈소스예요. 이슈 하나, PR 하나로 같이 할 수 있어요.", links: oss.slice(0, 3).map((x) => ({ title: x.title, url: x.url, note: x.note })), chips: ["같이 하고 싶어요"], matched: "site:oss" };
+    }
+    return null;
+  }
+
   function answer(q) {
     const syn = synonym(q);
-    const terms_ = findTerms(q), term = syn.term || terms_[0];
+    const terms_ = findTerms(q), term0 = syn.term || terms_[0];
     const kind = wantKind(q), easy = INTENT.easy.test(q);
     const ctx = INTENT.here.test(q) ? pageTopic() : null;
-    const topic0 = syn.topic || findTopic(q) || ctx;
+    const found = findTopic(q);
+    /* "회귀불연속" names the topic 회귀 불연속 설계, not the term 회귀: the longer match wins */
+    const term = !syn.term && term0 && found && topicHit > termHit + 1 ? null : term0;
+    const topic0 = syn.topic || found || ctx;
     const nothingElse = !term && !topic0;
     /* small talk first: Pseudo answers like a person, then offers a way back to the materials */
     if (INTENT.who.test(q)) return { text: "저는 Pseudo예요! 가짜연구소 인과추론팀 자료실을 지키고 있어요. 공부하고 싶은 주제나 낯선 말을 알려 주면 팀이 만든 자료 중에서 딱 맞는 걸 골라 드려요. 행사 소식이나 같이 하는 방법도 물어봐 주세요.", links: [], chips: SUGGEST[page], matched: "who" };
@@ -342,6 +387,12 @@
     if (INTENT.join.test(q) && !term) return joinAnswer(q);
     if (INTENT.glossary.test(q) && !term) return { text: `용어집에 ${terms.length}개가 있어요. 한국어로도, 영어로도 찾을 수 있어요.`, links: [{ title: "용어집 열기", url: "library.html?view=glossary", note: "자료실" }], chips: ["SRM이 뭐예요?", "교란 요인이 뭐예요?"], matched: "glossary" };
 
+    /* a material, a project, the book or the lecture named outright */
+    if (!INTENT.join.test(q)) { const site = siteAnswer(q); if (site && !(term && /^site:(oss|paid)$/.test(site.matched) && !PAID.test(q))) return site; }
+    if (INTENT.noexp.test(q) && !term) {
+      const ts = ["did", "synthetic", "propensity"].map(topicById).filter(Boolean);
+      if (ts.length) return { text: "실험을 못 돌릴 때는 이미 쌓인 관측 데이터로 추정해요. 변화 전후가 있으면 이중차분법, 비교할 대상이 하나뿐이면 통제집단합성법, 비슷한 사람끼리 견줄 수 있으면 매칭과 성향점수를 써요.", links: ts.map(allLink), chips: ["이중차분법이 뭐예요?", "성향점수가 뭐예요?"], matched: "noexp" };
+    }
     /* books: the free web book and the book the team translated */
     if (INTENT.book.test(q) && !findTopic(q)) return { text: "무료로 보려면 Brave & True 웹북이 좋아요. 원서 25장을 다 옮겨 뒀어요. 종이책으로는 팀이 옮긴 『실무로 통하는 인과추론 with 파이썬』이 있고, 장마다 예제 코드도 있어요.", links: [{ title: "Brave & True 웹북", url: BOOK, note: "무료 · 25장 + 부록" }, { title: "실무로 통하는 인과추론 with 파이썬", url: "https://www.hanbit.co.kr/store/books/look.php?p_code=B6208936856", note: "한빛미디어 · 인과추론팀 옮김" }, { title: "책 예제 코드", url: "https://github.com/CausalInferenceLab/causal-inference-in-python-code", note: "장별 노트북" }], chips: ["처음인데 뭐부터 볼까요?", "영상으로 볼래요"], matched: "book" };
     /* prediction is a different question; say so kindly and point to where the book compares them */
@@ -422,6 +473,8 @@
       const text = ctx && topic0 === ctx ? `지금 보고 있는 ‘${topic0.name}’에서는 이것부터 보면 좋아요.` : kind && !items.length ? `‘${topic0.name}’에는 ${KIND[kind]} 자료가 아직 없어서, 대신 이걸 골라 왔어요.` : `그거라면 ‘${topic0.name}’ 쪽 자료가 딱이에요. 먼저 볼 만한 걸 골라 왔어요.`;
       return { text, links: [...(items.length ? items : pick(topic0)).map(linkOf), allLink(topic0)].slice(0, 3), chips: nextFor(topic0, { kind, shown: 2 }), matched: `topic:${topic0.id}` };
     }
+    /* nothing to read yet: a lone mark or a few stray letters */
+    if (!/[가-힣]{2,}|[a-z]{3,}/i.test(q)) return { text: "무엇이 궁금한지 조금만 더 적어 주세요. 주제 이름이나 낯선 용어 하나면 충분해요.", links: [], chips: SUGGEST[page], matched: "unclear" };
     return { text: "음, 제 자료실엔 딱 맞는 게 아직 없네요. 미안해요! 다르게 물어봐 주거나, 아래에서 Claude한테 같이 물어봐요.", links: [], chips: SUGGEST[page], matched: "none" };
   }
 
@@ -705,6 +758,7 @@
       const mine = ++turn;
       box.value = q;
       out.hidden = false;
+      form.parentElement.classList.add("asked");
       out.innerHTML = `<div class="pa-card"><p class="pa-said"><span class="hp-dots" aria-label="찾아보는 중이에요"><i></i><i></i><i></i></span></p></div>`;
       const lounge = window.hubSuggest && window.hubSuggest.askUrl ? window.hubSuggest.askUrl(q.slice(0, 120)).catch(() => NEW_POST) : Promise.resolve(NEW_POST);
       const [, , askUrl] = await Promise.all([load(), new Promise((r) => setTimeout(r, reduced() ? 0 : 350)), lounge]);
@@ -722,17 +776,25 @@
           <a class="pa-claude" href="https://claude.ai/new?q=${encodeURIComponent(p)}" target="_blank" rel="noopener" ${ev("helper_handoff", { target: "claude", matched: a.matched, page })}>Claude랑 더 이야기하기<span aria-hidden="true"> ↗</span></a></p>
       </div>`;
       const card = out.firstElementChild;
+      /* on a phone the answer would open below the fold: bring the box to the top and put the keyboard away */
+      if (matchMedia("(pointer: coarse)").matches) box.blur();
+      const r = card.getBoundingClientRect();
+      if (r.top > innerHeight * 0.4 || r.bottom > innerHeight) {
+        const hdr = document.querySelector(".site-header");
+        scrollTo({ top: scrollY + form.getBoundingClientRect().top - (hdr ? hdr.getBoundingClientRect().height : 0) - 12, behavior: reduced() ? "auto" : "smooth" });
+      }
       card.classList.add("typing-now");
       await typeOut(card.querySelector(".pa-said"), text);
       card.classList.remove("typing-now");
       track("helper_ask", { source: `hero_${source}`, answer: String(a.matched).split(":")[0], matched: a.matched, links: a.links.length, page });
     };
     form.addEventListener("submit", (e) => { e.preventDefault(); askHere(box.value, "typed"); });
+    /* while the question box is on screen, the corner mascot steps aside: it would say the same thing twice */
+    if ("IntersectionObserver" in window) new IntersectionObserver((en) => root && root.classList.toggle("near-box", en[0].isIntersecting), { threshold: 0.6 }).observe(form);
     document.addEventListener("click", (e) => {
       const b = e.target.closest("[data-pseudo-ask]");
       if (!b) return;
       askHere(b.dataset.pseudoAsk, b.closest(".pa-next") ? "chip" : "suggest");
-      if (!b.closest(".pa")) out.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
     });
   }
 

@@ -1969,7 +1969,8 @@
     /* a search from the hero or the topics section goes to the library page, which records the words it searched */
     document.addEventListener("submit", (e) => {
       const f = e.target.closest(".hero-search, .tp-search");
-      if (f) track("start_click", { target: "library_search", placement: f.classList.contains("hero-search") ? "hero" : "topics" });
+      /* the hub's question box is answered by Pseudo in place (helper.js sends helper_ask) */
+      if (f && !f.matches("[data-pseudo-form]")) track("start_click", { target: "library_search", placement: f.classList.contains("hero-search") ? "hero" : "topics" });
     });
     document.addEventListener("click", (e) => {
       const fa = e.target.closest("#featured a");
