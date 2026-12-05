@@ -3302,3 +3302,11 @@ a.cont-chip { text-decoration: none; }
 .hp.near-box:not(.open) .hp-say { display: none; }
 /* on a phone, once Pseudo has answered, the starter questions make room for the answer and its own follow-ups */
 @media (max-width: 640px) { .asked > .hs-pop button { display: none; } .asked > .pa { margin-top: 12px; } }
+/* Pseudo's greeting above the question box: the space is always there, so nothing jumps when it speaks */
+.hs-hello { display: flex; width: 100%; max-width: 720px; min-height: 38px; margin: 16px 0 -6px; opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease; }
+.hs-hello.on { opacity: 1; transform: none; }
+.hs-hello .ph-t { position: relative; padding: 8px 14px; border-radius: 14px; background: #fff; color: #1E2160; font-size: 14.5px; font-weight: 600; line-height: 1.5; text-align: left; }
+.hs-hello .ph-t::after { content: ""; position: absolute; left: 24px; bottom: -5px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { .hs-hello { transition: none; } }
+@media (max-width: 860px) { .hero .banner-main > .hs-hello { order: 1; } }
+@media (max-width: 640px) { .hs-hello { min-height: 56px; align-items: flex-end; } .hs-hello .ph-t { font-size: 13.5px; padding: 7px 12px; } }
