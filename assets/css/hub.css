@@ -3212,29 +3212,22 @@ a.cont-chip { text-decoration: none; }
 .st-main .d { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .st-card .gh { margin-right: 12px; padding: 5px 9px; border-radius: 999px; background: var(--surface-2); text-decoration: none; }
 .st-card .gh:hover { color: var(--ink); }
-.st-main:focus-visible, .st-card .gh:focus-visible, .hb-main:focus-visible, .hb-goto:focus-visible, .os-grid a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
-/* the book and the lecture with Hanbit Media: set apart from the free materials */
-.hb { margin-top: 16px; padding: 20px 22px 22px; border-radius: 20px; background: color-mix(in srgb, #FFD43B 15%, var(--surface)); border: 1.5px solid color-mix(in srgb, #FFD43B 62%, var(--rule)); }
-.hb-k { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 14px; }
-.hb-mark { padding: 3px 10px; border-radius: 7px; background: #1E2160; color: #FFD43B; font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
-.hb-k b { font-family: var(--f-display); font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
-.hb-s { font-size: 14px; color: var(--muted); }
+.st-main:focus-visible, .st-card .gh:focus-visible, .hb-main:focus-visible, .os-grid a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+/* the book and the lecture with Hanbit Media: the same quiet cards as the rest, with a small mark */
+.hb { margin-top: 28px; }
+.hb-mark { align-self: center; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .hb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.hb-card { display: flex; flex-direction: column; min-width: 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); }
+.hb-card { min-width: 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); }
 .hb-card:hover { border-color: var(--ink); }
-.hb-main { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 16px; border-radius: 16px 16px 0 0; color: var(--ink); text-decoration: none; }
-.hb-img { object-fit: cover; border-radius: 4px; box-shadow: 0 4px 12px rgba(20, 22, 43, .22); }
-.hb-img.book { width: 62px; height: 82px; }
-.hb-img.wide { width: 118px; height: 70px; border-radius: 8px; object-position: 70% 30%; }
-.hb-text { display: grid; justify-items: start; gap: 3px; min-width: 0; }
-.hb-type { padding: 1px 8px; border-radius: 6px; background: var(--surface-2); font-size: 12px; font-weight: 800; }
+.hb-main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; height: 100%; padding: 12px 16px; border-radius: 16px; color: var(--ink); text-decoration: none; }
+.hb-img { object-fit: cover; border-radius: 3px; box-shadow: 0 2px 6px rgba(20, 22, 43, .18); }
+.hb-img.book { width: 36px; height: 48px; }
+.hb-img.wide { width: 72px; height: 44px; border-radius: 6px; object-position: 70% 30%; }
+.hb-text { display: grid; gap: 3px; min-width: 0; }
 .hb-text b { font-size: 16px; font-weight: 800; line-height: 1.4; letter-spacing: -.01em; }
-.hb-who { font-size: 13px; color: var(--muted); }
-.hb-go { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--accent); }
-.hb-go svg { width: 13px; height: 13px; }
-.hb-main:hover .hb-go { text-decoration: underline; text-underline-offset: 3px; }
-.hb-goto { padding: 10px 16px; border: 0; border-top: 1px solid var(--rule); border-radius: 0 0 16px 16px; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--muted); text-align: left; cursor: pointer; }
-.hb-goto:hover { color: var(--ink); }
+.hb-who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13.5px; color: var(--muted); }
+.hb-type { padding: 0 7px; border-radius: 6px; background: var(--surface-2); font-size: 12px; font-weight: 800; color: var(--ink); }
+.hb-out { width: 14px; height: 14px; color: var(--muted); }
 /* the team's open-source projects */
 .os { margin-top: 28px; }
 .os-k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
@@ -3257,10 +3250,10 @@ a.cont-chip { text-decoration: none; }
 @media (max-width: 640px) {
   .st-grid, .os-grid, .hb-list { grid-template-columns: minmax(0, 1fr); }
   .st-main { padding: 13px 6px 13px 14px; }
-  .hb { padding: 16px 14px 14px; }
   .pa-card { padding: 16px; }
-  .hb-main { gap: 12px; padding: 14px; }
-  .hb-img.wide { width: 92px; height: 56px; }
+  .hb-main { gap: 12px; padding: 12px 14px; }
   .pa-foot > span { flex-basis: 100%; }
 }
 @media (max-width: 860px) { .hero .banner-main > .pa { order: 2; } }
+.about-page { padding-top: 40px; }
+.about-page .lib-head { margin-bottom: 8px; }

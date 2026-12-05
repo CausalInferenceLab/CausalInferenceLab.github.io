@@ -235,13 +235,13 @@
       if (p) {
         const recap = p.recap && p.recap.url ? { title: p.recap.label || "후기 보기", url: p.recap.url, note: evName(p) } : null;
         return { text: `${md(p.date)} ${evName(p)}${subj(evName(p))} 끝났어요.${p.participants ? ` ${p.participants}명이 함께했어요.` : ""} ${recap ? "후기가 올라와 있어요." : "후기와 사진은 곧 허브의 행사 카드에 올라와요."} 다음 포럼이 정해지면 허브 첫 화면과 제가 먼저 알려 드릴게요.`,
-          links: [recap, { title: "허브에서 행사 보기", url: "./#events", note: "지난 Data Forum" }].filter(Boolean), chips: ["같이 하고 싶어요"], matched: "event_after" };
+          links: [recap, { title: "허브에서 행사 보기", url: "about.html#events", note: "지난 Data Forum" }].filter(Boolean), chips: ["같이 하고 싶어요"], matched: "event_after" };
       }
-      return { text: "지금 잡힌 다음 행사는 아직 없어요. 정해지면 허브 첫 화면에 바로 올라와요!", links: [{ title: "지난 행사 보기", url: "./#events", note: "Data Forum" }], chips: [], matched: "event" };
+      return { text: "지금 잡힌 다음 행사는 아직 없어요. 정해지면 허브 첫 화면에 바로 올라와요!", links: [{ title: "지난 행사 보기", url: "about.html#events", note: "Data Forum" }], chips: [], matched: "event" };
     }
     const name = evName(e), open = signupOpen(e), talks = talksOf(e), start = e.time ? e.time.split("–")[0] : "";
     const evPage = e.link && { title: `${name} 행사 페이지`, url: e.link, note: open ? "참가 신청" : "행사 안내" };
-    const hub = { title: "허브에서 행사 보기", url: "./#events", note: "타임테이블 · 캘린더 · 지도" };
+    const hub = { title: "허브에서 행사 보기", url: "about.html#events", note: "타임테이블 · 캘린더 · 지도" };
     /* once signup has closed there is nothing to sign up for, so that chip goes */
     const signupChip = !open ? null : e.code ? "추천 코드가 뭐예요?" : "신청은 어떻게 해요?";
     if (/(누가|발표|연사|타임테이블|프로그램|세션)/.test(q) && talks.length) {

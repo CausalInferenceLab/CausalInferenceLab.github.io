@@ -28,7 +28,7 @@
 - 13:30–17:30, 한빛미디어 리더스홀 (서울 서대문구 연희로2길 62 한빛빌딩 B동 1층)
 - 신청 10.31(토)–11.15(일), 참가비 무료
 - Keynote, 세미나 세 편, 패널토크, 네트워킹. 인과추론팀 Builder 추천 코드로 신청할 수 있습니다.
-- [행사 페이지에서 신청](https://pseudo-lab.com/events/a1f10b8a-e898-47f1-86bb-0ba90bc8cc0e) · [포스터와 타임테이블은 허브 행사 섹션](https://causalinferencelab.github.io/#events)
+- [행사 페이지에서 신청](https://pseudo-lab.com/events/a1f10b8a-e898-47f1-86bb-0ba90bc8cc0e) · [포스터와 타임테이블은 허브 행사 섹션](https://causalinferencelab.github.io/about.html#events)
 
 ## 커리큘럼: Level 0–4
 
@@ -96,7 +96,7 @@ The Causal Inference Hub is the home of the Pseudo-Lab Causal Inference Team (�
 
 | 폴더·파일 | 들어 있는 것 |
 | --- | --- |
-| `index.html`, `library.html`, `lounge.html`, `article.html`, `game.html`, `lab.html` | 허브, 자료실, 새 소식과 라운지, 연재 글, 게임, 실험실 페이지 |
+| `index.html`, `about.html`, `library.html`, `lounge.html`, `article.html`, `game.html`, `lab.html` | 허브, 팀 소개(Builder와 행사), 자료실, 새 소식과 라운지, 연재 글, 게임, 실험실 페이지 |
 | `data/` | 레포, 커리큘럼, 레벨 진단, 행사, Builder 정보. 내용을 바꿀 때는 대부분 여기만 고칩니다 |
 | `articles/` | 연재 글 원고(Markdown) |
 | `assets/` | 스타일, 스크립트, 이미지 |

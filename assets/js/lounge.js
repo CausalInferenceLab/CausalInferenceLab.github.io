@@ -136,7 +136,10 @@
 
   /* old links to the tabs this page once had land on the section that holds them now */
   const MOVED = { "#lounge": "news", "#posts": "news", "#repo-news": "news", "#topics": "materials" };
+  /* Builder and the events moved to the about page */
+  const ABOUT = ["#contrib", "#events", "#stage", "#roster"];
   function oldHash() {
+    if (ABOUT.includes(location.hash) && !document.getElementById(location.hash.slice(1))) { location.replace(`${ROOT}about.html${location.hash}`); return; }
     const id = MOVED[location.hash];
     const el = id && document.getElementById(id);
     if (!el) return;

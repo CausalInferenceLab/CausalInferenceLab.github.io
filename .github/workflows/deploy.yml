@@ -62,7 +62,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html article.html game.html lab.html library.html lounge.html 404.html .nojekyll robots.txt sitemap.xml assets data articles builders badges _site/
+          cp -r index.html about.html article.html game.html lab.html library.html lounge.html 404.html .nojekyll robots.txt sitemap.xml assets data articles builders badges _site/
 
       # The Iterglow public SDK key lives in the ITERGLOW_SDK_KEY secret, not in the repo. It is added to the
       # published experiments.json only while an experiment is switched on; with no key, experiments stay off.
