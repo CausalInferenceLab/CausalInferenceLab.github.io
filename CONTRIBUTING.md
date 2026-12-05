@@ -15,7 +15,7 @@ PR을 올리기 전에 `python3 scripts/check_data.py`를 실행해 주세요. �
 
 | 파일 | 고치는 경우 |
 | --- | --- |
-| `data/featured.json` | 첫 화면 배너의 대표 오픈소스 링크를 바꿀 때. `repo`를 적으면 스타 수가 함께 나옵니다. |
+| `data/featured.json` | 첫 화면 ‘여기서 시작하세요’의 오픈소스 카드를 바꿀 때. `repo`를 적으면 스타 수가 함께 나옵니다. |
 | `data/projects.json` | 기수별 프로젝트를 추가할 때. 러너는 인원수(`runners`)만 적습니다. Builder가 회고를 보내 주면 `"retro": {"why": "…", "learned": "…", "next": "…"}`로 넣습니다. 비어 있으면 화면에 나오지 않습니다. |
 | `data/builders.json` | Builder의 LinkedIn, GitHub 아이디(프로필 사진에 쓰임), 한 줄 소개, Builder가 되기 전 러너로 참여한 프로젝트(`runnerOf`)를 넣을 때. `slug`는 Builder 페이지 주소(`/builders/<slug>.html`)가 되므로 한 번 정하면 바꾸지 않습니다. |
 | `data/growth.json` | 기수별 누적 러너 수. 프로젝트 시트를 xlsx로 내려받아 `python scripts/runners_from_sheet.py 파일.xlsx > data/growth.json`으로 만듭니다. 이름은 파일에 남지 않습니다. |
@@ -23,7 +23,7 @@ PR을 올리기 전에 `python3 scripts/check_data.py`를 실행해 주세요. �
 | `data/topics.json` | 자료실의 주제와 자료를 고칠 때. 주제마다 `shelf`(`causal` 인과추론, `exp` 온라인 실험), `name`, `about`, 검색어 `keys`, 자료 `items`를 적습니다. 자료는 `kind`(`video`·`read`·`code`·`slides`·`case`), `repo`(`repos.json`의 레포), `title`, `url`이고, 영상에 딸린 노트북은 `notebook`, 발표 자료 PDF는 `slides`로 붙입니다. 연재 글은 `articles.json`에 `topics`(주제 id 목록)를 적으면 공개일부터 그 주제에 함께 나옵니다. 검색은 전체 문구를 먼저 찾고, 없으면 낱말마다 찾습니다(끝의 조사는 떼고, `예제`·`코드`·`영상`·`발표` 같은 말은 자료 종류로 읽습니다). GA의 `search` 이벤트에서 `found=no`인 검색어가 다음에 채울 자리이고, `match=words`는 낱말별로 찾아서야 결과가 나온 검색입니다. |
 | `data/experiments.json` | 허브에서 Iterglow(가짜연구소 실험 플랫폼)로 A/B 테스트를 돌릴 때. 기본은 꺼져 있습니다(`"enabled": false`). 켜려면 관리자가 만든 sdk_v1 실험의 `experimentId`와 연결된 flag의 `flagKey`를 실험마다 적고 `enabled`를 `true`로 바꿉니다. 공개 SDK 키(`pk_…`)는 저장소에 적지 않고(`apiKey`는 비워 둡니다) 저장소 Actions secret `ITERGLOW_SDK_KEY`에 둡니다. 배포가 실험이 켜져 있을 때만 그 키를 게시본에 넣고, secret이 없으면 실험은 꺼진 채로 배포됩니다. 공개 키는 실험이 켜지면 방문자 브라우저로 전달되는 값이라 관리 권한은 없지만, 서버 키나 계정 세션은 어디에도 넣지 않습니다. `goals`는 허브가 이미 보내는 이벤트 이름을 Iterglow 지표 이름에 잇습니다. 켜져 있는 동안 SDK가 방문자 브라우저에 익명 ID(`experibase_uid`)를 만들고, 그 ID와 페이지 경로, 기기 종류를 Iterglow로 보냅니다. 첫 실험은 `pseudo-greeting`(Pseudo가 먼저 인사하기)이고, 코드는 `assets/js/experiment.js`에 있습니다. |
 | `data/pseudo.json` | Pseudo가 용어를 설명할 때 쓰는 한두 문장 풀이. 키는 `glossary.json`의 용어 id(`term-…`)입니다. 풀이가 없는 용어는 원어와 웹북 장만 알려 줍니다. 해요체로, 예시를 하나 넣어 짧게 씁니다. 다른 용어를 쓸 때는 용어집의 번역어 그대로 씁니다(예: 처치군이 아니라 실험군). 배포 때마다 웹북 용어집을 새로 읽고, 웹북에서 사라진 용어나 다른 표기를 쓴 풀이는 `check_data.py`가 경고로 알려 줍니다. |
-| `assets/js/helper.js` | Pseudo(자료실 마스코트)의 답과 추천 질문, 마스코트가 먼저 거는 말(`LINES`: 페이지마다 첫 인사와 특정 섹션·스크롤 위치에서 한 번씩, 방문당 한 번, 닫으면 그 방문 동안 조용히)을 고칠 때. Pseudo는 `topics.json`의 이름·`keys`와 `glossary.json`의 용어로 답을 찾으므로, 잘 못 찾는 질문이 있으면 먼저 해당 주제의 `keys`를 늘려 보세요. 방문자가 적은 문장은 어디에도 보내지 않고, `helper_ask` 이벤트에는 질문이 들어온 경로(`source`)와 답의 종류(`answer`)만 남습니다. |
+| `assets/js/helper.js` | Pseudo(자료실 마스코트이자 첫 화면 질문 상자)의 답과 추천 질문, 마스코트가 먼저 거는 말(`LINES`: 페이지마다 첫 인사와 특정 섹션·스크롤 위치에서 한 번씩, 방문당 한 번, 닫으면 그 방문 동안 조용히)을 고칠 때. Pseudo는 `topics.json`의 이름·`keys`와 `glossary.json`의 용어로 답을 찾으므로, 잘 못 찾는 질문이 있으면 먼저 해당 주제의 `keys`를 늘려 보세요. 방문자가 적은 문장은 어디에도 보내지 않고, `helper_ask` 이벤트에는 질문이 들어온 경로(`source`)와 답의 종류(`answer`)만 남습니다. |
 | `assets/js/header.js` | 허브가 아닌 페이지(자료실, 게임, 실험실, 글, Builder, 404)의 상단. 메뉴는 허브와 같은 여섯 곳이고, 다음 Data Forum 배지를 `events.json`에서 그립니다. 메뉴를 바꿀 때는 `index.html`, 각 페이지, `scripts/build_builders.py`의 `site-nav`를 함께 고칩니다. |
 | `assets/js/suggest.js` | 검색창 아래 관련 검색어. `data-suggest`가 붙은 입력창에서 `topics.json`의 주제(이름·영문·`keys`)와 `glossary.json`의 용어(번역어·다른 표기·원어)를 찾고, 한글 초성(ㅇㅈㅊㅂ)과 영문 약어(DID)도 받습니다. 주제가 숨은 키워드로만 걸리면 어떤 키워드인지 함께 보여 줍니다. 팀 프로젝트(`repos.json`)도 함께 제안하고, 전체 문구로 없으면 가장 긴 낱말로 다시 찾습니다. 잘 안 걸리는 말이 있으면 해당 주제의 `keys`를 늘리세요. |
 | `data/glossary.json` | 직접 고치지 않습니다. 배포할 때 `scripts/build_glossary.py`가 웹북 용어집 페이지를 읽어 새로 만듭니다. 용어를 고치려면 Causal-Inference-with-Python의 `TRANSLATION_GUIDE.md` 용어표를 고치세요. 웹북이 다시 배포된 다음 허브 배포 때 반영됩니다. |
@@ -96,7 +96,7 @@ python3 scripts/builder_cards.py
 
 ## 라운지
 
-라운지(`lounge.html`, 홈의 ‘라운지’ 탭)는 이 저장소의 GitHub Discussions와 `data/articles.json`의 연재 글을 한 목록으로 보여 줍니다. 연재는 ‘연재’ 게시판으로 들어가고, `pin`이 있는 글이 맨 위, 나머지는 최신순입니다. 홈에는 고정 글과 최신 글 세 개가 보입니다. 글쓰기와 답, 수정, 삭제는 모두 GitHub에서 하고, 허브는 읽기만 합니다.
+새 소식(`lounge.html`, 홈의 ‘새 소식’ 섹션)은 이 저장소의 GitHub Discussions(라운지), `data/articles.json`의 연재 글, `data/activity.json`의 레포 소식을 한 목록으로 보여 줍니다. 연재는 ‘연재’, 레포 활동은 ‘레포 소식’ 게시판으로 들어가고, `pin`이 있는 글이 맨 위, 나머지는 최신순입니다. 홈에는 고정 글과 최신 다섯 개(그중 레포 소식은 둘까지)가 보입니다. 첫 화면 질문 상자에서 Pseudo가 답을 못 찾으면 라운지 글쓰기로 이어 줍니다(`lounge_write`의 placement `pseudo_answer`). 글쓰기와 답, 수정, 삭제는 모두 GitHub에서 하고, 허브는 읽기만 합니다.
 
 - **게시판:** Discussions 카테고리 `질문`(Question / Answer 형식), `공유`, `회고`, `소식`. 허브는 이름으로 게시판을 알아봅니다. 글쓰기 버튼은 GitHub의 카테고리 고르기 화면으로 연결합니다.
 - **갱신:** 글이나 답이 생기거나 바뀌면 배포 워크플로가 돌아 `scripts/build_lounge.py`가 `data/lounge.json`을 새로 씁니다. 매일 배포와 수동 실행에서도 갱신됩니다. 저장소의 `data/lounge.json`은 처음 화면용 빈 파일입니다.
@@ -114,7 +114,7 @@ python3 scripts/builder_cards.py
 
 `assets/js/track.js`의 `hubTrack(이름, 파라미터)`가 GA4로 이벤트를 보냅니다. 허브는 `assets/js/ga.js`에서 자체 Google 태그(`G-CS9K0E86LR`, 허브 GA4 속성의 스트림)만 불러오고, 웹북 태그와는 섞이지 않습니다. GA4가 설치되지 않았으면 아무 일도 하지 않습니다. 이벤트 이름과 파라미터는 PM 문서의 이벤트 사전을 따르고, 새 이벤트를 넣을 때는 사전에도 같이 적습니다. HTML에서는 `data-event="click_join" data-event-params='{"target":"template","source":"builder_page"}'`처럼 속성만으로도 보낼 수 있습니다. 로컬에서 확인하려면 콘솔에서 `window.HUB_DEBUG = true`를 켭니다.
 
-라운지는 `lounge_write`(category, placement: 쓰기 버튼), `lounge_open`(category, placement: 토론 글 열기, 연재 글은 `read_post`의 placement `lounge_home`·`lounge_lounge`), `lounge_more`(홈에서 라운지 전체 보기), `lounge_filter`(category: 게시판 탭)를 보냅니다. 새 파라미터 이름에는 `source`, `medium`, `campaign`, `content`, `term`을 쓰지 않습니다. GA가 유입 경로 값으로 읽습니다.
+라운지는 `lounge_write`(category, placement: 쓰기 버튼), `lounge_open`(category, placement: 토론 글 열기, 연재 글은 `read_post`의 placement `lounge_home`·`lounge_lounge`), `lounge_more`(홈에서 새 소식 모두 보기), `repo_news_open`(repo, kind, placement: 레포 소식 열기), `lounge_filter`(category: 게시판 탭)를 보냅니다. 새 파라미터 이름에는 `source`, `medium`, `campaign`, `content`, `term`을 쓰지 않습니다. GA가 유입 경로 값으로 읽습니다.
 
 한빛미디어 링크는 `track.js`가 한곳에서 처리합니다. 누를 때마다 `click_partner`(item, action, placement)를 한 번 보내고 링크에 `utm_source=causalinference_hub`를 붙이므로, 한빛 링크에는 따로 `data-event`를 달지 않습니다. `item`은 책 `paid-book`, 강의 `paid-lecture`, 채널 H 연재 `channel-h`이고, 그 밖의 한빛 주소는 `other`입니다. 들어온 링크의 `utm_*`는 `ga.js`가 주소창에서 지우기 전에 `sessionStorage`의 `cil-hub-landing`에 남깁니다. `utm_source=forum5`처럼 `forum<회차>`로 들어오면 그 탭에서는 진단이 행사 현장 모드가 됩니다. 진단 결과에 네트워킹 카드가 생기고, 진단 이벤트에 `context`가 붙습니다. 카드는 행사 다음 날까지만 나옵니다.
 
@@ -133,7 +133,7 @@ JSON을 `fetch`로 읽기 때문에 파일을 더블클릭해서 열면 데이�
 
 ## 배포
 
-`main`에 머지되면 GitHub Actions가 JSON 문법을 검사한 뒤 사이트 파일을 `gh-pages` 브랜치로 배포합니다 (`.github/workflows/deploy.yml`). 같은 워크플로가 매주 월요일 `scripts/update_stats.py`로 스타의 월별 추이, 기여자 수, 레포별 마지막 커밋 날짜를 모아 `data/stats.json`에 반영한 뒤 다시 배포합니다. 머지 직후 Actions 탭에서 "Run workflow"를 한 번 누르면 바로 채워집니다.
+`main`에 머지되면 GitHub Actions가 JSON 문법을 검사한 뒤 사이트 파일을 `gh-pages` 브랜치로 배포합니다 (`.github/workflows/deploy.yml`). 같은 워크플로가 배포할 때마다, 그리고 매일 한 번 `scripts/update_stats.py`로 스타의 월별 추이, 기여자 수, 레포별 마지막 커밋 날짜를 모아 `data/stats.json`에 반영한 뒤 다시 배포합니다. 머지 직후 Actions 탭에서 "Run workflow"를 한 번 누르면 바로 채워집니다.
 
 ## 레포의 상태 (`status`)
 

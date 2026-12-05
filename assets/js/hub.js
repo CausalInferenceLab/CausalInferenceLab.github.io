@@ -311,6 +311,8 @@
   const pad2 = (n) => String(n).padStart(2, "0");
   /* levels read as "Level 0".."Level 4"; the ids stay L0..L4 in data and links */
   const LV = (id) => (id ? `Level ${String(id).replace(/^L/, "")}` : "");
+  /* GitHub stars of a team repository (data/stats.json, refreshed on every deploy and once a day) */
+  const starHTML = (r) => (r && !r.kind && r.stars ? `<span class="gh-n" aria-label="GitHub 별 ${fmt(r.stars)}개">${icons.star}${fmt(r.stars)}</span>` : "");
   const DAY = 864e5;
   const ageDays = (iso) => (iso ? Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / DAY)) : null);
   function ago(iso) {
@@ -372,6 +374,7 @@
     return `<li class="ls${done ? " done" : ""}" data-id="${esc(r.repo)}" data-line="${primaryLine(r)}">
       ${k ? `<span class="ls-n" aria-hidden="true">${done ? "✓" : k}</span>` : `<span class="ls-dot" aria-hidden="true"></span>`}
       <button type="button" class="ls-t" data-open="${esc(r.repo)}"><b>${esc(r.title)}${live}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</button>
+      ${starHTML(r)}
       ${quest ? `<button type="button" class="ls-ck" data-clear="${esc(r.repo)}" aria-pressed="${done}" aria-label="${esc(r.title)}: ${done ? "클리어함, 누르면 취소" : "클리어 표시"}">${done ? "클리어" : "했어요"}</button>` : ""}
     </li>`;
   }
@@ -525,7 +528,7 @@
       lv.outcome ? `<p class="sy-f"><b>끝나면</b><span>${esc(lv.outcome)}</span></p>` : "",
       extras.length ? `<p class="sy-f"><b>직접 해 보기</b><span class="sy-links">${extras.map((m) => `<a href="${esc(m.href)}"${/^https?:/.test(m.href) ? ' target="_blank" rel="noopener"' : ""} data-event="click_level_extra" data-event-params='${esc(JSON.stringify({ level: lv.id, target: m.title }))}'>${esc(m.title)}</a>`).join("")}</span></p>` : "",
       books.length ? `<p class="sy-f"><b>함께 보는 교재</b><span class="sy-links">${books.map((b) => `<button type="button" data-open="${esc(b.repo)}" data-id="${esc(b.repo)}">${esc(b.mapLabel || b.title)}</button>`).join("")}</span></p>` : "",
-      repos.length ? `<div class="sy-f"><b>${build ? "함께 만드는 레포" : "자료를 만든 레포"}</b><ul class="lr-repos">${repos.map(([r, note]) => `<li data-id="${esc(r.repo)}" data-line="${primaryLine(r)}"><button type="button" data-open="${esc(r.repo)}" title="${esc(note)}"><i aria-hidden="true"></i>${esc(r.title)}${r.status === "running" ? `<span class="ls-live">진행 중</span>` : ""}</button></li>`).join("")}</ul></div>` : "",
+      repos.length ? `<div class="sy-f"><b>${build ? "함께 만드는 레포" : "자료를 만든 레포"}</b><ul class="lr-repos">${repos.map(([r, note]) => `<li data-id="${esc(r.repo)}" data-line="${primaryLine(r)}"><button type="button" data-open="${esc(r.repo)}" title="${esc(note)}"><i aria-hidden="true"></i>${esc(r.title)}${r.status === "running" ? `<span class="ls-live">진행 중</span>` : ""}${starHTML(r)}</button></li>`).join("")}</ul></div>` : "",
       crew.length ? `<p class="sy-f lr-crew"><b>만든 Builder</b>${crew.slice(0, 6).map((n) => `<span class="lr-who">${avatarHTML(n, "sm")}<span>${esc(n)}</span></span>`).join("")}${crew.length > 6 ? `<i>외 ${crew.length - 6}명</i>` : ""}</p>` : ""
     ].join("");
     const goal = cleared ? `<div class="lr-clear"><b>클리어</b><span>여권에 스탬프가 찍혔습니다.</span><button type="button" class="btn sm" data-card="${lv.id}">완주 카드 만들기</button></div>` : "";
@@ -923,7 +926,7 @@
     $("#roster").innerHTML = head + `<ol class="ro-list">${list.map((p) => `<li class="ro" data-line="${p.line}" data-person-row="${esc(p.name)}">
       <span class="ro-who"><span class="ro-rank">${p.rank}</span>${avatarHTML(p.name, "sm")}<span><button type="button" class="ro-name" data-person="${esc(p.name)}">${esc(p.name)}<span class="ro-medal" title="${esc(tierOf(p).name)}">${tierMedal(p, 16)}</span></button><span class="ro-span">${esc(tierOf(p).name)}${specialsOf(p).map((m) => ` · ${esc(m.name)}`).join("")}</span></span></span>
       ${stripHTML(p)}
-      <ul class="ro-projects">${p.items.slice(-3).reverse().map((i) => `<li><span class="c">${i.cohort}기</span>${i.repo ? `<button type="button" data-open="${esc(i.repo)}" title="${esc(`${i.name} · 레포: ${i.title}`)}">${esc(i.name)}</button>` : i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener" title="${esc(i.name)}">${esc(i.name)}</a>` : `<span title="${esc(i.name)}">${esc(i.name)}</span>`}${i.live ? `<span class="live-dot">진행 중</span>` : ""}</li>`).join("")}${p.items.length > 3 ? `<li><button type="button" class="ro-more" data-person="${esc(p.name)}">이전 프로젝트 ${p.items.length - 3}개 더 보기</button></li>` : ""}</ul>
+      <ul class="ro-projects">${p.items.slice(-3).reverse().map((i) => `<li><span class="c">${i.cohort}기</span>${i.repo ? `<button type="button" data-open="${esc(i.repo)}" title="${esc(`${i.name} · 레포: ${i.title}`)}">${esc(i.name)}</button>${starHTML(state.repos.get(i.repo))}` : i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener" title="${esc(i.name)}">${esc(i.name)}</a>` : `<span title="${esc(i.name)}">${esc(i.name)}</span>`}${i.live ? `<span class="live-dot">진행 중</span>` : ""}</li>`).join("")}${p.items.length > 3 ? `<li><button type="button" class="ro-more" data-person="${esc(p.name)}">이전 프로젝트 ${p.items.length - 3}개 더 보기</button></li>` : ""}</ul>
       <span class="ro-total tot"><b>러너 ${fmt(p.runners)}명</b><span>프로젝트 ${p.projects}개</span></span>
     </li>`).join("")}</ol>`;
     wireAvatars($("#top3")); wireAvatars($("#people-rail")); wireAvatars($("#roster"));
@@ -990,7 +993,7 @@
         <ul class="p-stats"><li><b>${p.projects}</b>프로젝트</li><li><b>${p.cohorts.length}</b>기수</li><li><b>${fmt(p.runners)}</b>함께한 러너</li><li><b>${repos.length}</b>레포</li></ul>
         <h3 class="p-h">이력</h3>
         <ol class="p-timeline">${events.map(item).join("")}</ol>
-        ${repos.length ? `<h3 class="p-h">관련 레포</h3><div class="p-repos">${repos.map((r) => `<button type="button" data-open="${esc(r.repo)}" data-line="${primaryLine(r)}"><span class="num" aria-hidden="true"></span>${esc(r.title)}</button>`).join("")}</div>` : ""}
+        ${repos.length ? `<h3 class="p-h">관련 레포</h3><div class="p-repos">${repos.map((r) => `<button type="button" data-open="${esc(r.repo)}" data-line="${primaryLine(r)}"><span class="num" aria-hidden="true"></span>${esc(r.title)}${starHTML(r)}</button>`).join("")}</div>` : ""}
       </div>`;
     wireAvatars($("#station-body"));
     const d = dialog();
@@ -1107,7 +1110,6 @@
   const flash = (el) => { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
   function gotoLevel(levelId, source) {
     if (!levelOf(levelId)) return;
-    if (window.hubShowTab) window.hubShowTab("curriculum");
     selectTab("tab-course");
     state.level = levelId;
     (state.openLv || (state.openLv = new Set())).add(levelId);
@@ -1123,7 +1125,6 @@
   /* Jump to one material: open its level, then mark it briefly. */
   function gotoItem(id) {
     closeStation();
-    if (window.hubShowTab) window.hubShowTab("curriculum");
     const r = state.repos.get(id);
     if (r && r.level) { selectTab("tab-course"); state.level = r.level; (state.openLv || (state.openLv = new Set())).add(r.level); const d = $(`#lv-${r.level}`); if (d) d.open = true; }
     const el = $(`#shelf [data-id="${CSS.escape(id)}"]`);
@@ -1135,20 +1136,22 @@
     setTimeout(() => flash(el), reduceMotion ? 0 : 550);
   }
 
-  /* ---------- book and lecture (hero) ---------- */
+  /* ---------- book and lecture (under the main materials) ---------- */
   /* the book the team translated and the lecture built on it: one click to Hanbit */
   function renderPartner() {
+    const box = $("#partner-list");
+    if (!box) return;
     const items = (state.map.paid || []).filter((p) => p.cover);
-    $("#partner-list").innerHTML = items.map((p) => {
+    box.innerHTML = items.map((p) => {
       const out = (p.links || [])[0];
       const who = p.type === "도서" ? "인과추론팀 옮김" : `강사 ${p.credit || ""}`;
-      return `<li class="pt-card">
-        <a class="pt-main" href="${esc(out ? out.url : "#curriculum")}" target="_blank" rel="noopener" aria-label="${esc(`${p.type} ${p.title}, 한빛미디어에서 보기`)}">
-          <img class="pt-img ${p.type === "도서" ? "book" : "wide"}" src="${esc(p.cover)}" alt="" width="${p.type === "도서" ? 26 : 48}" height="34">
-          <span class="pt-text"><b>${esc(p.shortTitle || p.title)}</b><span class="pt-lv"><span class="pt-type">${esc(p.type)}</span>${esc(who)}</span></span>
-          <svg class="pt-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4h6v6M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      return `<li class="hb-card">
+        <a class="hb-main" href="${esc(out ? out.url : "#curriculum")}" target="_blank" rel="noopener" aria-label="${esc(`${p.type} ${p.title}, 한빛미디어에서 보기`)}">
+          <img class="hb-img ${p.type === "도서" ? "book" : "wide"}" src="${esc(p.cover)}" alt="" loading="lazy">
+          <span class="hb-text"><span class="hb-type">${esc(p.type)}</span><b>${esc(p.title)}</b><span class="hb-who">${esc([who, p.meta].filter(Boolean).join(" · "))}</span>
+            <span class="hb-go">한빛미디어에서 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4h6v6M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </a>
-        <button type="button" class="pt-goto" data-goto="${esc(p.id)}" aria-label="${esc(`커리큘럼 ${LV(p.level)}에서 보기`)}">${esc(LV(p.level))}</button>
+        <button type="button" class="hb-goto" data-goto="${esc(p.id)}">커리큘럼 ${esc(LV(p.level))}에서 보기</button>
       </li>`;
     }).join("");
   }
@@ -1168,24 +1171,22 @@
     const stars = (f) => { const r = f.repo && state.repos.get(f.repo); return (r && r.stars) || 0; };
     const all = state.starts || [];
     const list = [...all.filter((f) => f.icon === "youtube"), ...all.filter((f) => f.icon !== "youtube").sort((a, b) => stars(b) - stars(a))];
-    const firstDoc = list.findIndex((f) => f.icon !== "youtube");
-    box.innerHTML = list.map((f, i) => {
-      const split = i > 0 && i === firstDoc;
+    box.innerHTML = list.map((f) => {
       const r = f.repo && state.repos.get(f.repo);
       const ext = !/^https:\/\/causalinferencelab\.github\.io\//.test(f.url);
-      const ev = (target) => `data-event="start_click" data-event-params='${esc(JSON.stringify({ target, placement: "hero" }))}'`;
+      const ev = (target) => `data-event="start_click" data-event-params='${esc(JSON.stringify({ target, placement: "start" }))}'`;
       const star = r && r.stars ? `<a class="gh" href="https://github.com/CausalInferenceLab/${esc(r.repo)}" target="_blank" rel="noopener" aria-label="${esc(f.title)} GitHub 저장소, 별 ${fmt(r.stars)}개" ${ev(`${f.target}_github`)}>${icons.star}${fmt(r.stars)}</a>` : "";
-      return `<li${split ? ' class="docs-start"' : ""}><a class="sm" href="${esc(f.url)}" data-material${ext ? ' target="_blank" rel="noopener"' : ""} ${ev(f.target)}>${START_ICON[f.icon] || ""}<span class="tx"><span class="t">${esc(f.title)}</span><span class="d">${esc(f.desc)}</span></span></a>${star}</li>`;
+      return `<li class="st-card"><a class="st-main" href="${esc(f.url)}" data-material${ext ? ' target="_blank" rel="noopener"' : ""} ${ev(f.target)}>${START_ICON[f.icon] || ""}<span class="tx"><span class="t">${esc(f.title)}</span><span class="d">${esc(f.desc)}</span></span></a>${star}</li>`;
     }).join("");
   }
-  /* the team's open-source projects in the hero: name, what kind of project, GitHub stars */
+  /* the team's open-source projects: what kind of project, name, one line, GitHub stars */
   function renderFeatured() {
-    $("#featured").innerHTML = (state.featured || []).map((f) => {
+    const box = $("#featured");
+    if (!box) return;
+    box.innerHTML = (state.featured || []).map((f) => {
       const r = f.repo && state.repos.get(f.repo);
-      const stars = r && r.stars ? `<span class="st" aria-label="GitHub 별 ${fmt(r.stars)}개">${icons.star}${fmt(r.stars)}</span>` : "";
-      return `<li><a href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.desc || "")}" data-repo="${esc(f.repo || "")}"${r ? ` data-line="${primaryLine(r)}"` : ""}>
-        <span class="t">${esc(f.short || f.title)}</span>
-        <span class="m"><span class="tag">${esc(f.tag)}</span>${stars}</span></a></li>`;
+      return `<li><a href="${esc(f.url)}" target="_blank" rel="noopener" data-repo="${esc(f.repo || "")}"${r ? ` data-line="${primaryLine(r)}"` : ""}>
+        <span class="tag">${esc(f.tag)}</span><span class="t">${esc(f.short || f.title)}</span><span class="d">${esc(f.desc || "")}</span>${starHTML(r)}</a></li>`;
     }).join("");
   }
 
@@ -2034,7 +2035,7 @@
       const person = e.target.closest("[data-person]");
       if (person) { openPerson(person.dataset.person, person.closest("#top3") ? "top3" : person.closest("#people-rail") ? "rail" : person.closest("#roster") ? "roster" : "hub"); return; }
       const go = e.target.closest("[data-goto]");
-      if (go) { if (go.closest("#partner-list")) track("click_partner", { item: go.dataset.goto, action: "goto", placement: "materials_tab" }); gotoItem(go.dataset.goto); return; }
+      if (go) { if (go.closest("#partner-list")) track("click_partner", { item: go.dataset.goto, action: "goto", placement: "hero" }); gotoItem(go.dataset.goto); return; }
       const open = e.target.closest("[data-open]");
       if (open) { e.preventDefault(); state.backTo = open.dataset.fromPerson || (open.closest(".p-repos") ? (state.lastPerson || null) : null); openStation(open.dataset.open, sourceOf(open)); }
       const back = e.target.closest("[data-back-person]");
@@ -2076,8 +2077,8 @@
   }
   function navSpy() {
     if (!("IntersectionObserver" in window)) return;
-    /* 참여하기, the last stop, is Pseudo rather than a section: the line reaches it at the end of the page */
-    const ids = ["lounge", "curriculum", "topics", "posts", "contrib", "events"];
+    /* 자료실, the last stop, is another page: the line reaches it at the end of this one */
+    const ids = ["curriculum", "news", "contrib"];
     const seen = new Map();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
@@ -2085,7 +2086,7 @@
       paintNav();
     }, { rootMargin: "-45% 0px -50% 0px" });
     ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-    /* the nav is a line through the six sections: --p is how far down that line the reader is (0 to 1) */
+    /* the nav is a line through its stops: --p is how far down that line the reader is (0 to 1) */
     const nav = $(".site-nav");
     if (!nav) return;
     let queued = false;

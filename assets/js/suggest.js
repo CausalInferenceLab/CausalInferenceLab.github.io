@@ -186,5 +186,5 @@
 
   const start = () => document.querySelectorAll("input[data-suggest]").forEach(attach);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-  window.hubSuggest = { find: (q) => load().then(() => find(q)) };
+  window.hubSuggest = { find: (q) => load().then(() => find(q)), askUrl: (q) => load().then(() => askUrl(q)) };
 })();
