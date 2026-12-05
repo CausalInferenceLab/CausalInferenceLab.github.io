@@ -1,0 +1,539 @@
+{
+ "updated": "2026-12-05T17:02:49Z",
+ "items": [
+  {
+   "id": "22384949045",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T17:02:13Z",
+   "kind": "pr_merge",
+   "number": 125,
+   "title": "Make Pseudo answer more questions and fit the answer on phones",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/125"
+  },
+  {
+   "id": "29230423954",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:58:23Z",
+   "kind": "push"
+  },
+  {
+   "id": "22383121597",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T16:28:56Z",
+   "kind": "pr_open",
+   "number": 125,
+   "title": "Make Pseudo answer more questions and fit the answer on phones",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/125"
+  },
+  {
+   "id": "22381504221",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:59:48Z",
+   "kind": "pr_merge",
+   "number": 123,
+   "title": "Rebuild the home page around Pseudo's question box and add a lounge",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/123"
+  },
+  {
+   "id": "22381465879",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:59:09Z",
+   "kind": "review",
+   "number": 120,
+   "title": "Bump actions/checkout from 4.4.0 to 7.0.1 in the actions group across 1 directory",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/120"
+  },
+  {
+   "id": "22381424920",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:58:22Z",
+   "kind": "pr_merge",
+   "number": 124,
+   "title": "Update the chapter 17 note in the third translation post",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/124"
+  },
+  {
+   "id": "22365481389",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T10:47:54Z",
+   "kind": "pr_open",
+   "number": 124,
+   "title": "Update the chapter 17 note in the third translation post",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/124"
+  },
+  {
+   "id": "22365476854",
+   "login": "jsshin2022",
+   "repo": "Causal-Inference-with-Python",
+   "at": "2026-12-05T10:47:48Z",
+   "kind": "pr_open",
+   "number": 94,
+   "title": "Lay out the book details in one row and correct readings against the original",
+   "url": "https://github.com/CausalInferenceLab/Causal-Inference-with-Python/pull/94"
+  },
+  {
+   "id": "22148004364",
+   "login": "donghee1945",
+   "repo": "Causal-Inference-with-Python",
+   "at": "2026-12-03T15:13:53Z",
+   "kind": "fork"
+  },
+  {
+   "id": "22087491190",
+   "login": "jkim1209",
+   "repo": "Causal-Inference-with-Python",
+   "at": "2026-12-03T04:05:39Z",
+   "kind": "fork"
+  },
+  {
+   "id": "22087443609",
+   "login": "jkim1209",
+   "repo": "causal-inference-in-python-code",
+   "at": "2026-12-03T04:05:04Z",
+   "kind": "fork"
+  },
+  {
+   "id": "28728569443",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-28T09:35:03Z",
+   "kind": "push"
+  },
+  {
+   "id": "21690216226",
+   "login": "redleaf-kim",
+   "repo": "causal-studio",
+   "at": "2026-11-30T04:38:30Z",
+   "kind": "star"
+  },
+  {
+   "id": "21688871549",
+   "login": "kmg2026",
+   "repo": "causal-inference-lecture",
+   "at": "2026-11-30T04:16:46Z",
+   "kind": "star"
+  },
+  {
+   "id": "21681238841",
+   "login": "ysys143",
+   "repo": "causal-studio",
+   "at": "2026-11-30T02:07:49Z",
+   "kind": "star"
+  },
+  {
+   "id": "28649389010",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T11:41:53Z",
+   "kind": "push"
+  },
+  {
+   "id": "28644460249",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T14:53:25Z",
+   "kind": "push"
+  },
+  {
+   "id": "28637116640",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T11:44:55Z",
+   "kind": "push"
+  },
+  {
+   "id": "28636153934",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T13:37:20Z",
+   "kind": "push"
+  },
+  {
+   "id": "28613801102",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T06:28:41Z",
+   "kind": "push"
+  },
+  {
+   "id": "28596926376",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T12:10:37Z",
+   "kind": "push"
+  },
+  {
+   "id": "21619197226",
+   "login": "sooyoung-wind",
+   "repo": "causal-studio",
+   "at": "2026-11-29T04:28:14Z",
+   "kind": "star"
+  },
+  {
+   "id": "21586667297",
+   "login": "kasurashan",
+   "repo": "causal-studio",
+   "at": "2026-11-28T16:17:02Z",
+   "kind": "star"
+  },
+  {
+   "id": "21578587888",
+   "login": "WoongheeLee",
+   "repo": "causal-studio",
+   "at": "2026-11-28T13:45:02Z",
+   "kind": "star"
+  },
+  {
+   "id": "21565171390",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-11-28T09:00:56Z",
+   "kind": "pr_open",
+   "number": 123,
+   "title": "Rebuild the home page around Pseudo's question box and add a lounge",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/123"
+  },
+  {
+   "id": "21564853643",
+   "login": "hugehoo",
+   "repo": "causal-studio",
+   "at": "2026-11-28T08:53:42Z",
+   "kind": "star"
+  },
+  {
+   "id": "28480066168",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T11:30:18Z",
+   "kind": "push"
+  },
+  {
+   "id": "21544712986",
+   "login": "WisemanLim",
+   "repo": "causal-studio",
+   "at": "2026-11-28T01:21:25Z",
+   "kind": "star"
+  },
+  {
+   "id": "28449288596",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T14:47:32Z",
+   "kind": "push"
+  },
+  {
+   "id": "28440007607",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T13:24:46Z",
+   "kind": "push"
+  },
+  {
+   "id": "21445192321",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-27T02:19:45Z",
+   "kind": "pr_merge",
+   "number": 364,
+   "title": "feat: MCP 쓰기 권한 옵션·용어 없는 조회·컬럼 설명 저장 (#296 데모)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/364"
+  },
+  {
+   "id": "21445159313",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-27T02:19:12Z",
+   "kind": "pr_open",
+   "number": 364,
+   "title": "feat: MCP 쓰기 권한 옵션·용어 없는 조회·컬럼 설명 저장 (#296 데모)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/364"
+  },
+  {
+   "id": "21437173933",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T23:59:04Z",
+   "kind": "pr_open",
+   "number": 363,
+   "title": "Evaluate cited card-frame history as a separate context condition",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/363"
+  },
+  {
+   "id": "21436587371",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T23:48:36Z",
+   "kind": "pr_open",
+   "number": 362,
+   "title": "Compile exact integer ratios before floating-point division",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/362"
+  },
+  {
+   "id": "21436069929",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T23:39:39Z",
+   "kind": "pr_open",
+   "number": 361,
+   "title": "Expose official column descriptions through the existing MCP schema cache",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/361"
+  },
+  {
+   "id": "21434869699",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T23:18:41Z",
+   "kind": "pr_open",
+   "number": 360,
+   "title": "Make the official IPL glossary available as explicit supplemental context",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/360"
+  },
+  {
+   "id": "21434700133",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T23:15:42Z",
+   "kind": "pr_open",
+   "number": 359,
+   "title": "Validate the frozen Codex MCP candidate on all 500 BIRD questions",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/359"
+  },
+  {
+   "id": "21434151813",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T23:06:25Z",
+   "kind": "pr_open",
+   "number": 358,
+   "title": "Reject unexpected benchmark case selection before model calls",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/358"
+  },
+  {
+   "id": "21433528901",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T22:55:57Z",
+   "kind": "pr_open",
+   "number": 357,
+   "title": "Preserve official BIRD column value definitions in benchmark context",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/357"
+  },
+  {
+   "id": "21432190517",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T22:33:23Z",
+   "kind": "pr_open",
+   "number": 356,
+   "title": "Separate intermediate calculations from final answer selection",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/356"
+  },
+  {
+   "id": "21430069613",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T22:00:03Z",
+   "kind": "pr_open",
+   "number": 355,
+   "title": "Validate declared SQL result cardinality without truncating to fit",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/355"
+  },
+  {
+   "id": "21429246122",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T21:47:38Z",
+   "kind": "pr_open",
+   "number": 354,
+   "title": "Combine output projection, unit and type fixes",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/354"
+  },
+  {
+   "id": "21429112616",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T21:45:37Z",
+   "kind": "pr_open",
+   "number": 353,
+   "title": "Preserve stored output types when casting for numeric ordering",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/353"
+  },
+  {
+   "id": "21428484799",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T21:36:10Z",
+   "kind": "pr_open",
+   "number": 352,
+   "title": "Preserve fractional units for unqualified share requests",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/352"
+  },
+  {
+   "id": "21427591697",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T21:23:01Z",
+   "kind": "pr_open",
+   "number": 351,
+   "title": "Snapshot completed benchmark records without restarting inference",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/351"
+  },
+  {
+   "id": "21427262721",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T21:18:17Z",
+   "kind": "pr_open",
+   "number": 350,
+   "title": "Recover unscored Codex records and fill evaluation coverage gaps",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/350"
+  },
+  {
+   "id": "21427004981",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T21:14:37Z",
+   "kind": "pr_open",
+   "number": 349,
+   "title": "Diagnose Spider group grain, tied winners and result-shape failures",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/349"
+  },
+  {
+   "id": "21426718836",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T21:10:31Z",
+   "kind": "pr_open",
+   "number": 348,
+   "title": "Record four-case BIRD evidence review with no repairs",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/348"
+  },
+  {
+   "id": "21426257887",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T21:04:04Z",
+   "kind": "pr_open",
+   "number": 347,
+   "title": "Add deterministic fixed-decimal SQL aggregation compiler",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/347"
+  },
+  {
+   "id": "21425829984",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:58:06Z",
+   "kind": "pr_open",
+   "number": 346,
+   "title": "Compile calendar duration SQL with month-end and leap-year handling",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/346"
+  },
+  {
+   "id": "21424684781",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:41:53Z",
+   "kind": "pr_open",
+   "number": 345,
+   "title": "experiment: evaluate Astra on 36 remaining Spider failures",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/345"
+  },
+  {
+   "id": "21424015689",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:32:36Z",
+   "kind": "pr_open",
+   "number": 344,
+   "title": "experiment: evaluate Astra on 27 remaining BIRD failures",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/344"
+  },
+  {
+   "id": "21423798865",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:29:35Z",
+   "kind": "pr_open",
+   "number": 343,
+   "title": "experiment: compare Astra on six unresolved SQL calculations",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/343"
+  },
+  {
+   "id": "21423674664",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:27:52Z",
+   "kind": "pr_open",
+   "number": 342,
+   "title": "fix: bind benchmark exports to actual MCP execution",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/342"
+  },
+  {
+   "id": "21423432251",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:24:43Z",
+   "kind": "pr_open",
+   "number": 341,
+   "title": "experiment: remove competing ranking projection instruction",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/341"
+  },
+  {
+   "id": "21423029942",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:19:16Z",
+   "kind": "pr_open",
+   "number": 340,
+   "title": "experiment: measure evidence-only review on eight remaining SQL failures",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/340"
+  },
+  {
+   "id": "21422865306",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:17:05Z",
+   "kind": "pr_open",
+   "number": 339,
+   "title": "fix: preserve interrupted Codex MCP traces and submitted input",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/339"
+  },
+  {
+   "id": "21421641064",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T20:01:04Z",
+   "kind": "pr_open",
+   "number": 338,
+   "title": "Compare completed MCP benchmark traces case by case",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/338"
+  },
+  {
+   "id": "21421314572",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T19:56:44Z",
+   "kind": "pr_open",
+   "number": 337,
+   "title": "Integrate prior SQL guidance with deterministic MCP fixes for failure evaluation",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/337"
+  },
+  {
+   "id": "21421102088",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-11-26T19:53:58Z",
+   "kind": "pr_open",
+   "number": 336,
+   "title": "Compare Codex models on semantic failures and verify pinned BIRD inputs",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/336"
+  }
+ ]
+}
