@@ -3258,8 +3258,10 @@ a.cont-chip { text-decoration: none; }
 .about-page .lib-head { margin-bottom: 8px; }
 /* home: the main materials on the left, the community beside them */
 .home-top { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 36px; align-items: start; }
-.home-top .st-grid, .home-top .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-top .os-grid li:nth-child(3) { grid-column: 1 / -1; }
+.home-top .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-top .os-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-top .os-grid a { padding: 14px; }
+.home-top .os-grid .gh-n { position: static; justify-self: start; margin-top: 4px; }
 .cm { position: sticky; top: calc(var(--header-h, 64px) + 16px); padding: 20px 20px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--l-lounge); scroll-margin-top: calc(var(--header-h, 64px) + 16px); }
 .cm-head h2 { font-family: var(--f-display); font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 .cm-head p { margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--muted); }
@@ -3276,8 +3278,23 @@ a.cont-chip { text-decoration: none; }
 .cm-all { font-size: 14.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
 .cm-all:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cm-t:focus-visible, .cm-all:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+/* narrow screens: one column, and the community comes right after the main materials, before the rest */
 @media (max-width: 1080px) {
-  .home-top { grid-template-columns: minmax(0, 1fr); }
-  .cm { position: static; }
+  .home-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ht-main { display: contents; }
+  .home-top .section-head { order: 1; }
+  .home-top .st-grid { order: 2; }
+  .cm { order: 3; position: static; margin-top: 20px; }
+  .home-top .os { order: 4; }
+  .home-top .hb { order: 5; }
 }
+@media (max-width: 760px) { .home-top .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-top .os-grid li:nth-child(3) { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .home-top .st-grid, .home-top .os-grid { grid-template-columns: minmax(0, 1fr); } .home-top .os-grid li:nth-child(3) { grid-column: auto; } }
+@media (max-width: 420px) {
+  .hero-search.ask .hs-go { padding: 0 14px; font-size: 15px; }
+  .hero-search.ask .hs-box { padding-left: 10px; gap: 8px; }
+  .hero-search.ask .hs-box input { font-size: 16px; }
+  .hs-pseudo { width: 32px; height: 28px; }
+}
+.hero-search.ask .hs-box input { text-overflow: ellipsis; }
+.hero-search.ask .hs-box input::placeholder { text-overflow: ellipsis; }
