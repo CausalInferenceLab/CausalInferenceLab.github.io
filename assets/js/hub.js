@@ -2082,8 +2082,8 @@
   }
   function navSpy() {
     if (!("IntersectionObserver" in window)) return;
-    /* 소개 and 자료실, the last two stops, are other pages: the line stops at the last section of this one */
-    const ids = ["curriculum", "news"];
+    /* the other stops are pages of their own: the line stops at the curriculum */
+    const ids = ["curriculum"];
     const seen = new Map();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
