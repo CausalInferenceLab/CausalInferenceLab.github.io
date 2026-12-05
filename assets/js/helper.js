@@ -15,9 +15,8 @@
   /* what the mascot says on its own: once per visit each, and never again after the reader closes a bubble */
   const LINES = {
     hub: [
-      { id: "hello", text: "안녕하세요, 저는 Pseudo예요! 어디서부터 볼지 막막하면 저를 불러 주세요. 같이 골라 봐요.", acts: [["처음 왔어요", "처음인데 뭐부터 볼까요?"], ["궁금한 말이 있어요", ""]], make: () => forumHello() },
+      /* on the hub Pseudo already sits in the question box, so no greeting bubble covers the page */
       { id: "forum", when: "#events", make: () => forumLine() },
-      { id: "topics", when: "#materials", text: "낯선 말이 보이면 저한테 툭 던져 주세요. 뜻부터 풀어 드릴게요.", acts: [["SRM이 뭐예요?", "SRM이 뭐예요?"], ["이중차분법이 뭐예요?", "이중차분법이 뭐예요?"]] }
     ],
     library: [
       { id: "hello", text: "어서 와요, 저는 Pseudo예요! 이름이 기억 안 나도 괜찮아요. 하고 싶은 걸 그냥 말해 주세요.", acts: [["쿠폰 효과를 재고 싶어요", "쿠폰 효과를 재고 싶어요"], ["A/B 테스트는 처음이에요", "A/B 테스트는 처음이에요"]] }
