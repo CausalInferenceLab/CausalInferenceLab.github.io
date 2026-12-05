@@ -35,7 +35,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#curriculum" class="stn s-main">커리큘럼</a>
       <a href="#news" class="stn s-lounge">새 소식</a>
-      <a href="#contrib" class="stn s-ml">Builder</a>
+      <a href="about.html" class="stn s-ml">소개</a>
       <a href="library.html" class="stn s-topics">자료실</a>
     </nav>
     <a class="hdr-ev" id="hdr-event" hidden></a>
@@ -64,7 +64,7 @@
           <div class="pa" id="pseudo-answer" aria-live="polite" hidden></div>
         </div>
       </div>
-      <a class="next-event" id="next-event" href="#events" data-event="click_event" data-event-params='{"action":"next_strip","placement":"hero"}' hidden></a>
+      <a class="next-event" id="next-event" href="about.html#events" data-event="click_event" data-event-params='{"action":"next_strip","placement":"hero"}' hidden></a>
     </div>
   </section>
 
@@ -75,13 +75,13 @@
         <p>인과추론팀이 만든 주요 자료입니다. 별 숫자는 GitHub 스타이고 매일 갱신됩니다.</p>
       </div>
       <ul class="st-grid" id="starts"></ul>
-      <div class="hb" aria-labelledby="partner-title">
-        <p class="hb-k" id="partner-title"><span class="hb-mark">한빛미디어</span><b>책과 강의</b><span class="hb-s">팀이 옮긴 책과 그 책으로 만든 강의입니다. 커리큘럼 Level 2에서 함께 봅니다.</span></p>
-        <ul class="hb-list" id="partner-list"></ul>
-      </div>
       <div class="os" aria-labelledby="oss-k">
         <p class="os-k" id="oss-k"><b>인과추론팀 오픈소스</b><span>함께 만들고 있는 라이브러리와 에이전트</span></p>
         <ul class="os-grid" id="featured"></ul>
+      </div>
+      <div class="hb" aria-labelledby="partner-title">
+        <p class="os-k" id="partner-title"><b>책과 강의</b><span class="hb-mark">한빛미디어</span><span>팀이 옮긴 책과 그 책으로 만든 강의</span></p>
+        <ul class="hb-list" id="partner-list"></ul>
       </div>
     </div>
   </section>
@@ -138,39 +138,6 @@
         <p>인과추론팀의 연재와 레포 소식, 라운지에 올라온 글을 최신순으로 모았습니다.</p>
       </div>
       <div class="lg" data-lounge="home" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="band" id="contrib" aria-labelledby="contrib-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="contrib-title">프로젝트를 연 Builder</h2>
-        <p id="contrib-sub"></p>
-      </div>
-      <div class="nums hero-grid">
-        <ul class="growth" id="growth" aria-label="팀의 성장 지표"></ul>
-      </div>
-      <ol class="top3" id="top3"></ol>
-      <div class="crew-row">
-        <div class="people-rail" id="people-rail" aria-label="함께한 Builder"></div>
-        <div class="contrib-cta"><a class="btn" href="#join" data-helper-ask="Builder가 되려면요?" data-event="click_join" data-event-params='{"target":"pseudo","source":"builder_section"}'>다음 기수 Builder 되기</a><a class="contrib-form" href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/issues/new?template=builder-profile.yml" target="_blank" rel="noopener" data-event="click_join" data-event-params='{"target":"builder_profile","source":"builder_section"}'>Builder라면 사진·소개·회고 보내기</a></div>
-      </div>
-      <details class="fold" id="roster-fold">
-        <summary><span>전체 Builder 이력</span><small>누가 어느 기수에 무엇을 열었는지</small></summary>
-        <ul class="roster-legend" id="roster-legend"></ul>
-        <div class="roster" id="roster"></div>
-      </details>
-    </div>
-  </section>
-
-  <section class="band" id="events" aria-labelledby="events-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="events-title">행사</h2>
-        <p>현업과 학계가 만나는 Data Forum을 열고, 학회 행사에 협력합니다.</p>
-      </div>
-      <ol class="events" id="event-list"></ol>
-      <section class="stage" id="stage" aria-labelledby="stage-title"></section>
     </div>
   </section>
 

@@ -274,6 +274,7 @@
     el.innerHTML = [part(v.runners, "명이 러너로 참여"), part(v.projects, "개 프로젝트"), part(v.stars, " GitHub 스타"), part(v.events, "명 행사 참가")].join("");
   }
   function renderGrowth(animate = true) {
+    if (!$("#growth")) return;
     growthTiles = growthSeries();
     const box = $("#growth");
     renderContribStats();
@@ -291,7 +292,7 @@
       </li>`;
     }).join("");
     const ev = box.querySelector('.tile[data-key="events"]');
-    if (ev) ev.insertAdjacentHTML("beforeend", `<a class="tile-link" href="#events" aria-label="행사 보기"></a>`);
+    if (ev) ev.insertAdjacentHTML("beforeend", `<a class="tile-link" href="about.html#events" aria-label="행사 보기"></a>`);
     box.querySelectorAll(".tile").forEach((el, i) => {
       const t = growthTiles[i];
       if (t.series.length > 1) drawSpark(el, t);
@@ -895,6 +896,8 @@
   function renderContrib() {
     const list = builderStats();
     state.people = list;
+    /* the home page only needs the list (for a Builder's history); the cards live on the about page */
+    if (!$("#top3")) return;
     const cohorts = [...new Set(state.projects.map((p) => p.cohort))].sort((a, b) => a - b);
     const terms = new Map(state.projects.map((p) => [p.cohort, p.term]));
     const stripLabel = (p) => tenure(p);
@@ -1066,6 +1069,7 @@
 
   /* the legend doubles as a filter: pick a track to keep only its line */
   function renderLegend() {
+    if (!$("#line-legend")) return;
     const count = (id) => [...state.repos.values()].filter((r) => (r.lines || []).includes(id)).length;
     $("#line-legend").innerHTML = `<li class="ll-k">노선 골라 보기</li>` + state.lineList.map((l) => `<li data-line="${l.id}"><button type="button" class="ll" data-focus-line="${l.id}" aria-pressed="false" title="${esc(l.description || "")}"><span class="ln-no" aria-hidden="true">${l.number}</span>${esc(l.name)}<span class="ll-n">역 ${count(l.id)}</span></button></li>`).join("");
     if (!$("#line-desc")) $("#line-legend").insertAdjacentHTML("afterend", `<p class="line-desc" id="line-desc" aria-live="polite"></p>`);
@@ -1148,10 +1152,9 @@
       return `<li class="hb-card">
         <a class="hb-main" href="${esc(out ? out.url : "#curriculum")}" target="_blank" rel="noopener" aria-label="${esc(`${p.type} ${p.title}, 한빛미디어에서 보기`)}">
           <img class="hb-img ${p.type === "도서" ? "book" : "wide"}" src="${esc(p.cover)}" alt="" loading="lazy">
-          <span class="hb-text"><span class="hb-type">${esc(p.type)}</span><b>${esc(p.title)}</b><span class="hb-who">${esc([who, p.meta].filter(Boolean).join(" · "))}</span>
-            <span class="hb-go">한빛미디어에서 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4h6v6M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          <span class="hb-text"><b>${esc(p.title)}</b><span class="hb-who"><span class="hb-type">${esc(p.type)}</span>${esc([who, p.meta].filter(Boolean).join(" · "))}</span></span>
+          <svg class="hb-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4h6v6M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <button type="button" class="hb-goto" data-goto="${esc(p.id)}">커리큘럼 ${esc(LV(p.level))}에서 보기</button>
       </li>`;
     }).join("");
   }
@@ -1202,7 +1205,7 @@
     const hl = $("#academy");
     if (hl) {
       const years = (re) => st.items.filter((x) => re.test(x.id)).map((x) => x.year).sort().join("·");
-      hl.innerHTML = `<a href="#stage" data-event="click_conference" data-event-params='${esc(JSON.stringify({ conference: "all", placement: "banner" }))}'><b>With ${esc(st.host)}</b><span>비즈니스 실험 심포지엄 ${years(/^kbes/)} · 인과추론 여름 워크숍 ${years(/^kswci/)}</span></a>`;
+      hl.innerHTML = `<a href="about.html#stage" data-event="click_conference" data-event-params='${esc(JSON.stringify({ conference: "all", placement: "banner" }))}'><b>With ${esc(st.host)}</b><span>비즈니스 실험 심포지엄 ${years(/^kbes/)} · 인과추론 여름 워크숍 ${years(/^kswci/)}</span></a>`;
     }
   }
 
@@ -1253,7 +1256,7 @@
     const title = open ? "참가자 모집 중" : su.state === "soon" ? "참가 신청 예정" : d === 0 ? "오늘 행사" : `행사 D-${d}`;
     const sub = open ? `${name} · ${next.signupEnd ? `${md(next.signupEnd)} 마감` : ""}` : su.state === "soon" ? `${name} · ${md(next.signupStart)} 오픈` : `${name} · ${dot(next.date)}`;
     el.className = `hdr-ev ${open ? "open" : su.state}`;
-    if (open) { el.href = next.link; el.target = "_blank"; el.rel = "noopener"; } else { el.href = "#events"; el.removeAttribute("target"); el.removeAttribute("rel"); }
+    if (open) { el.href = next.link; el.target = "_blank"; el.rel = "noopener"; } else { el.href = "about.html#events"; el.removeAttribute("target"); el.removeAttribute("rel"); }
     el.setAttribute("aria-label", `${name} ${title}${open ? ", 신청 페이지 열기" : ", 행사 안내로 이동"}`);
     el.dataset.event = "click_event";
     el.dataset.eventParams = JSON.stringify({ event_order: next.order, action: open ? "signup" : "event_info", placement: "header" });
@@ -1290,8 +1293,8 @@
     const steps = [
       ["배우기", `자료 ${materials}개, 무료`, "#curriculum"],
       ["기여하기", people ? `최근 30일 ${people}명` : "이슈 하나, PR 하나부터", "https://github.com/search?q=org%3ACausalInferenceLab+is%3Aissue+is%3Aopen&type=issues"],
-      ["이름이 올라가기", `Builder ${state.builders.length}명${runners ? ` · 러너 ${fmt(runners.cumulative)}명` : ""}`, "#contrib"],
-      ["공유하기", "Builder 페이지·완주 카드", "#contrib"]
+      ["이름이 올라가기", `Builder ${state.builders.length}명${runners ? ` · 러너 ${fmt(runners.cumulative)}명` : ""}`, "about.html#contrib"],
+      ["공유하기", "Builder 페이지·완주 카드", "about.html#contrib"]
     ];
     box.innerHTML = steps.map(([t, n, href], i) => `<li><a href="${href}"${/^https:/.test(href) ? ' target="_blank" rel="noopener"' : ""} data-event="loop_click" data-event-params='${esc(JSON.stringify({ step: i + 1 }))}'><span class="lp-n">${i + 1}</span><b>${t}</b><span>${esc(n)}</span></a></li>`).join("") +
       `<li class="lp-back" aria-hidden="true">내가 공유한 Builder 페이지나 완주 카드를 본 사람이 다시 1. 배우기부터 시작합니다 ↺</li>`;
@@ -1347,6 +1350,7 @@
 
   /* the next Data Forum gets the space; past ones are one line each */
   function renderEvents() {
+    if (!$("#event-list")) return;
     const list = [...state.events].sort((a, b) => b.order - a.order);
     const upcoming = list.find((e) => e.upcoming), past = list.filter((e) => !e.upcoming);
     /* after the day, the forum that just ended keeps the big card for six weeks: date, place, timetable, poster, recap */
@@ -1459,6 +1463,7 @@
   }
 
   function renderMap() {
+    if (!$("#metro")) return;
     const m = state.map;
     const root = $("#metro");
     const title = root.querySelector("title");
@@ -2077,8 +2082,8 @@
   }
   function navSpy() {
     if (!("IntersectionObserver" in window)) return;
-    /* 자료실, the last stop, is another page: the line reaches it at the end of this one */
-    const ids = ["curriculum", "news", "contrib"];
+    /* 소개 and 자료실, the last two stops, are other pages: the line stops at the last section of this one */
+    const ids = ["curriculum", "news"];
     const seen = new Map();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
@@ -2093,11 +2098,10 @@
     const update = () => {
       queued = false;
       const tops = ids.map((id) => document.getElementById(id)).filter((el) => el && !el.hidden).map((el) => el.getBoundingClientRect().top + scrollY);
-      tops.push(Math.max(tops[tops.length - 1] + 1, document.documentElement.scrollHeight - innerHeight * 0.55 - 2));
       const y = scrollY + innerHeight * 0.45;
       let p = 0;
       tops.forEach((t, i) => { if (y >= t) p = i + (i + 1 < tops.length ? Math.min(1, (y - t) / (tops[i + 1] - t)) : 0); });
-      nav.style.setProperty("--p", (p / Math.max(1, tops.length - 1)).toFixed(3));
+      nav.style.setProperty("--p", (p / Math.max(1, nav.querySelectorAll("a.stn").length - 1)).toFixed(3));
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener("scroll", queue, { passive: true });
