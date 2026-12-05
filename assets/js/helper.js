@@ -1,5 +1,5 @@
-/* Pseudo, the library helper: the team mascot in the corner. A visitor types what they want to learn or a
-   word they do not know; the helper answers from the library itself (data/topics.json and
+/* Pseudo, the library helper: the team mascot in the corner, and the question box at the top of the hub
+   (it answers right under that box). A visitor types what they want to learn or a word they do not know; the helper answers from the library itself (data/topics.json and
    data/glossary.json) with at most three links, and can pass the question on to an AI chat as a
    ready-made prompt that carries those links. Nothing typed here leaves the page unless the visitor
    opens the AI chat or copies the prompt. */
@@ -17,7 +17,7 @@
     hub: [
       { id: "hello", text: "안녕하세요, 저는 Pseudo예요! 어디서부터 볼지 막막하면 저를 불러 주세요. 같이 골라 봐요.", acts: [["처음 왔어요", "처음인데 뭐부터 볼까요?"], ["궁금한 말이 있어요", ""]], make: () => forumHello() },
       { id: "forum", when: "#events", make: () => forumLine() },
-      { id: "topics", when: "#topics", text: "여기가 제 자리예요. 낯선 말이 보이면 저한테 툭 던져 주세요.", acts: [["SRM이 뭐예요?", "SRM이 뭐예요?"], ["이중차분법이 뭐예요?", "이중차분법이 뭐예요?"]] }
+      { id: "topics", when: "#materials", text: "낯선 말이 보이면 저한테 툭 던져 주세요. 뜻부터 풀어 드릴게요.", acts: [["SRM이 뭐예요?", "SRM이 뭐예요?"], ["이중차분법이 뭐예요?", "이중차분법이 뭐예요?"]] }
     ],
     library: [
       { id: "hello", text: "어서 와요, 저는 Pseudo예요! 이름이 기억 안 나도 괜찮아요. 하고 싶은 걸 그냥 말해 주세요.", acts: [["쿠폰 효과를 재고 싶어요", "쿠폰 효과를 재고 싶어요"], ["A/B 테스트는 처음이에요", "A/B 테스트는 처음이에요"]] }
@@ -692,5 +692,51 @@
     listen();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  /* ---------- the hub's question box: Pseudo answers right under it, with the same answers as the panel ---------- */
+  const NEW_POST = "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/discussions/new/choose";
+  function wireHero() {
+    const form = document.querySelector("[data-pseudo-form]"), out = document.getElementById("pseudo-answer");
+    if (!form || !out) return;
+    const box = form.querySelector("input[type=search]");
+    let turn = 0;
+    /* source: typed, suggest (a chip under the box), chip (a follow-up chip in the answer) */
+    const askHere = async (q, source) => {
+      q = String(q || "").trim().slice(0, 300);
+      if (!q) { box.focus(); return; }
+      const mine = ++turn;
+      box.value = q;
+      out.hidden = false;
+      out.innerHTML = `<div class="pa-card"><p class="pa-said"><span class="hp-dots" aria-label="찾아보는 중이에요"><i></i><i></i><i></i></span></p></div>`;
+      const lounge = window.hubSuggest && window.hubSuggest.askUrl ? window.hubSuggest.askUrl(q.slice(0, 120)).catch(() => NEW_POST) : Promise.resolve(NEW_POST);
+      const [, , askUrl] = await Promise.all([load(), new Promise((r) => setTimeout(r, reduced() ? 0 : 350)), lounge]);
+      if (mine !== turn) return;
+      const a = answer(q), none = a.matched === "none";
+      const p = prompt(q, a.links);
+      const text = none ? "음, 제 자료실엔 이 질문에 딱 맞는 자료가 아직 없어요. 라운지에 올려 두면 팀과 다른 실무자가 답해 줄 수 있어요." : a.text;
+      const ev = (name, params) => `data-event="${name}" data-event-params='${esc(JSON.stringify(params))}'`;
+      out.innerHTML = `<div class="pa-card${none ? " none" : ""}">
+        <p class="pa-said"></p>
+        ${a.links.length ? `<ol class="pa-links">${a.links.map((l) => `<li><a href="${esc(l.url)}"${/^https?:/.test(l.url) && !l.url.startsWith(SITE) ? ' target="_blank" rel="noopener"' : ""} ${ev("helper_click", { matched: a.matched, page, placement: "hero", ...(l.t ? { target: l.t } : {}) })}>${esc(l.title)}</a><span>${esc(l.note)}</span></li>`).join("")}</ol>` : ""}
+        ${a.chips && a.chips.length ? `<p class="pa-next">${a.chips.map((c) => `<button type="button" data-pseudo-ask="${esc(c)}">${esc(c)}</button>`).join("")}</p>` : ""}
+        <p class="pa-foot"><span>${none && /[?&]title=/.test(askUrl || "") ? "입력한 문장이 제목으로 들어갑니다." : none ? "GitHub 계정으로 올립니다." : "원하는 답이 아니라면 팀과 다른 실무자에게 물어보세요."}</span>
+          <a class="pa-ask" href="${esc(askUrl || NEW_POST)}" target="_blank" rel="noopener" ${ev("lounge_write", { category: "질문", placement: "pseudo_answer" })}>라운지에 질문 올리기</a>
+          <a class="pa-claude" href="https://claude.ai/new?q=${encodeURIComponent(p)}" target="_blank" rel="noopener" ${ev("helper_handoff", { target: "claude", matched: a.matched, page })}>Claude랑 더 이야기하기<span aria-hidden="true"> ↗</span></a></p>
+      </div>`;
+      const card = out.firstElementChild;
+      card.classList.add("typing-now");
+      await typeOut(card.querySelector(".pa-said"), text);
+      card.classList.remove("typing-now");
+      track("helper_ask", { source: `hero_${source}`, answer: String(a.matched).split(":")[0], matched: a.matched, links: a.links.length, page });
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); askHere(box.value, "typed"); });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pseudo-ask]");
+      if (!b) return;
+      askHere(b.dataset.pseudoAsk, b.closest(".pa-next") ? "chip" : "suggest");
+      if (!b.closest(".pa")) out.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+    });
+  }
+
+  const boot = () => { build(); wireHero(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
