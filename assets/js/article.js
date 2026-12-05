@@ -14,7 +14,7 @@
   function notFound() {
     title.textContent = "글을 찾을 수 없습니다";
     meta.textContent = "";
-    body.innerHTML = '<p>주소가 바뀌었을 수 있습니다. 오른쪽 목록이나 <a href="./#posts">연재 목록</a>에서 다시 골라 주세요.</p>';
+    body.innerHTML = '<p>주소가 바뀌었을 수 있습니다. 오른쪽 목록이나 <a href="lounge.html?c=연재">연재 목록</a>에서 다시 골라 주세요.</p>';
   }
 
   async function show() {

@@ -15,7 +15,9 @@
   /* what the mascot says on its own: once per visit each, and never again after the reader closes a bubble */
   const LINES = {
     hub: [
-      /* on the hub Pseudo already sits in the question box, so no greeting bubble covers the page */
+      /* on the hub Pseudo sits in the question box, so the greeting is typed right above the box (hero), not in the corner */
+      { id: "hello", text: "안녕하세요, 저는 Pseudo예요! 어디서부터 볼지 막막하면 저를 불러 주세요. 같이 골라 봐요.", hero: "안녕하세요, 저는 Pseudo예요! 어디서부터 볼지 막막하면 여기에 편하게 적어 주세요.", acts: [["처음 왔어요", "처음인데 뭐부터 볼까요?"], ["궁금한 말이 있어요", ""]], make: () => forumHello() },
+      { id: "course", when: "#curriculum .section-head", text: "커리큘럼은 Level 0부터 차례로 보면 돼요. 어디서 시작할지 모르겠으면 3분 진단부터 해 봐요!", acts: [["레벨 진단할래요", "레벨 진단도 해 볼래요"], ["처음 왔어요", "처음인데 뭐부터 볼까요?"]] },
       { id: "forum", when: "#events", make: () => forumLine() },
     ],
     library: [
@@ -521,15 +523,25 @@
   let sayEl = null, sayTimer = 0, spoke = false;
   function speak(line) {
     if (quiet() || !panel.hidden || said().includes(`${page}:${line.id}`)) return;
+    let made_ = false;
     if (line.make) {
       const made = line.make();
       if (!made && line.when) return;
+      made_ = !!made;
       line = { ...line, ...(made || {}) };
     }
     /* the greeting only opens a visit; if the reader already reached a section that has its own line, that one wins */
     if (!line.when && spoke) return;
     spoke = true;
     try { sessionStorage.setItem(SAID, JSON.stringify([...said(), `${page}:${line.id}`])); } catch (e) { /* storage off */ }
+    /* on the hub, while the question box is on screen, the greeting is typed above the box: Pseudo is in that box */
+    const hero = document.getElementById("pseudo-hello");
+    if (hero && !line.when && root.classList.contains("near-box")) {
+      hero.classList.add("on");
+      typeOut(hero.querySelector(".ph-t"), made_ ? line.text : line.hero || line.text);
+      track("helper_say", { line: line.as || line.id, page, placement: "hero" });
+      return;
+    }
     sayEl.hidden = false;
     sayEl.querySelector(".hp-say-acts").innerHTML = "";
     typeOut(sayEl.querySelector(".hp-say-t"), line.text).then(() => {
@@ -567,10 +579,13 @@
         const greet = () => gate.then((v) => {
           const eligible = !quiet() && panel.hidden && !spoke && !said().includes(`${page}:${line.id}`);
           if (v && eligible) exp.expose("pseudo-greeting");
+          /* later pages of the same visit: the greeting above the box is already said, so it just stays written there */
+          const hero = document.getElementById("pseudo-hello");
+          if (v !== "control" && hero && !quiet() && said().includes(`${page}:${line.id}`)) { const made = line.make && line.make(); hero.querySelector(".ph-t").textContent = made ? made.text : line.hero || line.text; hero.classList.add("on"); return; }
           if (v !== "control") speak(line);
         });
         /* on a phone the bubble would cover the first screen, so Pseudo waits until the reader starts scrolling */
-        if (matchMedia("(max-width: 760px)").matches && scrollY < 40) {
+        if (matchMedia("(max-width: 760px)").matches && scrollY < 40 && !document.getElementById("pseudo-hello")) {
           const onScroll = () => { if (scrollY < 40) return; removeEventListener("scroll", onScroll); setTimeout(greet, 900); };
           addEventListener("scroll", onScroll, { passive: true });
         } else setTimeout(greet, 1600);
