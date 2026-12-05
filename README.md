@@ -96,7 +96,7 @@ The Causal Inference Hub is the home of the Pseudo-Lab Causal Inference Team (�
 
 | 폴더·파일 | 들어 있는 것 |
 | --- | --- |
-| `index.html`, `about.html`, `library.html`, `lounge.html`, `article.html`, `game.html`, `lab.html` | 허브, 팀 소개(Builder와 행사), 자료실, 새 소식과 라운지, 연재 글, 게임, 실험실 페이지 |
+| `index.html`, `about.html`, `library.html`, `lounge.html`, `article.html`, `game.html`, `lab.html` | 허브, 팀 소개(Builder와 행사), 자료실, 커뮤니티(라운지), 연재 글, 게임, 실험실 페이지 |
 | `data/` | 레포, 커리큘럼, 레벨 진단, 행사, Builder 정보. 내용을 바꿀 때는 대부분 여기만 고칩니다 |
 | `articles/` | 연재 글 원고(Markdown) |
 | `assets/` | 스타일, 스크립트, 이미지 |

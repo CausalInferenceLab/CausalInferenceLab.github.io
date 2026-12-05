@@ -1,4 +1,4 @@
-/* 새 소식 and the lounge: one list of what is new around the team.
+/* 커뮤니티 (the lounge): one list of what is new around the team.
    - 연재: the team's own posts (data/articles.json), shown once their date comes; posts marked "pin" stay on top
    - 레포 소식: the team's GitHub activity (data/activity.json), one row per person, repo, kind and day
    - 질문·공유·회고·소식: this repo's GitHub Discussions, collected into data/lounge.json on every deploy and
@@ -14,7 +14,7 @@
   const BOARDS = ["질문", "공유", "회고", "소식"];
   const REPO = "CausalInferenceLab/CausalInferenceLab.github.io";
   /* the home list: the pinned posts, then the newest few, of which at most two are repo news */
-  const HOME_LATEST = 5, HOME_REPO = 2, PAGE_REPO = 12;
+  const HOME_LATEST = 4, HOME_REPO = 2, PAGE_REPO = 12;
   const todayKST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
   function ago(iso) {
@@ -49,7 +49,6 @@
   const ordered = (rows) => [...rows.filter((r) => r.pin).sort(newestFirst), ...rows.filter((r) => !r.pin).sort(newestFirst)];
 
   const writeUrl = (data) => `https://github.com/${data.repo || REPO}/discussions/new/choose`;
-  const writeLink = (data, where) => `<a href="${esc(writeUrl(data))}" target="_blank" rel="noopener" data-event="lounge_write" data-event-params='${esc(JSON.stringify({ category: "any", placement: where }))}'>라운지에 질문하기<span aria-hidden="true"> ↗</span></a>`;
   const writeBtn = (data, where) => `<a class="btn lg-btn" href="${esc(writeUrl(data))}" target="_blank" rel="noopener" data-event="lounge_write" data-event-params='${esc(JSON.stringify({ category: "any", placement: where }))}'>글쓰기</a>`;
 
   function rowHTML(r, where) {
@@ -72,12 +71,24 @@
   }
   const listHTML = (rows, where) => `<ol class="lg-res">${rows.map((r) => rowHTML(r, where)).join("")}</ol>`;
 
+  /* the home page's side column: short rows (title, then where and who), and two ways into the community */
+  function sideRowHTML(r) {
+    const ev = r.kind === "series"
+      ? `data-event="read_post" data-event-params='${esc(JSON.stringify({ post: r.slug, placement: "lounge_home" }))}' data-post`
+      : r.kind === "repo" ? `data-event="repo_news_open" data-event-params='${esc(JSON.stringify({ repo: r.repo, kind: r.act, placement: "home" }))}'`
+      : `data-event="lounge_open" data-event-params='${esc(JSON.stringify({ category: r.board, placement: "home" }))}'`;
+    const reply = r.kind === "talk" ? (r.answered ? "답변 채택" : r.comments ? `답 ${r.comments}` : r.board === "질문" ? "답을 기다려요" : "") : "";
+    return `<li class="cm-r is-${r.kind}">
+      <a class="cm-t" href="${esc(r.url)}"${r.ext ? ' target="_blank" rel="noopener"' : ""} ${ev}>${esc(r.kind === "repo" ? `${r.who}님이 ${r.title}` : r.title)}</a>
+      <p class="cm-m"><b>${esc(r.board)}</b>${r.kind === "repo" ? "" : `<span>${esc(r.who)}</span>`}<span>${esc(ago(r.at))}</span>${reply ? `<span>${esc(reply)}</span>` : ""}${r.pin ? '<span class="lg-pin">고정</span>' : ""}</p>
+    </li>`;
+  }
   function renderHome(el, data, rows) {
     let repoShown = 0;
     const latest = rows.filter((r) => !r.pin).filter((r) => r.kind !== "repo" || ++repoShown <= HOME_REPO).slice(0, HOME_LATEST);
     const shown = [...rows.filter((r) => r.pin), ...latest];
-    el.innerHTML = `${shown.length ? listHTML(shown, "home") : '<p class="lg-none">아직 올라온 소식이 없습니다.</p>'}
-      <p class="lg-more"><a href="lounge.html" data-event="lounge_more" data-event-params='{"placement":"home"}'>새 소식 모두 보기<span aria-hidden="true"> →</span></a><span class="lg-or">궁금한 것은 ${writeLink(data, "home")}</span></p>`;
+    el.innerHTML = `${shown.length ? `<ol class="cm-list">${shown.map(sideRowHTML).join("")}</ol>` : '<p class="lg-none">아직 올라온 글이 없습니다.</p>'}
+      <p class="cm-acts"><a class="btn" href="${esc(writeUrl(data))}" target="_blank" rel="noopener" data-event="lounge_write" data-event-params='{"category":"any","placement":"home"}'>질문하기</a><a class="cm-all" href="lounge.html" data-event="lounge_more" data-event-params='{"placement":"home"}'>커뮤니티 전체 보기<span aria-hidden="true"> →</span></a></p>`;
   }
 
   function renderPage(el, data, rows) {
