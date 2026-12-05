@@ -274,6 +274,7 @@
     el.innerHTML = [part(v.runners, "명이 러너로 참여"), part(v.projects, "개 프로젝트"), part(v.stars, " GitHub 스타"), part(v.events, "명 행사 참가")].join("");
   }
   function renderGrowth(animate = true) {
+    if (!$("#growth")) return;
     growthTiles = growthSeries();
     const box = $("#growth");
     renderContribStats();
@@ -291,7 +292,7 @@
       </li>`;
     }).join("");
     const ev = box.querySelector('.tile[data-key="events"]');
-    if (ev) ev.insertAdjacentHTML("beforeend", `<a class="tile-link" href="#events" aria-label="행사 보기"></a>`);
+    if (ev) ev.insertAdjacentHTML("beforeend", `<a class="tile-link" href="about.html#events" aria-label="행사 보기"></a>`);
     box.querySelectorAll(".tile").forEach((el, i) => {
       const t = growthTiles[i];
       if (t.series.length > 1) drawSpark(el, t);
@@ -311,6 +312,8 @@
   const pad2 = (n) => String(n).padStart(2, "0");
   /* levels read as "Level 0".."Level 4"; the ids stay L0..L4 in data and links */
   const LV = (id) => (id ? `Level ${String(id).replace(/^L/, "")}` : "");
+  /* GitHub stars of a team repository (data/stats.json, refreshed on every deploy and once a day) */
+  const starHTML = (r) => (r && !r.kind && r.stars ? `<span class="gh-n" aria-label="GitHub 별 ${fmt(r.stars)}개">${icons.star}${fmt(r.stars)}</span>` : "");
   const DAY = 864e5;
   const ageDays = (iso) => (iso ? Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / DAY)) : null);
   function ago(iso) {
@@ -372,6 +375,7 @@
     return `<li class="ls${done ? " done" : ""}" data-id="${esc(r.repo)}" data-line="${primaryLine(r)}">
       ${k ? `<span class="ls-n" aria-hidden="true">${done ? "✓" : k}</span>` : `<span class="ls-dot" aria-hidden="true"></span>`}
       <button type="button" class="ls-t" data-open="${esc(r.repo)}"><b>${esc(r.title)}${live}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</button>
+      ${starHTML(r)}
       ${quest ? `<button type="button" class="ls-ck" data-clear="${esc(r.repo)}" aria-pressed="${done}" aria-label="${esc(r.title)}: ${done ? "클리어함, 누르면 취소" : "클리어 표시"}">${done ? "클리어" : "했어요"}</button>` : ""}
     </li>`;
   }
@@ -525,7 +529,7 @@
       lv.outcome ? `<p class="sy-f"><b>끝나면</b><span>${esc(lv.outcome)}</span></p>` : "",
       extras.length ? `<p class="sy-f"><b>직접 해 보기</b><span class="sy-links">${extras.map((m) => `<a href="${esc(m.href)}"${/^https?:/.test(m.href) ? ' target="_blank" rel="noopener"' : ""} data-event="click_level_extra" data-event-params='${esc(JSON.stringify({ level: lv.id, target: m.title }))}'>${esc(m.title)}</a>`).join("")}</span></p>` : "",
       books.length ? `<p class="sy-f"><b>함께 보는 교재</b><span class="sy-links">${books.map((b) => `<button type="button" data-open="${esc(b.repo)}" data-id="${esc(b.repo)}">${esc(b.mapLabel || b.title)}</button>`).join("")}</span></p>` : "",
-      repos.length ? `<div class="sy-f"><b>${build ? "함께 만드는 레포" : "자료를 만든 레포"}</b><ul class="lr-repos">${repos.map(([r, note]) => `<li data-id="${esc(r.repo)}" data-line="${primaryLine(r)}"><button type="button" data-open="${esc(r.repo)}" title="${esc(note)}"><i aria-hidden="true"></i>${esc(r.title)}${r.status === "running" ? `<span class="ls-live">진행 중</span>` : ""}</button></li>`).join("")}</ul></div>` : "",
+      repos.length ? `<div class="sy-f"><b>${build ? "함께 만드는 레포" : "자료를 만든 레포"}</b><ul class="lr-repos">${repos.map(([r, note]) => `<li data-id="${esc(r.repo)}" data-line="${primaryLine(r)}"><button type="button" data-open="${esc(r.repo)}" title="${esc(note)}"><i aria-hidden="true"></i>${esc(r.title)}${r.status === "running" ? `<span class="ls-live">진행 중</span>` : ""}${starHTML(r)}</button></li>`).join("")}</ul></div>` : "",
       crew.length ? `<p class="sy-f lr-crew"><b>만든 Builder</b>${crew.slice(0, 6).map((n) => `<span class="lr-who">${avatarHTML(n, "sm")}<span>${esc(n)}</span></span>`).join("")}${crew.length > 6 ? `<i>외 ${crew.length - 6}명</i>` : ""}</p>` : ""
     ].join("");
     const goal = cleared ? `<div class="lr-clear"><b>클리어</b><span>여권에 스탬프가 찍혔습니다.</span><button type="button" class="btn sm" data-card="${lv.id}">완주 카드 만들기</button></div>` : "";
@@ -612,6 +616,8 @@
     const mine = myLevel(), lv = mine && levelOf(mine.level);
     const n = state.leveltest.questions.length;
     box.classList.toggle("lt-slim", !lv);
+    /* before the test, the hero's one line ("처음이라면 3분 레벨 진단부터") is the way in; this card is for the result */
+    box.hidden = !lv;
     box.innerHTML = lv
       ? `<p class="lt-t"><span class="lt-k">내 레벨</span><b>${LV(lv.id)} · ${esc(lv.tier || lv.name)}</b><span class="lt-s">${esc(bandLine(mine))}</span></p>
         <div class="lt-acts"><button type="button" class="pill solid" data-goto-level="${lv.id}">내 레벨 열기</button><button type="button" class="pill" data-test-open="retry">다시 진단</button></div>`
@@ -890,6 +896,8 @@
   function renderContrib() {
     const list = builderStats();
     state.people = list;
+    /* the home page only needs the list (for a Builder's history); the cards live on the about page */
+    if (!$("#top3")) return;
     const cohorts = [...new Set(state.projects.map((p) => p.cohort))].sort((a, b) => a - b);
     const terms = new Map(state.projects.map((p) => [p.cohort, p.term]));
     const stripLabel = (p) => tenure(p);
@@ -921,7 +929,7 @@
     $("#roster").innerHTML = head + `<ol class="ro-list">${list.map((p) => `<li class="ro" data-line="${p.line}" data-person-row="${esc(p.name)}">
       <span class="ro-who"><span class="ro-rank">${p.rank}</span>${avatarHTML(p.name, "sm")}<span><button type="button" class="ro-name" data-person="${esc(p.name)}">${esc(p.name)}<span class="ro-medal" title="${esc(tierOf(p).name)}">${tierMedal(p, 16)}</span></button><span class="ro-span">${esc(tierOf(p).name)}${specialsOf(p).map((m) => ` · ${esc(m.name)}`).join("")}</span></span></span>
       ${stripHTML(p)}
-      <ul class="ro-projects">${p.items.slice(-3).reverse().map((i) => `<li><span class="c">${i.cohort}기</span>${i.repo ? `<button type="button" data-open="${esc(i.repo)}" title="${esc(`${i.name} · 레포: ${i.title}`)}">${esc(i.name)}</button>` : i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener" title="${esc(i.name)}">${esc(i.name)}</a>` : `<span title="${esc(i.name)}">${esc(i.name)}</span>`}${i.live ? `<span class="live-dot">진행 중</span>` : ""}</li>`).join("")}${p.items.length > 3 ? `<li><button type="button" class="ro-more" data-person="${esc(p.name)}">이전 프로젝트 ${p.items.length - 3}개 더 보기</button></li>` : ""}</ul>
+      <ul class="ro-projects">${p.items.slice(-3).reverse().map((i) => `<li><span class="c">${i.cohort}기</span>${i.repo ? `<button type="button" data-open="${esc(i.repo)}" title="${esc(`${i.name} · 레포: ${i.title}`)}">${esc(i.name)}</button>${starHTML(state.repos.get(i.repo))}` : i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener" title="${esc(i.name)}">${esc(i.name)}</a>` : `<span title="${esc(i.name)}">${esc(i.name)}</span>`}${i.live ? `<span class="live-dot">진행 중</span>` : ""}</li>`).join("")}${p.items.length > 3 ? `<li><button type="button" class="ro-more" data-person="${esc(p.name)}">이전 프로젝트 ${p.items.length - 3}개 더 보기</button></li>` : ""}</ul>
       <span class="ro-total tot"><b>러너 ${fmt(p.runners)}명</b><span>프로젝트 ${p.projects}개</span></span>
     </li>`).join("")}</ol>`;
     wireAvatars($("#top3")); wireAvatars($("#people-rail")); wireAvatars($("#roster"));
@@ -988,7 +996,7 @@
         <ul class="p-stats"><li><b>${p.projects}</b>프로젝트</li><li><b>${p.cohorts.length}</b>기수</li><li><b>${fmt(p.runners)}</b>함께한 러너</li><li><b>${repos.length}</b>레포</li></ul>
         <h3 class="p-h">이력</h3>
         <ol class="p-timeline">${events.map(item).join("")}</ol>
-        ${repos.length ? `<h3 class="p-h">관련 레포</h3><div class="p-repos">${repos.map((r) => `<button type="button" data-open="${esc(r.repo)}" data-line="${primaryLine(r)}"><span class="num" aria-hidden="true"></span>${esc(r.title)}</button>`).join("")}</div>` : ""}
+        ${repos.length ? `<h3 class="p-h">관련 레포</h3><div class="p-repos">${repos.map((r) => `<button type="button" data-open="${esc(r.repo)}" data-line="${primaryLine(r)}"><span class="num" aria-hidden="true"></span>${esc(r.title)}${starHTML(r)}</button>`).join("")}</div>` : ""}
       </div>`;
     wireAvatars($("#station-body"));
     const d = dialog();
@@ -1061,6 +1069,7 @@
 
   /* the legend doubles as a filter: pick a track to keep only its line */
   function renderLegend() {
+    if (!$("#line-legend")) return;
     const count = (id) => [...state.repos.values()].filter((r) => (r.lines || []).includes(id)).length;
     $("#line-legend").innerHTML = `<li class="ll-k">노선 골라 보기</li>` + state.lineList.map((l) => `<li data-line="${l.id}"><button type="button" class="ll" data-focus-line="${l.id}" aria-pressed="false" title="${esc(l.description || "")}"><span class="ln-no" aria-hidden="true">${l.number}</span>${esc(l.name)}<span class="ll-n">역 ${count(l.id)}</span></button></li>`).join("");
     if (!$("#line-desc")) $("#line-legend").insertAdjacentHTML("afterend", `<p class="line-desc" id="line-desc" aria-live="polite"></p>`);
@@ -1131,20 +1140,21 @@
     setTimeout(() => flash(el), reduceMotion ? 0 : 550);
   }
 
-  /* ---------- book and lecture (hero) ---------- */
+  /* ---------- book and lecture (under the main materials) ---------- */
   /* the book the team translated and the lecture built on it: one click to Hanbit */
   function renderPartner() {
+    const box = $("#partner-list");
+    if (!box) return;
     const items = (state.map.paid || []).filter((p) => p.cover);
-    $("#partner-list").innerHTML = items.map((p) => {
+    box.innerHTML = items.map((p) => {
       const out = (p.links || [])[0];
       const who = p.type === "도서" ? "인과추론팀 옮김" : `강사 ${p.credit || ""}`;
-      return `<li class="pt-card">
-        <a class="pt-main" href="${esc(out ? out.url : "#curriculum")}" target="_blank" rel="noopener" aria-label="${esc(`${p.type} ${p.title}, 한빛미디어에서 보기`)}">
-          <img class="pt-img ${p.type === "도서" ? "book" : "wide"}" src="${esc(p.cover)}" alt="" width="${p.type === "도서" ? 26 : 48}" height="34">
-          <span class="pt-text"><b>${esc(p.shortTitle || p.title)}</b><span class="pt-lv"><span class="pt-type">${esc(p.type)}</span>${esc(who)}</span></span>
-          <svg class="pt-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4h6v6M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      return `<li class="hb-card">
+        <a class="hb-main" href="${esc(out ? out.url : "#curriculum")}" target="_blank" rel="noopener" aria-label="${esc(`${p.type} ${p.title}, 한빛미디어에서 보기`)}">
+          <img class="hb-img ${p.type === "도서" ? "book" : "wide"}" src="${esc(p.cover)}" alt="" loading="lazy">
+          <span class="hb-text"><b>${esc(p.title)}</b><span class="hb-who"><span class="hb-type">${esc(p.type)}</span>${esc([who, p.meta].filter(Boolean).join(" · "))}</span></span>
+          <svg class="hb-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4h6v6M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <button type="button" class="pt-goto" data-goto="${esc(p.id)}" aria-label="${esc(`커리큘럼 ${LV(p.level)}에서 보기`)}">${esc(LV(p.level))}</button>
       </li>`;
     }).join("");
   }
@@ -1164,24 +1174,22 @@
     const stars = (f) => { const r = f.repo && state.repos.get(f.repo); return (r && r.stars) || 0; };
     const all = state.starts || [];
     const list = [...all.filter((f) => f.icon === "youtube"), ...all.filter((f) => f.icon !== "youtube").sort((a, b) => stars(b) - stars(a))];
-    const firstDoc = list.findIndex((f) => f.icon !== "youtube");
-    box.innerHTML = list.map((f, i) => {
-      const split = i > 0 && i === firstDoc;
+    box.innerHTML = list.map((f) => {
       const r = f.repo && state.repos.get(f.repo);
       const ext = !/^https:\/\/causalinferencelab\.github\.io\//.test(f.url);
-      const ev = (target) => `data-event="start_click" data-event-params='${esc(JSON.stringify({ target, placement: "hero" }))}'`;
+      const ev = (target) => `data-event="start_click" data-event-params='${esc(JSON.stringify({ target, placement: "start" }))}'`;
       const star = r && r.stars ? `<a class="gh" href="https://github.com/CausalInferenceLab/${esc(r.repo)}" target="_blank" rel="noopener" aria-label="${esc(f.title)} GitHub 저장소, 별 ${fmt(r.stars)}개" ${ev(`${f.target}_github`)}>${icons.star}${fmt(r.stars)}</a>` : "";
-      return `<li${split ? ' class="docs-start"' : ""}><a class="sm" href="${esc(f.url)}" data-material${ext ? ' target="_blank" rel="noopener"' : ""} ${ev(f.target)}>${START_ICON[f.icon] || ""}<span class="tx"><span class="t">${esc(f.title)}</span><span class="d">${esc(f.desc)}</span></span></a>${star}</li>`;
+      return `<li class="st-card"><a class="st-main" href="${esc(f.url)}" data-material${ext ? ' target="_blank" rel="noopener"' : ""} ${ev(f.target)}>${START_ICON[f.icon] || ""}<span class="tx"><span class="t">${esc(f.title)}</span><span class="d">${esc(f.desc)}</span></span></a>${star}</li>`;
     }).join("");
   }
-  /* the team's open-source projects in the hero: name, what kind of project, GitHub stars */
+  /* the team's open-source projects: what kind of project, name, one line, GitHub stars */
   function renderFeatured() {
-    $("#featured").innerHTML = (state.featured || []).map((f) => {
+    const box = $("#featured");
+    if (!box) return;
+    box.innerHTML = (state.featured || []).map((f) => {
       const r = f.repo && state.repos.get(f.repo);
-      const stars = r && r.stars ? `<span class="st" aria-label="GitHub 별 ${fmt(r.stars)}개">${icons.star}${fmt(r.stars)}</span>` : "";
-      return `<li><a href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.desc || "")}" data-repo="${esc(f.repo || "")}"${r ? ` data-line="${primaryLine(r)}"` : ""}>
-        <span class="t">${esc(f.short || f.title)}</span>
-        <span class="m"><span class="tag">${esc(f.tag)}</span>${stars}</span></a></li>`;
+      return `<li><a href="${esc(f.url)}" target="_blank" rel="noopener" data-repo="${esc(f.repo || "")}"${r ? ` data-line="${primaryLine(r)}"` : ""}>
+        <span class="tag">${esc(f.tag)}</span><span class="t">${esc(f.short || f.title)}</span><span class="d">${esc(f.desc || "")}</span>${starHTML(r)}</a></li>`;
     }).join("");
   }
 
@@ -1197,7 +1205,7 @@
     const hl = $("#academy");
     if (hl) {
       const years = (re) => st.items.filter((x) => re.test(x.id)).map((x) => x.year).sort().join("·");
-      hl.innerHTML = `<a href="#stage" data-event="click_conference" data-event-params='${esc(JSON.stringify({ conference: "all", placement: "banner" }))}'><b>With ${esc(st.host)}</b><span>비즈니스 실험 심포지엄 ${years(/^kbes/)} · 인과추론 여름 워크숍 ${years(/^kswci/)}</span></a>`;
+      hl.innerHTML = `<a href="about.html#stage" data-event="click_conference" data-event-params='${esc(JSON.stringify({ conference: "all", placement: "banner" }))}'><b>With ${esc(st.host)}</b><span>비즈니스 실험 심포지엄 ${years(/^kbes/)} · 인과추론 여름 워크숍 ${years(/^kswci/)}</span></a>`;
     }
   }
 
@@ -1248,7 +1256,7 @@
     const title = open ? "참가자 모집 중" : su.state === "soon" ? "참가 신청 예정" : d === 0 ? "오늘 행사" : `행사 D-${d}`;
     const sub = open ? `${name} · ${next.signupEnd ? `${md(next.signupEnd)} 마감` : ""}` : su.state === "soon" ? `${name} · ${md(next.signupStart)} 오픈` : `${name} · ${dot(next.date)}`;
     el.className = `hdr-ev ${open ? "open" : su.state}`;
-    if (open) { el.href = next.link; el.target = "_blank"; el.rel = "noopener"; } else { el.href = "#events"; el.removeAttribute("target"); el.removeAttribute("rel"); }
+    if (open) { el.href = next.link; el.target = "_blank"; el.rel = "noopener"; } else { el.href = "about.html#events"; el.removeAttribute("target"); el.removeAttribute("rel"); }
     el.setAttribute("aria-label", `${name} ${title}${open ? ", 신청 페이지 열기" : ", 행사 안내로 이동"}`);
     el.dataset.event = "click_event";
     el.dataset.eventParams = JSON.stringify({ event_order: next.order, action: open ? "signup" : "event_info", placement: "header" });
@@ -1285,8 +1293,8 @@
     const steps = [
       ["배우기", `자료 ${materials}개, 무료`, "#curriculum"],
       ["기여하기", people ? `최근 30일 ${people}명` : "이슈 하나, PR 하나부터", "https://github.com/search?q=org%3ACausalInferenceLab+is%3Aissue+is%3Aopen&type=issues"],
-      ["이름이 올라가기", `Builder ${state.builders.length}명${runners ? ` · 러너 ${fmt(runners.cumulative)}명` : ""}`, "#contrib"],
-      ["공유하기", "Builder 페이지·완주 카드", "#contrib"]
+      ["이름이 올라가기", `Builder ${state.builders.length}명${runners ? ` · 러너 ${fmt(runners.cumulative)}명` : ""}`, "about.html#contrib"],
+      ["공유하기", "Builder 페이지·완주 카드", "about.html#contrib"]
     ];
     box.innerHTML = steps.map(([t, n, href], i) => `<li><a href="${href}"${/^https:/.test(href) ? ' target="_blank" rel="noopener"' : ""} data-event="loop_click" data-event-params='${esc(JSON.stringify({ step: i + 1 }))}'><span class="lp-n">${i + 1}</span><b>${t}</b><span>${esc(n)}</span></a></li>`).join("") +
       `<li class="lp-back" aria-hidden="true">내가 공유한 Builder 페이지나 완주 카드를 본 사람이 다시 1. 배우기부터 시작합니다 ↺</li>`;
@@ -1334,7 +1342,7 @@
     const note = $("#hs-note");
     if (note) {
       const items = d.topics.reduce((n, t) => n + (t.items || []).length, 0);
-      const line = (terms) => `<a href="library.html">자료 ${items}개</a>와 <a href="library.html?view=glossary">${terms ? `용어 ${terms}개` : "용어집"}</a>에서 찾습니다.`;
+      const line = (terms) => `<a href="library.html">자료 ${items}개</a>, <a href="library.html?view=glossary">${terms ? `용어 ${terms}개` : "용어집"}</a>, <a href="lounge.html">라운지 글</a>에서 함께 찾고, 없으면 질문으로 올립니다.`;
       note.innerHTML = line(0);
       getJSON("data/glossary.json").then((g) => { note.innerHTML = line((g.sections || []).reduce((n, x) => n + (x.terms || []).length, 0)); }).catch(() => {});
     }
@@ -1342,6 +1350,7 @@
 
   /* the next Data Forum gets the space; past ones are one line each */
   function renderEvents() {
+    if (!$("#event-list")) return;
     const list = [...state.events].sort((a, b) => b.order - a.order);
     const upcoming = list.find((e) => e.upcoming), past = list.filter((e) => !e.upcoming);
     /* after the day, the forum that just ended keeps the big card for six weeks: date, place, timetable, poster, recap */
@@ -1454,6 +1463,7 @@
   }
 
   function renderMap() {
+    if (!$("#metro")) return;
     const m = state.map;
     const root = $("#metro");
     const title = root.querySelector("title");
@@ -1959,7 +1969,8 @@
     /* a search from the hero or the topics section goes to the library page, which records the words it searched */
     document.addEventListener("submit", (e) => {
       const f = e.target.closest(".hero-search, .tp-search");
-      if (f) track("start_click", { target: "library_search", placement: f.classList.contains("hero-search") ? "hero" : "topics" });
+      /* the hub's question box is answered by Pseudo in place (helper.js sends helper_ask) */
+      if (f && !f.matches("[data-pseudo-form]")) track("start_click", { target: "library_search", placement: f.classList.contains("hero-search") ? "hero" : "topics" });
     });
     document.addEventListener("click", (e) => {
       const fa = e.target.closest("#featured a");
@@ -2072,8 +2083,8 @@
   }
   function navSpy() {
     if (!("IntersectionObserver" in window)) return;
-    /* 참여하기, the last stop, is Pseudo rather than a section: the line reaches it at the end of the page */
-    const ids = ["curriculum", "topics", "contrib", "events", "posts"];
+    /* the other stops are pages of their own: the line stops at the curriculum */
+    const ids = ["curriculum"];
     const seen = new Map();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
@@ -2081,18 +2092,17 @@
       paintNav();
     }, { rootMargin: "-45% 0px -50% 0px" });
     ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-    /* the nav is a line through the six sections: --p is how far down that line the reader is (0 to 1) */
+    /* the nav is a line through its stops: --p is how far down that line the reader is (0 to 1) */
     const nav = $(".site-nav");
     if (!nav) return;
     let queued = false;
     const update = () => {
       queued = false;
-      const tops = ids.map((id) => document.getElementById(id)).filter(Boolean).map((el) => el.getBoundingClientRect().top + scrollY);
-      tops.push(Math.max(tops[tops.length - 1] + 1, document.documentElement.scrollHeight - innerHeight * 0.55 - 2));
+      const tops = ids.map((id) => document.getElementById(id)).filter((el) => el && !el.hidden).map((el) => el.getBoundingClientRect().top + scrollY);
       const y = scrollY + innerHeight * 0.45;
       let p = 0;
       tops.forEach((t, i) => { if (y >= t) p = i + (i + 1 < tops.length ? Math.min(1, (y - t) / (tops[i + 1] - t)) : 0); });
-      nav.style.setProperty("--p", (p / Math.max(1, tops.length - 1)).toFixed(3));
+      nav.style.setProperty("--p", (p / Math.max(1, nav.querySelectorAll("a.stn").length - 1)).toFixed(3));
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener("scroll", queue, { passive: true });

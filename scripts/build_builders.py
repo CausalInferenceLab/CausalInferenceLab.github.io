@@ -132,7 +132,7 @@ def head(title, desc, url, image):
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="/" aria-label="Causal Inference Hub 처음으로"><img class="brand-logo" src="/assets/img/team-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Causal Inference Hub</span><span class="brand-sub">가짜연구소 인과추론팀</span></span></a>
-    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/library.html" class="stn s-topics">자료실</a><a href="/builders/" class="stn s-ml" aria-current="page">Builder</a><a href="/#events" class="stn s-exp">행사</a><a href="/#posts" class="stn s-behavior">연재</a><a href="/#join" class="stn s-research" data-event="click_join" data-event-params='{{"target":"pseudo","source":"nav"}}'>참여하기</a></nav>
+    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/lounge.html" class="stn s-lounge">커뮤니티</a><a href="/about.html" class="stn s-ml">소개</a><a href="/library.html" class="stn s-topics">자료실</a></nav>
     <a class="hdr-ev" id="hdr-event" hidden></a>
     <button type="button" class="pass-btn" data-passport aria-label="활동 여권 열기">여권 <b data-passport-count>0/9</b></button>
   </div>
@@ -323,7 +323,7 @@ def page(p, repos, projects, terms):
           <h2 id="h-medal">Builder 메달</h2>
           <p class="bp-tier-line">{medal_svg(t, 40, len(p["cohorts"]), uid="tier-s")}<span><b>{esc(t["name"])}</b>Builder로 연 기수 {len(p["cohorts"])}개 · 기준: {esc(t["rule"])}</span></p>
           {f'<ul class="p-ribbons">{ribbons}</ul>' if ribbons else ''}
-          <p>오래 함께한 Builder에게는 학회와 Data Forum에서 발표할 기회가 열립니다. <a href="/#stage">학회와 함께 여는 무대</a></p>
+          <p>오래 함께한 Builder에게는 학회와 Data Forum에서 발표할 기회가 열립니다. <a href="/about.html#stage">학회와 함께 여는 무대</a></p>
           <a class="btn ghost sm" href="{esc(medal_file)}" download="causal-inference-hub-{esc(slug)}-medal.svg">메달 이미지 받기</a>
         </section>
         <section class="bp-badge" aria-labelledby="h-badge">
@@ -359,7 +359,7 @@ def index_page(ranked):
     total_projects = len(load("projects.json"))
     body = f"""<main id="main" class="bp">
   <div class="wrap">
-    <a class="back" href="/#contrib">허브로 돌아가기</a>
+    <a class="back" href="/about.html#contrib">허브로 돌아가기</a>
     <h1 class="bi-title">Builder</h1>
     <p class="bi-sub">인과추론팀에서 프로젝트를 연 사람들입니다. {len(ranked)}명이 프로젝트 {total_projects}개를 열었습니다. 이름을 누르면 이력과 배지가 있습니다.</p>
     <ol class="bi-list">{cards}</ol>

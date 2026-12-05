@@ -24,7 +24,7 @@
     const title = open ? "참가자 모집 중" : state === "soon" ? "참가 신청 예정" : d === 0 ? "오늘 행사" : `행사 D-${d}`;
     const sub = open ? `${name} · ${next.signupEnd ? `${md(next.signupEnd)} 마감` : ""}` : state === "soon" ? `${name} · ${md(next.signupStart)} 오픈` : `${name} · ${dot(next.date)}`;
     el.className = `hdr-ev ${open ? "open" : state}`;
-    if (open) { el.href = next.link; el.target = "_blank"; el.rel = "noopener"; } else el.href = `${ROOT}#events`;
+    if (open) { el.href = next.link; el.target = "_blank"; el.rel = "noopener"; } else el.href = `${ROOT}about.html#events`;
     el.setAttribute("aria-label", `${name} ${title}${open ? ", 신청 페이지 열기" : ", 행사 안내로 이동"}`);
     el.dataset.event = "click_event";
     el.dataset.eventParams = JSON.stringify({ event_order: next.order, action: open ? "signup" : "event_info", placement: "header" });

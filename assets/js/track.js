@@ -77,7 +77,7 @@
   const WEBBOOK = "Causal-Inference-with-Python";
   const LIVE_HOSTS = ["causalinferencelab.github.io", "causalinference.pseudo-lab.com"];
   const SPOTS = [
-    ["#featured", "featured"], [".partner", "partner"], ["#station-dialog", "station"], ["#daily", "daily"], ["#posts", "posts"], ["#passport-dialog", "passport"],
+    ["#featured", "featured"], [".hb", "partner"], ["#station-dialog", "station"], ["#daily", "daily"], ["#news", "news"], ["#passport-dialog", "passport"],
     ["#shelf, #week, .spot", "curriculum"], [".gm", "game"], [".lab", "lab"], [".lib", "library"], ["#topics", "topics"], [".bp", "builder_page"],
     [".post-related, .reader, .prose", "article"], ["#lt-sheet", "level_test"], [".site-footer", "footer"], [".hp", "helper"], [".banner", "banner"]
   ];
