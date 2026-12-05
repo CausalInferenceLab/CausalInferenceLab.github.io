@@ -3298,3 +3298,7 @@ a.cont-chip { text-decoration: none; }
 }
 .hero-search.ask .hs-box input { text-overflow: ellipsis; }
 .hero-search.ask .hs-box input::placeholder { text-overflow: ellipsis; }
+.hp.near-box:not(.open) .hp-open { opacity: 0; transform: scale(.8); pointer-events: none; }
+.hp.near-box:not(.open) .hp-say { display: none; }
+/* on a phone, once Pseudo has answered, the starter questions make room for the answer and its own follow-ups */
+@media (max-width: 640px) { .asked > .hs-pop button { display: none; } .asked > .pa { margin-top: 12px; } }
