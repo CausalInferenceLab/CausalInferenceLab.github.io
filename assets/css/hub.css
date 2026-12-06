@@ -2644,8 +2644,8 @@ a.cont-chip { text-decoration: none; }
 .st-card .gh { margin-right: 12px; padding: 5px 9px; border-radius: 999px; background: var(--surface-2); text-decoration: none; }
 .st-card .gh:hover { color: var(--ink); }
 .st-main:focus-visible, .st-card .gh:focus-visible, .hb-main:focus-visible, .os-grid a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
-/* the book and the lecture with Hanbit Media: the same quiet cards as the rest, with a small mark */
-.hb { margin-top: 28px; }
+/* the book and the lecture with Hanbit Media, first under the heading: the same quiet cards as the rest, with a small mark */
+.hb { margin-bottom: 20px; }
 .hb-mark { align-self: center; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .hb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .hb-card { min-width: 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); }
@@ -2714,10 +2714,10 @@ a.cont-chip { text-decoration: none; }
   .home-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ht-main { display: contents; }
   .home-top .section-head { order: 1; }
-  .home-top .st-grid { order: 2; }
-  .cm { order: 3; position: static; margin-top: 20px; }
-  .home-top .os { order: 4; }
-  .home-top .hb { order: 5; }
+  .home-top .hb { order: 2; }
+  .home-top .st-grid { order: 3; }
+  .cm { order: 4; position: static; margin-top: 20px; }
+  .home-top .os { order: 5; }
 }
 @media (max-width: 760px) { .home-top .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-top .os-grid li:nth-child(3) { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .home-top .st-grid, .home-top .os-grid { grid-template-columns: minmax(0, 1fr); } .home-top .os-grid li:nth-child(3) { grid-column: auto; } }
