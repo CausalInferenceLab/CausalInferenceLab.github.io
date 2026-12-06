@@ -2644,8 +2644,8 @@ a.cont-chip { text-decoration: none; }
 .st-card .gh { margin-right: 12px; padding: 5px 9px; border-radius: 999px; background: var(--surface-2); text-decoration: none; }
 .st-card .gh:hover { color: var(--ink); }
 .st-main:focus-visible, .st-card .gh:focus-visible, .hb-main:focus-visible, .os-grid a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
-/* the book and the lecture with Hanbit Media, first under the heading: the same quiet cards as the rest, with a small mark */
-.hb { margin-bottom: 20px; }
+/* the book and the lecture with Hanbit Media, right under the six main materials: the same quiet cards as the rest, with a small mark */
+.hb { margin-top: 24px; }
 .hb-mark { align-self: center; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .hb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .hb-card { min-width: 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); }
@@ -2714,8 +2714,8 @@ a.cont-chip { text-decoration: none; }
   .home-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ht-main { display: contents; }
   .home-top .section-head { order: 1; }
-  .home-top .hb { order: 2; }
-  .home-top .st-grid { order: 3; }
+  .home-top .st-grid { order: 2; }
+  .home-top .hb { order: 3; }
   .cm { order: 4; position: static; margin-top: 20px; }
   .home-top .os { order: 5; }
 }
@@ -2733,11 +2733,16 @@ a.cont-chip { text-decoration: none; }
 .hp.near-box:not(.open) .hp-say { display: none; }
 /* on a phone, once Pseudo has answered, the starter questions make room for the answer and its own follow-ups */
 @media (max-width: 640px) { .asked > .hs-pop button { display: none; } .asked > .pa { margin-top: 12px; } }
-/* Pseudo's greeting above the question box: the space is always there, so nothing jumps when it speaks */
-.hs-hello { display: flex; width: 100%; max-width: 720px; min-height: 38px; margin: 16px 0 -6px; opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease; }
-.hs-hello.on { opacity: 1; transform: none; }
-.hs-hello .ph-t { position: relative; padding: 8px 14px; border-radius: 14px; background: #fff; color: #1E2160; font-size: 14.5px; font-weight: 600; line-height: 1.5; text-align: left; }
-.hs-hello .ph-t::after { content: ""; position: absolute; left: 24px; bottom: -5px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .hs-hello { transition: none; } }
-@media (max-width: 860px) { .hero .banner-main > .hs-hello { order: 1; } }
-@media (max-width: 640px) { .hs-hello { min-height: 56px; align-items: flex-end; } .hs-hello .ph-t { font-size: 13.5px; padding: 7px 12px; } }
+/* a shorter hero: the Pseudo Lab mark sits in the top-left corner, and Pseudo's greeting is the box's own placeholder */
+.hero .banner.banner-simple { padding: 40px 48px 32px; }
+.hero .banner.banner-simple .banner-kicker { position: absolute; top: 20px; left: 26px; margin: 0; }
+.hero .banner.banner-simple .banner-kicker img { height: 26px; }
+.hero .banner.banner-simple .banner-lede { margin-top: 8px; }
+.hero .banner.banner-simple .hero-search.ask { margin-top: 20px; }
+@media (max-width: 860px) {
+  .hero .banner.banner-simple { padding: 56px 20px 24px; }
+  .hero .banner.banner-simple .banner-kicker { top: 16px; left: 20px; }
+  .hero .banner.banner-simple .banner-kicker img { height: 22px; }
+}
+.hero .banner.banner-simple .banner-main { position: static; }
+@media (max-width: 420px) { .hero-search.ask .hs-box input::placeholder { font-size: 14px; letter-spacing: -.02em; } }
