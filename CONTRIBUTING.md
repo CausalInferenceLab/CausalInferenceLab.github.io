@@ -96,7 +96,7 @@ python3 scripts/builder_cards.py
 
 ## 라운지
 
-커뮤니티(`lounge.html`, 홈에서는 주요 자료 옆의 ‘커뮤니티’ 칸)는 이 저장소의 GitHub Discussions(라운지), `data/articles.json`의 연재 글, `data/activity.json`의 레포 소식을 한 목록으로 보여 줍니다. 연재는 ‘연재’, 레포 활동은 ‘레포 소식’ 게시판으로 들어가고, `pin`이 있는 글이 맨 위, 나머지는 최신순입니다. 홈에는 고정 글과 최신 네 개(그중 레포 소식은 둘까지)가 제목만 보이고, ‘질문하기’와 ‘커뮤니티 전체 보기’가 붙습니다. 첫 화면 질문 상자에서 Pseudo가 답을 못 찾으면 라운지 글쓰기로 이어 줍니다(`lounge_write`의 placement `pseudo_answer`). 글쓰기와 답, 수정, 삭제는 모두 GitHub에서 하고, 허브는 읽기만 합니다.
+커뮤니티(`lounge.html`, 홈에서는 주요 자료 옆의 ‘커뮤니티’ 칸)는 이 저장소의 GitHub Discussions(라운지)와 `data/articles.json`의 연재 글을 한 목록으로 보여 줍니다. 글만 올라오고, PR이나 커밋 같은 레포 활동은 넣지 않습니다. 연재는 ‘연재’ 게시판으로 들어가고, `pin`이 있는 글이 맨 위, 나머지는 최신순입니다. 홈에는 고정 글과 최신 네 개가 제목만 보이고, ‘질문하기’와 ‘커뮤니티 전체 보기’가 붙습니다. 첫 화면 질문 상자에서 Pseudo가 답을 못 찾으면 라운지 글쓰기로 이어 줍니다(`lounge_write`의 placement `pseudo_answer`). 글쓰기와 답, 수정, 삭제는 모두 GitHub에서 하고, 허브는 읽기만 합니다.
 
 - **게시판:** Discussions 카테고리 `질문`(Question / Answer 형식), `공유`, `회고`, `소식`. 허브는 이름으로 게시판을 알아봅니다. 글쓰기 버튼은 GitHub의 카테고리 고르기 화면으로 연결합니다.
 - **갱신:** 글이나 답이 생기거나 바뀌면 배포 워크플로가 돌아 `scripts/build_lounge.py`가 `data/lounge.json`을 새로 씁니다. 매일 배포와 수동 실행에서도 갱신됩니다. 저장소의 `data/lounge.json`은 처음 화면용 빈 파일입니다.
@@ -114,7 +114,7 @@ python3 scripts/builder_cards.py
 
 `assets/js/track.js`의 `hubTrack(이름, 파라미터)`가 GA4로 이벤트를 보냅니다. 허브는 `assets/js/ga.js`에서 자체 Google 태그(`G-CS9K0E86LR`, 허브 GA4 속성의 스트림)만 불러오고, 웹북 태그와는 섞이지 않습니다. GA4가 설치되지 않았으면 아무 일도 하지 않습니다. 이벤트 이름과 파라미터는 PM 문서의 이벤트 사전을 따르고, 새 이벤트를 넣을 때는 사전에도 같이 적습니다. HTML에서는 `data-event="click_join" data-event-params='{"target":"template","source":"builder_page"}'`처럼 속성만으로도 보낼 수 있습니다. 로컬에서 확인하려면 콘솔에서 `window.HUB_DEBUG = true`를 켭니다.
 
-라운지는 `lounge_write`(category, placement: 쓰기 버튼), `lounge_open`(category, placement: 토론 글 열기, 연재 글은 `read_post`의 placement `lounge_home`·`lounge_lounge`), `lounge_more`(홈에서 커뮤니티 전체 보기), `repo_news_open`(repo, kind, placement: 레포 소식 열기), `lounge_filter`(category: 게시판 탭)를 보냅니다. 새 파라미터 이름에는 `source`, `medium`, `campaign`, `content`, `term`을 쓰지 않습니다. GA가 유입 경로 값으로 읽습니다.
+라운지는 `lounge_write`(category, placement: 쓰기 버튼), `lounge_open`(category, placement: 토론 글 열기, 연재 글은 `read_post`의 placement `lounge_home`·`lounge_lounge`), `lounge_more`(홈에서 커뮤니티 전체 보기), `lounge_filter`(category: 게시판 탭)를 보냅니다. 새 파라미터 이름에는 `source`, `medium`, `campaign`, `content`, `term`을 쓰지 않습니다. GA가 유입 경로 값으로 읽습니다.
 
 한빛미디어 링크는 `track.js`가 한곳에서 처리합니다. 누를 때마다 `click_partner`(item, action, placement)를 한 번 보내고 링크에 `utm_source=causalinference_hub`를 붙이므로, 한빛 링크에는 따로 `data-event`를 달지 않습니다. `item`은 책 `paid-book`, 강의 `paid-lecture`, 채널 H 연재 `channel-h`이고, 그 밖의 한빛 주소는 `other`입니다. 들어온 링크의 `utm_*`는 `ga.js`가 주소창에서 지우기 전에 `sessionStorage`의 `cil-hub-landing`에 남깁니다. `utm_source=forum5`처럼 `forum<회차>`로 들어오면 그 탭에서는 진단이 행사 현장 모드가 됩니다. 진단 결과에 네트워킹 카드가 생기고, 진단 이벤트에 `context`가 붙습니다. 카드는 행사 다음 날까지만 나옵니다.
 
