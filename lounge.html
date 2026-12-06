@@ -33,23 +33,31 @@
 
 <main id="main" class="lounge-page">
   <div class="wrap">
-    <div class="lib-head">
-      <h1>커뮤니티</h1>
-      <p>인과추론팀의 연재와 데이터 실무자들이 라운지에 올린 질문과 글을 한곳에 모았습니다. 라운지 글은 GitHub 계정으로 쓰고, 몇 분 뒤 여기에 보입니다.</p>
+    <div class="cp-hero">
+      <div>
+        <h1>커뮤니티</h1>
+        <p>인과추론팀의 연재와 데이터 실무자들이 올린 질문, 공유, 회고를 한곳에서 읽습니다. 게시판을 고르거나 먼저 읽을 글부터 시작해 보세요.</p>
+      </div>
+      <a class="btn cp-write" href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/discussions/new/choose" target="_blank" rel="noopener" data-write data-event="lounge_write" data-event-params='{"category":"any","placement":"lounge"}'>글쓰기</a>
     </div>
     <div class="lg" data-lounge="page" aria-live="polite"></div>
-
-    <details class="lg-rules" id="rules">
-      <summary>글 올리는 기준</summary>
-      <ul>
-        <li><b>데이터 실무라면 무엇이든.</b> 분석, 실험, 인과추론, 데이터 엔지니어링, 커리어와 이직 이야기 모두 좋습니다.</li>
-        <li><b>질문에는 상황을 함께.</b> 어떤 데이터로 무엇을 하려는지, 무엇을 해 봤는지 적으면 답이 빨리 달립니다. 해결되면 도움이 된 답을 채택해 주세요.</li>
-        <li><b>홍보는 소식 게시판에.</b> 모집, 행사, 채용, 강의 소개는 데이터 실무자에게 쓸모 있는 내용이면 됩니다. 연락처만 남기는 광고는 내립니다.</li>
-        <li><b>바로 내리는 글.</b> 성인, 도박, 대출 광고는 허브에서 바로 빠지고 GitHub에서도 정리합니다.</li>
-        <li><b>사람이 아니라 내용에.</b> 반대 의견에는 이유를 붙여 주세요.</li>
-      </ul>
-      <p>매월 1일, 지난달 글 가운데 한두 편을 골라 <a href="/lounge.html?c=연재">연재</a>로 옮기고 가짜연구소 채널에 소개합니다. 내 글을 고치거나 지우는 일은 GitHub에서 합니다.</p>
-    </details>
+    <template id="cp-side-src">
+      <div class="cp-box cp-ask">
+        <h2>질문이 있나요?</h2>
+        <p>GitHub 계정으로 글을 올리면 몇 분 뒤 여기에 보입니다. 어떤 데이터로 무엇을 하려는지 함께 적으면 답이 빨리 달립니다.</p>
+        <a class="btn" href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/discussions/new/choose" target="_blank" rel="noopener" data-write data-event="lounge_write" data-event-params='{"category":"질문","placement":"lounge_side"}'>질문하기</a>
+      </div>
+      <div class="cp-box" id="rules">
+        <h2>글 올리는 기준</h2>
+        <ul>
+          <li><b>데이터 실무라면 무엇이든.</b> 분석, 실험, 인과추론, 데이터 엔지니어링, 커리어 이야기 모두 좋습니다.</li>
+          <li><b>홍보는 소식 게시판에.</b> 모집, 행사, 채용, 강의 소개는 실무자에게 쓸모 있으면 됩니다. 연락처만 남기는 광고는 내립니다.</li>
+          <li><b>바로 내리는 글.</b> 성인, 도박, 대출 광고는 허브에서 바로 빠집니다.</li>
+          <li><b>사람이 아니라 내용에.</b> 반대 의견에는 이유를 붙여 주세요.</li>
+        </ul>
+        <p>매월 1일, 지난달 글 가운데 한두 편을 골라 연재로 옮기고 가짜연구소 채널에 소개합니다. 내 글을 고치거나 지우는 일은 GitHub에서 합니다.</p>
+      </div>
+    </template>
   </div>
 </main>
 
