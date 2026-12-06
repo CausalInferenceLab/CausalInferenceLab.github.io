@@ -41,34 +41,13 @@
       kind: "series", board: SERIES, sub: a.series || "", slug: a.slug, title: a.title,
       url: a.url || `article.html#${a.slug}`, ext: !!a.url, excerpt: a.summary || "",
       who: a.author || "인과추론팀", avatar: login ? `https://avatars.githubusercontent.com/${encodeURIComponent(login)}` : "",
-      builder: !!login, at: `${a.date}T09:00:00+09:00`, pin: !!a.pin,
+      builder: !!login, at: `${a.date}T09:00:00+09:00`, pin: !!a.pin, episode: Number(a.episode) || 0,
     };
   }
   const newestFirst = (a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0);
   const ordered = (rows) => [...rows.filter((r) => r.pin).sort(newestFirst), ...rows.filter((r) => !r.pin).sort(newestFirst)];
 
   const writeUrl = (data) => `https://github.com/${data.repo || REPO}/discussions/new/choose`;
-  const writeBtn = (data, where) => `<a class="btn lg-btn" href="${esc(writeUrl(data))}" target="_blank" rel="noopener" data-event="lounge_write" data-event-params='${esc(JSON.stringify({ category: "any", placement: where }))}'>글쓰기</a>`;
-
-  function rowHTML(r, where) {
-    const ev = r.kind === "series"
-      ? `data-event="read_post" data-event-params='${esc(JSON.stringify({ post: r.slug, placement: `lounge_${where}` }))}' data-post`
-      : `data-event="lounge_open" data-event-params='${esc(JSON.stringify({ category: r.board, placement: where }))}'`;
-    const pic = r.avatar ? `<img src="${esc(`${r.avatar}${r.avatar.includes("?") ? "&" : "?"}s=64`)}" alt="" loading="lazy" data-fallback="1">` : "";
-    const meta = r.kind === "talk" ? [
-      r.answered ? '<span class="lg-done">답변 채택</span>' : "",
-      r.comments ? `<span>답 ${r.comments}</span>` : (r.board === "질문" ? '<span class="lg-wait">답을 기다려요</span>' : ""),
-      r.upvotes ? `<span>추천 ${r.upvotes}</span>` : "",
-    ].filter(Boolean).join("") : "";
-    return `<li class="lg-r is-${r.kind}">
-      <p class="lg-src"><span class="avatar sm" aria-hidden="true">${esc(String(r.who).slice(0, 1).toUpperCase())}${pic}</span><span class="lg-by">${esc(r.who)}</span>${r.kind === "talk" && r.builder ? '<span class="lg-badge">Builder</span>' : ""}<span class="lg-where"><b>${esc(r.board)}</b>${r.sub ? `<span class="lg-sub"> › ${esc(r.sub)}</span>` : ""}</span><span>${esc(ago(r.at))}</span>${r.pin ? '<span class="lg-pin">고정</span>' : ""}</p>
-      <a class="lg-h" href="${esc(r.url)}"${r.ext ? ' target="_blank" rel="noopener"' : ""} ${ev}>${esc(r.title)}</a>
-      ${r.excerpt ? `<p class="lg-x">${esc(r.excerpt)}</p>` : ""}
-      ${meta ? `<p class="lg-meta">${meta}</p>` : ""}
-    </li>`;
-  }
-  const listHTML = (rows, where) => `<ol class="lg-res">${rows.map((r) => rowHTML(r, where)).join("")}</ol>`;
-
   /* the home page's side column: short rows (title, then where and who), and two ways into the community */
   function sideRowHTML(r) {
     const ev = r.kind === "series"
@@ -87,26 +66,100 @@
       <p class="cm-acts"><a class="btn" href="${esc(writeUrl(data))}" target="_blank" rel="noopener" data-event="lounge_write" data-event-params='{"category":"any","placement":"home"}'>질문하기</a><a class="cm-all" href="lounge.html" data-event="lounge_more" data-event-params='{"placement":"home"}'>커뮤니티 전체 보기<span aria-hidden="true"> →</span></a></p>`;
   }
 
-  function renderPage(el, data, rows) {
-    const boards = [SERIES, ...BOARDS.filter((b) => (data.categories || []).some((c) => c.name === b) || rows.some((r) => r.board === b))];
+  /* ---------- the community page: picks first, the boards as tiles, the series, then every post as a card ---------- */
+  const BOARD_INFO = {
+    "": ["전체", "올라온 모든 글", "--muted"],
+    "연재": ["연재", "인과추론팀이 매주 쓰는 글", "--accent"],
+    "질문": ["질문", "막힌 문제를 묻고 답합니다", "--l-lounge"],
+    "공유": ["공유", "써 본 방법과 자료를 나눕니다", "--l-behavior"],
+    "회고": ["회고", "프로젝트와 커리어를 돌아봅니다", "--l-ml"],
+    "소식": ["소식", "행사, 모집, 채용 소식", "--l-exp"],
+  };
+  const SERIES_COLORS = ["--accent", "--l-lounge", "--l-ml", "--l-exp", "--l-behavior"];
+  const tone = (r) => (BOARD_INFO[r.board] ? BOARD_INFO[r.board][2] : "--muted");
+  const face = (r) => `<span class="avatar sm" aria-hidden="true">${esc(String(r.who).slice(0, 1).toUpperCase())}${r.avatar ? `<img src="${esc(`${r.avatar}${r.avatar.includes("?") ? "&" : "?"}s=64`)}" alt="" loading="lazy" data-fallback="1">` : ""}</span>`;
+  const openAttrs = (r, where) => `href="${esc(r.url)}"${r.ext ? ' target="_blank" rel="noopener"' : ""} ${r.kind === "series"
+    ? `data-event="read_post" data-event-params='${esc(JSON.stringify({ post: r.slug, placement: `lounge_${where}` }))}' data-post`
+    : `data-event="lounge_open" data-event-params='${esc(JSON.stringify({ category: r.board, placement: where }))}'`}`;
+
+  function cardHTML(r) {
+    const reply = r.kind === "talk" ? (r.answered ? '<span class="lg-done">답변 채택</span>' : r.comments ? `<span>답 ${r.comments}</span>` : r.board === "질문" ? '<span class="lg-wait">답을 기다려요</span>' : "") : "";
+    return `<li class="cp-card" style="--c: var(${tone(r)})">
+      <p class="cp-tag"><b>${esc(r.board)}</b>${r.sub ? `<span>${esc(r.sub)}${r.episode ? ` · ${r.episode}편` : ""}</span>` : ""}${r.pin ? '<span class="lg-pin">고정</span>' : ""}</p>
+      <a class="cp-t" ${openAttrs(r, "lounge")}>${esc(r.title)}</a>
+      ${r.excerpt ? `<p class="cp-x">${esc(r.excerpt)}</p>` : ""}
+      <p class="cp-by">${face(r)}<b>${esc(r.who)}</b>${r.kind === "talk" && r.builder ? '<span class="lg-badge">Builder</span>' : ""}<span>${esc(ago(r.at))}</span>${reply}${r.upvotes ? `<span>추천 ${r.upvotes}</span>` : ""}</p>
+    </li>`;
+  }
+
+  function renderPage(el, data, rows, articles) {
+    const boards = ["", SERIES, ...BOARDS];
     const params = new URLSearchParams(location.search);
-    let pick = boards.includes(params.get("c")) ? params.get("c") : "";
+    let pick = boards.includes(params.get("c")) ? params.get("c") : "", series = "", query = "";
+    /* the series, in the order they started, with how many parts are out of how many planned */
+    const planned = new Map();
+    (articles || []).forEach((a) => { if (a && a.series) planned.set(a.series, (planned.get(a.series) || 0) + 1); });
+    const seriesList = [...planned.keys()].map((name) => {
+      const out = rows.filter((r) => r.kind === "series" && r.sub === name).sort((x, y) => (x.episode - y.episode) || (x.at < y.at ? -1 : 1));
+      return { name, out, total: planned.get(name) };
+    }).filter((x) => x.out.length).sort((x, y) => (x.out[0].at < y.out[0].at ? -1 : 1));
+    const count = (b) => rows.filter((r) => !b || r.board === b).length;
+    const match = (r) => { const q = query.trim().toLowerCase(); return !q || [r.title, r.excerpt, r.who, r.sub].some((t) => String(t || "").toLowerCase().includes(q)); };
+
+    el.innerHTML = `<div class="cp-cats" role="group" aria-label="게시판"></div>
+      <div class="cp-cols">
+        <div class="cp-main">
+          <section class="cp-picks" aria-labelledby="cp-picks-t" hidden></section>
+          <section class="cp-series" aria-labelledby="cp-series-t" hidden></section>
+          <div class="cp-tools"><h2 id="cp-list-t"></h2><label class="cp-search"><span class="sr-only">글 찾기</span><input type="search" placeholder="제목이나 내용으로 찾기" autocomplete="off" maxlength="60"></label></div>
+          <ol class="cp-list" aria-labelledby="cp-list-t"></ol>
+        </div>
+        <aside class="cp-side" aria-label="글쓰기 안내"></aside>
+      </div>`;
+    const side = document.getElementById("cp-side-src");
+    if (side) { el.querySelector(".cp-side").append(...side.content.cloneNode(true).childNodes); }
+    el.querySelectorAll("[data-write]").forEach((a) => { a.href = writeUrl(data); });
+    const $ = (q) => el.querySelector(q);
+
     const draw = () => {
-      const shown = rows.filter((r) => !pick || r.board === pick);
-      const f = (name, label) => `<button type="button" class="lg-f" aria-pressed="${pick === name}" data-lg-cat="${esc(name)}">${esc(label)}</button>`;
-      el.innerHTML = `<div class="lg-bar"><div class="lg-fs" role="group" aria-label="게시판">${f("", "전체")}${boards.map((b) => f(b, b)).join("")}</div>${writeBtn(data, "lounge")}</div>
-        ${shown.length ? listHTML(shown, "lounge") : `<p class="lg-none">${esc(pick)} 게시판에 아직 글이 없습니다.</p>`}
-        <p class="lg-more"><a href="https://github.com/${esc(data.repo || REPO)}/discussions" target="_blank" rel="noopener">GitHub에서 토론 모두 보기<span aria-hidden="true"> ↗</span></a></p>`;
+      $(".cp-cats").innerHTML = boards.map((b) => { const [name, desc, c] = BOARD_INFO[b]; return `<button type="button" class="cp-cat" style="--c: var(${c})" aria-pressed="${pick === b}" data-lg-cat="${esc(b)}"><span class="cp-cat-n"><b>${esc(name)}</b><i>${count(b)}</i></span><span class="cp-cat-d">${esc(desc)}</span></button>`; }).join("");
+      const plain = !query.trim() && !series;
+      const picks = rows.filter((r) => r.pin);
+      const pk = $(".cp-picks");
+      pk.hidden = !(plain && !pick && picks.length);
+      if (!pk.hidden) pk.innerHTML = `<h2 id="cp-picks-t">먼저 읽어 보세요</h2><ul>${picks.map((r) => `<li style="--c: var(${tone(r)})"><a ${openAttrs(r, "lounge_pick")}><span class="cp-pick-k">${esc(r.sub || r.board)}</span><b>${esc(r.title)}</b><span class="cp-pick-x">${esc(r.excerpt)}</span><span class="cp-pick-go">읽기<span aria-hidden="true"> →</span></span></a></li>`).join("")}</ul>`;
+      const sr = $(".cp-series");
+      sr.hidden = !(!query.trim() && (!pick || pick === SERIES) && seriesList.length);
+      if (!sr.hidden) sr.innerHTML = `<h2 id="cp-series-t">연재 시리즈</h2><ul>${seriesList.map((x, i) => { const last = x.out[x.out.length - 1]; return `<li style="--c: var(${SERIES_COLORS[i % SERIES_COLORS.length]})"><button type="button" class="cp-ser" aria-pressed="${series === x.name}" data-lg-series="${esc(x.name)}"><b>${esc(x.name)}</b><span class="cp-ser-n">${x.out.length}편 공개${x.total > x.out.length ? ` · 전체 ${x.total}편` : ""}</span><span class="cp-ser-l">최근 글: ${esc(last.title)}</span></button><a class="cp-ser-go" ${openAttrs(x.out[0], "lounge_series")}>1편부터 읽기<span aria-hidden="true"> →</span></a></li>`; }).join("")}</ul>`;
+      /* the picks already sit on top of the plain view, so the list under them does not repeat them */
+      const shown = rows.filter((r) => (!pick || r.board === pick) && (!series || r.sub === series) && match(r) && !(r.pin && !pk.hidden));
+      const label = series || (pick ? BOARD_INFO[pick][0] : "전체");
+      $("#cp-list-t").innerHTML = `${esc(pk.hidden ? `${label} 글` : "최신 글")} <i>${shown.length}</i>${series ? ' <button type="button" class="cp-clear" data-lg-series="">시리즈 해제</button>' : ""}`;
+      $(".cp-list").innerHTML = shown.length ? shown.map(cardHTML).join("")
+        : `<li class="cp-empty"><p>${query.trim() ? "찾는 글이 없습니다. 다른 말로 찾아보거나 직접 물어보세요." : `아직 ${esc(label)} 게시판에 글이 없습니다. 첫 글을 올려 보세요.`}</p><a class="btn" href="${esc(writeUrl(data))}" target="_blank" rel="noopener" data-event="lounge_write" data-event-params='${esc(JSON.stringify({ category: pick || "any", placement: "lounge_empty" }))}'>글쓰기</a></li>`;
     };
     el.addEventListener("click", (e) => {
-      const c = e.target.closest("[data-lg-cat]");
-      if (!c) return;
-      pick = c.dataset.lgCat;
-      window.hubTrack && window.hubTrack("lounge_filter", { category: pick || "all" });
-      const q = new URLSearchParams(location.search);
-      if (pick) q.set("c", pick); else q.delete("c");
-      history.replaceState(null, "", `${location.pathname}${q.toString() ? `?${q}` : ""}${location.hash}`);
+      const c = e.target.closest("[data-lg-cat]"), sbtn = e.target.closest("[data-lg-series]");
+      if (c) {
+        pick = c.dataset.lgCat; series = "";
+        window.hubTrack && window.hubTrack("lounge_filter", { category: pick || "all" });
+        const q = new URLSearchParams(location.search);
+        if (pick) q.set("c", pick); else q.delete("c");
+        history.replaceState(null, "", `${location.pathname}${q.toString() ? `?${q}` : ""}${location.hash}`);
+        draw();
+      } else if (sbtn) {
+        series = series === sbtn.dataset.lgSeries ? "" : sbtn.dataset.lgSeries;
+        if (series) { pick = SERIES; window.hubTrack && window.hubTrack("lounge_filter", { category: "series", series }); }
+        draw();
+        if (series) $(".cp-tools").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    });
+    el.querySelector(".cp-search input").addEventListener("input", (e) => {
+      query = e.target.value;
+      const sel = [e.target.selectionStart, e.target.selectionEnd];
       draw();
+      /* only the list and the sections above it are redrawn, so the box keeps its focus and caret */
+      e.target.setSelectionRange(sel[0], sel[1]);
     });
     draw();
   }
@@ -127,8 +180,6 @@
   async function start() {
     oldHash();
     addEventListener("hashchange", oldHash);
-    const rules = document.getElementById("rules");
-    if (rules && location.hash === "#rules") rules.open = true;
     const boxes = [...document.querySelectorAll("[data-lounge]")];
     if (!boxes.length) return;
     const get = (f, empty) => fetch(`${ROOT}data/${f}`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
@@ -140,7 +191,9 @@
       ...(data.posts || []).map(fromTalk),
       ...(Array.isArray(articles) ? articles : []).filter((a) => a && a.title && a.date && String(a.date) <= today).map((a) => fromArticle(a, github)),
     ]);
-    boxes.forEach((el) => (el.dataset.lounge === "page" ? renderPage(el, data, rows) : renderHome(el, data, rows)));
+    boxes.forEach((el) => (el.dataset.lounge === "page" ? renderPage(el, data, rows, Array.isArray(articles) ? articles : []) : renderHome(el, data, rows)));
+    const rules = location.hash === "#rules" && document.getElementById("rules");
+    if (rules) rules.scrollIntoView();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
