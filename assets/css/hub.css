@@ -2672,8 +2672,6 @@ a.cont-chip { text-decoration: none; }
 .os-grid .gh-n { position: absolute; top: 13px; right: 14px; }
 /* what is new: one list, each row marked by where it comes from */
 .is-series .lg-where b { color: var(--accent); }
-.is-repo .lg-where b { color: var(--l-exp); }
-.is-repo .lg-h { font-size: 16.5px; color: var(--ink); }
 .lg-more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
 .lg-bar .btn { margin-bottom: 8px; }
 @media (max-width: 960px) { .st-grid, .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2703,8 +2701,6 @@ a.cont-chip { text-decoration: none; }
 .cm-m { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 12.5px; color: var(--muted); }
 .cm-m b { font-weight: 800; color: var(--l-lounge); }
 .cm-r.is-series .cm-m b { color: var(--accent); }
-.cm-r.is-repo .cm-m b { color: var(--l-exp); }
-.cm-r.is-repo .cm-t { font-weight: 600; }
 .cm-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .cm-all { font-size: 14.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
 .cm-all:hover { text-decoration: underline; text-underline-offset: 3px; }
