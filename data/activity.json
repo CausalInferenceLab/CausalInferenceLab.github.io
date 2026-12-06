@@ -1,0 +1,542 @@
+{
+ "updated": "2026-12-06T05:40:39Z",
+ "items": [
+  {
+   "id": "22422904818",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:40:01Z",
+   "kind": "pr_merge",
+   "number": 130,
+   "title": "Rebuild the community page around picks, boards and series",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/130"
+  },
+  {
+   "id": "22422864943",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:39:04Z",
+   "kind": "pr_open",
+   "number": 130,
+   "title": "Rebuild the community page around picks, boards and series",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/130"
+  },
+  {
+   "id": "29287807989",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:37:29Z",
+   "kind": "push"
+  },
+  {
+   "id": "29287746486",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:36:39Z",
+   "kind": "push"
+  },
+  {
+   "id": "22422568056",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:31:58Z",
+   "kind": "pr_merge",
+   "number": 129,
+   "title": "Keep repo activity out of the community lists",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/129"
+  },
+  {
+   "id": "22422494999",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:30:14Z",
+   "kind": "pr_open",
+   "number": 129,
+   "title": "Keep repo activity out of the community lists",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/129"
+  },
+  {
+   "id": "22422187206",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:22:58Z",
+   "kind": "pr_merge",
+   "number": 128,
+   "title": "Shorten the hero and move the book and lecture under the main materials",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/128"
+  },
+  {
+   "id": "22421722205",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:12:21Z",
+   "kind": "pr_open",
+   "number": 128,
+   "title": "Shorten the hero and move the book and lecture under the main materials",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/128"
+  },
+  {
+   "id": "22420574996",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T04:46:02Z",
+   "kind": "pr_merge",
+   "number": 127,
+   "title": "Show the book and the lecture first under the main materials heading",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/127"
+  },
+  {
+   "id": "22420487183",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T04:44:00Z",
+   "kind": "pr_open",
+   "number": 127,
+   "title": "Show the book and the lecture first under the main materials heading",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/127"
+  },
+  {
+   "id": "22420057242",
+   "login": "Staticstic",
+   "repo": "causal-studio",
+   "at": "2026-12-06T04:34:07Z",
+   "kind": "pr_open",
+   "number": 23,
+   "title": "feat(book): 성향점수 매칭(PSM) 챕터 추가",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/23"
+  },
+  {
+   "id": "22409699527",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:45:54Z",
+   "kind": "comment",
+   "number": 366,
+   "title": "[실험] explore_schema 웜업 정보에 샘플 행 추가",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/issues/366#issuecomment-7448628919"
+  },
+  {
+   "id": "22409499631",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:41:53Z",
+   "kind": "pr_merge",
+   "number": 372,
+   "title": "검토 기반 질의 Python 공개 API와 실행 예제",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/372"
+  },
+  {
+   "id": "22409433190",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:40:30Z",
+   "kind": "pr_open",
+   "number": 372,
+   "title": "검토 기반 질의 Python 공개 API와 실행 예제",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/372"
+  },
+  {
+   "id": "22409431556",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:40:27Z",
+   "kind": "pr_merge",
+   "number": 371,
+   "title": "Discord 질의·검토 권한과 기존 연결 정보 이전",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/371"
+  },
+  {
+   "id": "22409359105",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:38:57Z",
+   "kind": "pr_open",
+   "number": 371,
+   "title": "Discord 질의·검토 권한과 기존 연결 정보 이전",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/371"
+  },
+  {
+   "id": "22409357777",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:38:53Z",
+   "kind": "pr_merge",
+   "number": 370,
+   "title": "MCP·CLI SQL 도구, Oracle 메타데이터, Qdrant 스키마 검색",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/370"
+  },
+  {
+   "id": "22409298292",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:37:40Z",
+   "kind": "pr_open",
+   "number": 370,
+   "title": "MCP·CLI SQL 도구, Oracle 메타데이터, Qdrant 스키마 검색",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/370"
+  },
+  {
+   "id": "22409289528",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:37:28Z",
+   "kind": "pr_merge",
+   "number": 369,
+   "title": "카탈로그 구축과 검토 기반 시맨틱 질의 서비스",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/369"
+  },
+  {
+   "id": "22409250528",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:36:41Z",
+   "kind": "pr_open",
+   "number": 369,
+   "title": "카탈로그 구축과 검토 기반 시맨틱 질의 서비스",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/369"
+  },
+  {
+   "id": "22409249734",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:36:38Z",
+   "kind": "pr_merge",
+   "number": 367,
+   "title": "시맨틱 질의 계획·공개 정책·SQL 컴파일러 분리",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/367"
+  },
+  {
+   "id": "22409225552",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:36:10Z",
+   "kind": "pr_open",
+   "number": 368,
+   "title": "experiment: explore_schema에 샘플 행 추가 (#366)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/368"
+  },
+  {
+   "id": "22409212474",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:35:53Z",
+   "kind": "pr_open",
+   "number": 367,
+   "title": "시맨틱 질의 계획·공개 정책·SQL 컴파일러 분리",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/367"
+  },
+  {
+   "id": "22409045041",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:32:31Z",
+   "kind": "issue",
+   "number": 366,
+   "title": "[실험] explore_schema 웜업 정보에 샘플 행 추가",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/issues/366"
+  },
+  {
+   "id": "22408332570",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:18:01Z",
+   "kind": "pr_open",
+   "number": 365,
+   "title": "실험 변경을 제외한 시맨틱 질의·Oracle·MCP 제품 기능 통합",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/365"
+  },
+  {
+   "id": "22407782506",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:07:01Z",
+   "kind": "pr_merge",
+   "number": 314,
+   "title": "feat(harness): SQL 실행 후 답변 검증 지시 추가 (#313)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/314"
+  },
+  {
+   "id": "22407780127",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:07:00Z",
+   "kind": "review",
+   "number": 314,
+   "title": "feat(harness): SQL 실행 후 답변 검증 지시 추가 (#313)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/314"
+  },
+  {
+   "id": "22407774875",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:06:51Z",
+   "kind": "pr_merge",
+   "number": 279,
+   "title": "fix(harness): 컬럼 정보 없는 SQL 보류 및 재작성 (#278)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/279"
+  },
+  {
+   "id": "22407771013",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:06:49Z",
+   "kind": "review",
+   "number": 279,
+   "title": "fix(harness): 컬럼 정보 없는 SQL 보류 및 재작성 (#278)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/279"
+  },
+  {
+   "id": "22407752411",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:06:25Z",
+   "kind": "pr_merge",
+   "number": 275,
+   "title": "feat: 여러 테이블의 컬럼 정보 일괄 조회 (#263)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/275"
+  },
+  {
+   "id": "22407748825",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:06:23Z",
+   "kind": "review",
+   "number": 275,
+   "title": "feat: 여러 테이블의 컬럼 정보 일괄 조회 (#263)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/275"
+  },
+  {
+   "id": "29261879462",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:59:11Z",
+   "kind": "push"
+  },
+  {
+   "id": "29251329929",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T17:02:17Z",
+   "kind": "push"
+  },
+  {
+   "id": "22393130627",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T19:27:51Z",
+   "kind": "pr_merge",
+   "number": 126,
+   "title": "Bring back Pseudo's greeting and remove unused CSS",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/126"
+  },
+  {
+   "id": "22387128971",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T17:40:25Z",
+   "kind": "pr_open",
+   "number": 126,
+   "title": "Bring back Pseudo's greeting and remove unused CSS",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/126"
+  },
+  {
+   "id": "22384949045",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T17:02:13Z",
+   "kind": "pr_merge",
+   "number": 125,
+   "title": "Make Pseudo answer more questions and fit the answer on phones",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/125"
+  },
+  {
+   "id": "29230423954",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:58:23Z",
+   "kind": "push"
+  },
+  {
+   "id": "22383121597",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T16:28:56Z",
+   "kind": "pr_open",
+   "number": 125,
+   "title": "Make Pseudo answer more questions and fit the answer on phones",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/125"
+  },
+  {
+   "id": "22381504221",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:59:48Z",
+   "kind": "pr_merge",
+   "number": 123,
+   "title": "Rebuild the home page around Pseudo's question box and add a lounge",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/123"
+  },
+  {
+   "id": "22381465879",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:59:09Z",
+   "kind": "review",
+   "number": 120,
+   "title": "Bump actions/checkout from 4.4.0 to 7.0.1 in the actions group across 1 directory",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/120"
+  },
+  {
+   "id": "22381424920",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:58:22Z",
+   "kind": "pr_merge",
+   "number": 124,
+   "title": "Update the chapter 17 note in the third translation post",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/124"
+  },
+  {
+   "id": "22365481389",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T10:47:54Z",
+   "kind": "pr_open",
+   "number": 124,
+   "title": "Update the chapter 17 note in the third translation post",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/124"
+  },
+  {
+   "id": "22365476854",
+   "login": "jsshin2022",
+   "repo": "Causal-Inference-with-Python",
+   "at": "2026-12-05T10:47:48Z",
+   "kind": "pr_open",
+   "number": 94,
+   "title": "Lay out the book details in one row and correct readings against the original",
+   "url": "https://github.com/CausalInferenceLab/Causal-Inference-with-Python/pull/94"
+  },
+  {
+   "id": "22148004364",
+   "login": "donghee1945",
+   "repo": "Causal-Inference-with-Python",
+   "at": "2026-12-03T15:13:53Z",
+   "kind": "fork"
+  },
+  {
+   "id": "22087491190",
+   "login": "jkim1209",
+   "repo": "Causal-Inference-with-Python",
+   "at": "2026-12-03T04:05:39Z",
+   "kind": "fork"
+  },
+  {
+   "id": "22087443609",
+   "login": "jkim1209",
+   "repo": "causal-inference-in-python-code",
+   "at": "2026-12-03T04:05:04Z",
+   "kind": "fork"
+  },
+  {
+   "id": "28728569443",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-28T09:35:03Z",
+   "kind": "push"
+  },
+  {
+   "id": "21690216226",
+   "login": "redleaf-kim",
+   "repo": "causal-studio",
+   "at": "2026-11-30T04:38:30Z",
+   "kind": "star"
+  },
+  {
+   "id": "21688871549",
+   "login": "kmg2026",
+   "repo": "causal-inference-lecture",
+   "at": "2026-11-30T04:16:46Z",
+   "kind": "star"
+  },
+  {
+   "id": "21681238841",
+   "login": "ysys143",
+   "repo": "causal-studio",
+   "at": "2026-11-30T02:07:49Z",
+   "kind": "star"
+  },
+  {
+   "id": "28649389010",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T11:41:53Z",
+   "kind": "push"
+  },
+  {
+   "id": "28644460249",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T14:53:25Z",
+   "kind": "push"
+  },
+  {
+   "id": "28637116640",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T11:44:55Z",
+   "kind": "push"
+  },
+  {
+   "id": "28636153934",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T13:37:20Z",
+   "kind": "push"
+  },
+  {
+   "id": "28613801102",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T06:28:41Z",
+   "kind": "push"
+  },
+  {
+   "id": "28596926376",
+   "login": "Funbucket",
+   "repo": "causal-studio",
+   "at": "2026-11-27T12:10:37Z",
+   "kind": "push"
+  },
+  {
+   "id": "21619197226",
+   "login": "sooyoung-wind",
+   "repo": "causal-studio",
+   "at": "2026-11-29T04:28:14Z",
+   "kind": "star"
+  },
+  {
+   "id": "21586667297",
+   "login": "kasurashan",
+   "repo": "causal-studio",
+   "at": "2026-11-28T16:17:02Z",
+   "kind": "star"
+  },
+  {
+   "id": "21578587888",
+   "login": "WoongheeLee",
+   "repo": "causal-studio",
+   "at": "2026-11-28T13:45:02Z",
+   "kind": "star"
+  },
+  {
+   "id": "21565171390",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-11-28T09:00:56Z",
+   "kind": "pr_open",
+   "number": 123,
+   "title": "Rebuild the home page around Pseudo's question box and add a lounge",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/123"
+  }
+ ]
+}

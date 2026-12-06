@@ -1,0 +1,65 @@
+{
+ "updated": "2026-12-06T05:40:39Z",
+ "repo": "CausalInferenceLab/CausalInferenceLab.github.io",
+ "categories": [
+  {
+   "name": "Announcements",
+   "slug": "announcements",
+   "emoji": ":mega:",
+   "answerable": false,
+   "count": 0
+  },
+  {
+   "name": "General",
+   "slug": "general",
+   "emoji": ":speech_balloon:",
+   "answerable": false,
+   "count": 0
+  },
+  {
+   "name": "Ideas",
+   "slug": "ideas",
+   "emoji": ":bulb:",
+   "answerable": false,
+   "count": 0
+  },
+  {
+   "name": "Polls",
+   "slug": "polls",
+   "emoji": ":ballot_box:",
+   "answerable": false,
+   "count": 0
+  },
+  {
+   "name": "Q&A",
+   "slug": "q-a",
+   "emoji": ":pray:",
+   "answerable": true,
+   "count": 0
+  },
+  {
+   "name": "Show and tell",
+   "slug": "show-and-tell",
+   "emoji": ":raised_hands:",
+   "answerable": false,
+   "count": 1
+  }
+ ],
+ "posts": [
+  {
+   "number": 50,
+   "title": "1st Grand Gathering - 인과추론팀 부스 방명록",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/discussions/50",
+   "at": "2024-11-21T18:03:08Z",
+   "category": "Show and tell",
+   "slug": "show-and-tell",
+   "excerpt": "[신진수/ 크래프톤] 부스 방명록 예시글 입니다.",
+   "login": "jsshin2022",
+   "avatar": "https://avatars.githubusercontent.com/u/59598545?u=3a09616b01c300d25a19b063e5d17368a3273825&v=4",
+   "builder": "신진수",
+   "comments": 44,
+   "upvotes": 3,
+   "answered": false
+  }
+ ]
+}
