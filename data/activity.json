@@ -1,0 +1,557 @@
+{
+ "updated": "2026-12-12T11:12:18Z",
+ "items": [
+  {
+   "id": "29808019016",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-10T05:50:24Z",
+   "kind": "push"
+  },
+  {
+   "id": "23057164832",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-11T04:33:17Z",
+   "kind": "pr_open",
+   "number": 382,
+   "title": "bench: BIRD 오답 6문항에서 스키마 설명 제공 시점 비교",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/382"
+  },
+  {
+   "id": "29743202968",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-10T01:44:46Z",
+   "kind": "push"
+  },
+  {
+   "id": "29742420057",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-10T01:36:53Z",
+   "kind": "push"
+  },
+  {
+   "id": "22954959785",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-10T11:39:09Z",
+   "kind": "issue",
+   "number": 381,
+   "title": "[기능] 정적 분석·아키텍처 린트 도입 및 CI 게이트 정비 (Ruff, mypy, import-linter)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/issues/381"
+  },
+  {
+   "id": "22954922713",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-10T11:38:42Z",
+   "kind": "comment",
+   "number": 380,
+   "title": "bench: SQLite 제출 SQL의 EX·LLM·Jev 판정 비교 (#379)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/380#issuecomment-7584712129"
+  },
+  {
+   "id": "22953108824",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-10T11:20:03Z",
+   "kind": "pr_open",
+   "number": 380,
+   "title": "bench: SQLite 제출 SQL의 EX·LLM·Jev 판정 비교 (#379)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/380"
+  },
+  {
+   "id": "22931580973",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-10T07:36:39Z",
+   "kind": "issue",
+   "number": 379,
+   "title": "bench: 저장된 SQL의 질문 기준 재채점과 EX 보완 지표 검토",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/issues/379"
+  },
+  {
+   "id": "22922796505",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-10T05:50:22Z",
+   "kind": "pr_merge",
+   "number": 30,
+   "title": "fix(book): PC 알고리즘 장의 코드 셀을 실습 셀만 빼고 접기",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/30"
+  },
+  {
+   "id": "22921848782",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-10T05:37:54Z",
+   "kind": "pr_open",
+   "number": 30,
+   "title": "fix(book): PC 알고리즘 장의 코드 셀을 실습 셀만 빼고 접기",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/30"
+  },
+  {
+   "id": "22903887178",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-10T01:44:45Z",
+   "kind": "pr_merge",
+   "number": 29,
+   "title": "fix: PC 알고리즘 영상을 페이지 맨 위로 이동",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/29"
+  },
+  {
+   "id": "22903765961",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-10T01:43:20Z",
+   "kind": "pr_open",
+   "number": 29,
+   "title": "fix: PC 알고리즘 영상을 페이지 맨 위로 이동",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/29"
+  },
+  {
+   "id": "22903222532",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-10T01:36:52Z",
+   "kind": "pr_merge",
+   "number": 28,
+   "title": "feat: Causal Discovery 기초·PC 알고리즘 장과 영상 추가 (ko/en)",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/28"
+  },
+  {
+   "id": "22833892099",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-09T14:19:49Z",
+   "kind": "comment",
+   "number": 378,
+   "title": "bench: BIRD 열 설명 적재 후 Luna 50문항 점수 26/50 기록 (#377)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/378#issuecomment-7554021772"
+  },
+  {
+   "id": "22832026492",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-09T14:29:51Z",
+   "kind": "issue",
+   "number": 377,
+   "title": "[평가] SQLite에 적재한 BIRD 열 설명을 Luna가 explore_schema로 조회하는지 측정",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/issues/377"
+  },
+  {
+   "id": "22830887060",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-09T14:18:25Z",
+   "kind": "pr_open",
+   "number": 378,
+   "title": "bench: BIRD 열 설명 적재 후 Luna 50문항 점수 26/50 기록 (#377)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/378"
+  },
+  {
+   "id": "22794486087",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-09T08:12:51Z",
+   "kind": "comment",
+   "number": 376,
+   "title": "bench: explore_schema 샘플 3행 추가 후 Luna SQLite 100문항 점수 53/100 기록 (#375)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/376#issuecomment-7544740991"
+  },
+  {
+   "id": "22793352080",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-09T08:00:36Z",
+   "kind": "comment",
+   "number": 376,
+   "title": "bench: explore_schema 샘플 3행 추가 후 Luna SQLite 100문항 점수 53/100 기록 (#375)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/376#issuecomment-7544468660"
+  },
+  {
+   "id": "22793338801",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-09T08:00:32Z",
+   "kind": "pr_open",
+   "number": 376,
+   "title": "bench: explore_schema 샘플 3행 추가 후 Luna SQLite 100문항 점수 53/100 기록 (#375)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/376"
+  },
+  {
+   "id": "22773723167",
+   "login": "bungaedm",
+   "repo": "causal-studio",
+   "at": "2026-12-09T03:52:47Z",
+   "kind": "pr_open",
+   "number": 28,
+   "title": "feat: Causal Discovery 기초·PC 알고리즘 장과 영상 추가 (ko/en)",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/28"
+  },
+  {
+   "id": "29501004716",
+   "login": "jhkimon",
+   "repo": "causal-studio",
+   "at": "2026-12-07T13:12:09Z",
+   "kind": "push"
+  },
+  {
+   "id": "29447846012",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:06:26Z",
+   "kind": "push"
+  },
+  {
+   "id": "29424804837",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T19:27:52Z",
+   "kind": "push"
+  },
+  {
+   "id": "22545158833",
+   "login": "Staticstic",
+   "repo": "causal-studio",
+   "at": "2026-12-07T13:12:08Z",
+   "kind": "pr_merge",
+   "number": 23,
+   "title": "feat(book): 성향점수 매칭(PSM) 챕터 추가",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/23"
+  },
+  {
+   "id": "29413816852",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:31:59Z",
+   "kind": "push"
+  },
+  {
+   "id": "22530806437",
+   "login": "jhkimon",
+   "repo": "causal-studio",
+   "at": "2026-12-07T10:45:11Z",
+   "kind": "pr_open",
+   "number": 27,
+   "title": "feat(cuped): CUPED 한영 노트북과 퀴즈, 시각화 추가",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/27"
+  },
+  {
+   "id": "22521550962",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-07T09:10:46Z",
+   "kind": "issue",
+   "number": 375,
+   "title": "[평가] explore_schema 샘플 3행의 효과를 Luna로 재검증 (BIRD Dev 50 + Spider 2.0-Lite 50)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/issues/375"
+  },
+  {
+   "id": "29405004945",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-05T15:59:50Z",
+   "kind": "push"
+  },
+  {
+   "id": "22453248483",
+   "login": "kwonhwijun",
+   "repo": "causal-studio",
+   "at": "2026-12-06T15:49:45Z",
+   "kind": "pr_open",
+   "number": 26,
+   "title": "feat(video): DID (1) 기획전은 예약을 몇 건 늘렸을까? | DID 기초",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/26"
+  },
+  {
+   "id": "29327656963",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:40:02Z",
+   "kind": "push"
+  },
+  {
+   "id": "22446097797",
+   "login": "kwonhwijun",
+   "repo": "causal-studio",
+   "at": "2026-12-06T13:44:01Z",
+   "kind": "pr_open",
+   "number": 25,
+   "title": "docs(book): 메타러너 챕터를 목차에 등록",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/25"
+  },
+  {
+   "id": "29306650064",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:22:59Z",
+   "kind": "push"
+  },
+  {
+   "id": "29305997561",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:38:55Z",
+   "kind": "push"
+  },
+  {
+   "id": "22434129014",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T09:48:49Z",
+   "kind": "comment",
+   "number": 374,
+   "title": "bench: Luna SQLite 100문항 기준 점수 50/100 기록 (#373)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/374#issuecomment-7455390697"
+  },
+  {
+   "id": "29304207676",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T04:46:03Z",
+   "kind": "push"
+  },
+  {
+   "id": "29302427954",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:07:02Z",
+   "kind": "push"
+  },
+  {
+   "id": "22430624809",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T08:35:52Z",
+   "kind": "comment",
+   "number": 374,
+   "title": "bench: Luna SQLite 100문항 기준 점수 50/100 기록 (#373)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/374#issuecomment-7454493478"
+  },
+  {
+   "id": "22430584489",
+   "login": "kwonhwijun",
+   "repo": "causal-studio",
+   "at": "2026-12-06T08:35:00Z",
+   "kind": "pr_open",
+   "number": 24,
+   "title": "feat(did): Beyond DID 한국어 챕터 추가",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/24"
+  },
+  {
+   "id": "22430359180",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T08:30:06Z",
+   "kind": "pr_open",
+   "number": 374,
+   "title": "bench: Luna SQLite 100문항 기준 점수 50/100 기록 (#373)",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/374"
+  },
+  {
+   "id": "22428865192",
+   "login": "jhpark324",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T07:57:15Z",
+   "kind": "pr_open",
+   "number": 373,
+   "title": "bench: BIRD·Spider SQLite 100문항 평가 기준과 실행 기록 고정",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/373"
+  },
+  {
+   "id": "22427744830",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T07:31:54Z",
+   "kind": "pr_open",
+   "number": 131,
+   "title": "Switch on the Pseudo greeting experiment",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/131"
+  },
+  {
+   "id": "29288123840",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:41:54Z",
+   "kind": "push"
+  },
+  {
+   "id": "22422904818",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:40:01Z",
+   "kind": "pr_merge",
+   "number": 130,
+   "title": "Rebuild the community page around picks, boards and series",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/130"
+  },
+  {
+   "id": "22422864943",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:39:04Z",
+   "kind": "pr_open",
+   "number": 130,
+   "title": "Rebuild the community page around picks, boards and series",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/130"
+  },
+  {
+   "id": "29287807989",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:37:29Z",
+   "kind": "push"
+  },
+  {
+   "id": "29287746486",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:36:39Z",
+   "kind": "push"
+  },
+  {
+   "id": "22422568056",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:31:58Z",
+   "kind": "pr_merge",
+   "number": 129,
+   "title": "Keep repo activity out of the community lists",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/129"
+  },
+  {
+   "id": "22422494999",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:30:14Z",
+   "kind": "pr_open",
+   "number": 129,
+   "title": "Keep repo activity out of the community lists",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/129"
+  },
+  {
+   "id": "22422187206",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:22:58Z",
+   "kind": "pr_merge",
+   "number": 128,
+   "title": "Shorten the hero and move the book and lecture under the main materials",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/128"
+  },
+  {
+   "id": "22421722205",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T05:12:21Z",
+   "kind": "pr_open",
+   "number": 128,
+   "title": "Shorten the hero and move the book and lecture under the main materials",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/128"
+  },
+  {
+   "id": "22420574996",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T04:46:02Z",
+   "kind": "pr_merge",
+   "number": 127,
+   "title": "Show the book and the lecture first under the main materials heading",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/127"
+  },
+  {
+   "id": "22420487183",
+   "login": "jsshin2022",
+   "repo": "CausalInferenceLab.github.io",
+   "at": "2026-12-06T04:44:00Z",
+   "kind": "pr_open",
+   "number": 127,
+   "title": "Show the book and the lecture first under the main materials heading",
+   "url": "https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/pull/127"
+  },
+  {
+   "id": "22420057242",
+   "login": "Staticstic",
+   "repo": "causal-studio",
+   "at": "2026-12-06T04:34:07Z",
+   "kind": "pr_open",
+   "number": 23,
+   "title": "feat(book): 성향점수 매칭(PSM) 챕터 추가",
+   "url": "https://github.com/CausalInferenceLab/causal-studio/pull/23"
+  },
+  {
+   "id": "22409699527",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:45:54Z",
+   "kind": "comment",
+   "number": 366,
+   "title": "[실험] explore_schema 웜업 정보에 샘플 행 추가",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/issues/366#issuecomment-7448628919"
+  },
+  {
+   "id": "22409499631",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:41:53Z",
+   "kind": "pr_merge",
+   "number": 372,
+   "title": "검토 기반 질의 Python 공개 API와 실행 예제",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/372"
+  },
+  {
+   "id": "22409433190",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:40:30Z",
+   "kind": "pr_open",
+   "number": 372,
+   "title": "검토 기반 질의 Python 공개 API와 실행 예제",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/372"
+  },
+  {
+   "id": "22409431556",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:40:27Z",
+   "kind": "pr_merge",
+   "number": 371,
+   "title": "Discord 질의·검토 권한과 기존 연결 정보 이전",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/371"
+  },
+  {
+   "id": "22409359105",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:38:57Z",
+   "kind": "pr_open",
+   "number": 371,
+   "title": "Discord 질의·검토 권한과 기존 연결 정보 이전",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/371"
+  },
+  {
+   "id": "22409357777",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:38:53Z",
+   "kind": "pr_merge",
+   "number": 370,
+   "title": "MCP·CLI SQL 도구, Oracle 메타데이터, Qdrant 스키마 검색",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/370"
+  },
+  {
+   "id": "22409298292",
+   "login": "seyoung4503",
+   "repo": "Lang2SQL",
+   "at": "2026-12-06T00:37:40Z",
+   "kind": "pr_open",
+   "number": 370,
+   "title": "MCP·CLI SQL 도구, Oracle 메타데이터, Qdrant 스키마 검색",
+   "url": "https://github.com/CausalInferenceLab/Lang2SQL/pull/370"
+  }
+ ]
+}
