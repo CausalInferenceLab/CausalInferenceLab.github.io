@@ -1,0 +1,21 @@
+[
+  { "from": "/posts/실무로 통하는 인과추론 with 파이썬/2024-03-10 인과추론_번역서_논문정리.html", "to": "/articles/book-references.html", "title": "『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음" },
+  { "from": "/posts/실무로 통하는 인과추론 with 파이썬/2024-03-05 인과추론_번역서_출간안내.html", "to": "/articles/book-release.html", "title": "『실무로 통하는 인과추론 with 파이썬』 출간 안내" },
+  { "from": "/posts/실무로 통하는 인과추론 with 파이썬/2024-03-17 인과추론_번역서_FAQ.html", "to": "/articles/book-release.html", "title": "『실무로 통하는 인과추론 with 파이썬』 출간 안내" },
+  { "from": "/posts/실무로 통하는 인과추론 with 파이썬/2024-03-18  01_실무에 인과추론 적용하기 위한 험난한 여정.html", "to": "/articles/book-epilogue-01.html", "title": "실무에 인과추론을 적용하기 위한 험난한 여정" },
+  { "from": "/posts/소개/2024-03-01 가짜연구소_인과추론팀_소개.html", "to": "/about.html", "title": "인과추론팀 소개" },
+  { "from": "/posts/Introduction_to_causal_inference_intro/index.html", "to": "/topics/why-causal.html", "title": "상관과 인과" },
+  { "from": "/posts/Introduction_to_causal_inference_Motivation/Motivation.html", "to": "/topics/why-causal.html", "title": "상관과 인과" },
+  { "from": "/posts/Introduction_to_causal_inference_Potential_Outcomes/Potential_Outcomes.html", "to": "/topics/why-causal.html", "title": "상관과 인과" },
+  { "from": "/posts/Introduction_to_causal_inference_Graphical_Models/Graphical_Models.html", "to": "/topics/dag.html", "title": "그래프 인과 모델" },
+  { "from": "/posts/Introduction_to_causal_inference_Causal_Models/Causal_Models.html", "to": "/topics/dag.html", "title": "그래프 인과 모델" },
+  { "from": "/posts/Introduction_to_causal_inference_Nonparametric_Identification/Nonparametric_Identification.html", "to": "/topics/dag.html", "title": "그래프 인과 모델" },
+  { "from": "/posts/Introduction_to_causal_inference_Unobserved_confounding_Analysis/Unobserved_Confounding_Analysis.html", "to": "/topics/dag.html", "title": "그래프 인과 모델" },
+  { "from": "/posts/Introduction_to_causal_inference_RCT/RCT.html", "to": "/topics/ab-basics.html", "title": "A/B 테스트 기초" },
+  { "from": "/posts/entertainment_basic_study_1/1. Randomised Controlled Trial.html", "to": "/topics/ab-basics.html", "title": "A/B 테스트 기초" },
+  { "from": "/posts/Introduction_to_causal_inference_Estimation/Estimation.html", "to": "/topics/propensity.html", "title": "매칭과 성향점수" },
+  { "from": "/posts/Introduction_to_causal_inference_Instrumental_Variables/Instrumental_Variables.html", "to": "/topics/iv.html", "title": "도구변수와 불응" },
+  { "from": "/posts/Introduction_to_causal_inference_DID/DID.html", "to": "/topics/did.html", "title": "이중차분법과 패널 데이터" },
+  { "from": "/posts/Introduction_to_causal_inference_Causal_Discovery/Causal_Discovery.html", "to": "/topics/discovery.html", "title": "인과 발견" },
+  { "from": "/posts/Introduction_to_causal_inference_Library/causal_inference_library.html", "to": "/topics/", "title": "주제별 자료" }
+]

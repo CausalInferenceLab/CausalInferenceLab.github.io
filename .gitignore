@@ -8,3 +8,8 @@ __pycache__/
 # screenshots taken while checking the site belong outside the repo
 /*.png
 /library/
+/articles/*.html
+/topics/
+/posts/
+/feed.xml
+/llms.txt

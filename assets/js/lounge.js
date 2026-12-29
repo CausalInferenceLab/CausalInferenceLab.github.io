@@ -39,7 +39,7 @@
     const login = github.get(a.author) || "";
     return {
       kind: "series", board: SERIES, sub: a.series || "", slug: a.slug, title: a.title,
-      url: a.url || `article.html#${a.slug}`, ext: !!a.url, excerpt: a.summary || "",
+      url: a.url || `articles/${a.slug}.html`, ext: !!a.url, excerpt: a.summary || "",
       who: a.author || "인과추론팀", avatar: login ? `https://avatars.githubusercontent.com/${encodeURIComponent(login)}` : "",
       builder: !!login, at: `${a.date}T09:00:00+09:00`, pin: !!a.pin, episode: Number(a.episode) || 0,
     };

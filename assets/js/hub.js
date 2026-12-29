@@ -1582,7 +1582,7 @@
 
   /* ---------- articles ---------- */
   /* ---------- 연재: this week's post and the people who write ---------- */
-  const postHref = (a) => a.url || `article.html#${a.slug}`;
+  const postHref = (a) => a.url || `articles/${a.slug}.html`;
   const postLink = (a, placement, inner, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(postHref(a))}"${a.url ? ' target="_blank" rel="noopener"' : ""} data-event="read_post" data-event-params='${esc(JSON.stringify({ post: a.slug, placement }))}' data-post>${inner}</a>`;
   function mondayKey(t) {
     const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));

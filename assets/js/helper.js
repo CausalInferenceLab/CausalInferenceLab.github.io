@@ -27,7 +27,7 @@
       { id: "read", when: "half", text: "여기까지 읽느라 고생했어요. 걸리는 말 있었어요? 같이 찾아봐요.", acts: [["하나 있어요", ""]] }
     ]
   };
-  const page = /library\.html$/.test(location.pathname) ? "library" : /article\.html$/.test(location.pathname) ? "article" : "hub";
+  const page = /library\.html$/.test(location.pathname) ? "library" : /\/articles\/[^/]+\.html$/.test(location.pathname) ? "article" : "hub";
   const SUGGEST = {
     hub: ["처음인데 뭐부터 볼까요?", "이번 행사 알려 주세요", "같이 하고 싶어요"],
     library: ["A/B 테스트는 처음이에요", "SRM이 뭐예요?", "쿠폰 효과를 재고 싶어요"],
@@ -161,7 +161,7 @@
       const t = topicById(h); if (t) return t;
       const x = terms.find((y) => y.id === h); if (x) return topicForTerm(x);
     }
-    if (page === "article") { const a = posts.find((p) => p.slug === h); if (a && a.topics && a.topics[0]) return topicById(a.topics[0]); }
+    if (page === "article") { const a = posts.find((p) => location.pathname.endsWith(`/${p.slug}.html`)); if (a && a.topics && a.topics[0]) return topicById(a.topics[0]); }
     return null;
   }
 

@@ -73,7 +73,8 @@
    unless the reader asked for a new one, and send webbook_click or team_site_click. */
 (() => {
   "use strict";
-  const HUB_PATHS = /^\/(?:$|index\.html$|article\.html$|404\.html$|game\.html$|lab\.html$|library\.html$|assets\/|data\/|articles\/|builders\/|badges\/)/;
+  /* every page at the root and every folder the hub publishes; anything else on this domain is another team site */
+  const HUB_PATHS = /^\/(?:$|[\w-]+\.(?:html|xml|txt)$|(?:assets|data|articles|topics|posts|builders|badges)\/)/;
   const WEBBOOK = "Causal-Inference-with-Python";
   const LIVE_HOSTS = ["causalinferencelab.github.io", "causalinference.pseudo-lab.com"];
   const SPOTS = [
@@ -114,7 +115,7 @@
      other sites (web book, Causal Studio, ...), a hub post, a video, a notebook, or a file or folder in a
      team repository. A repository's front page, its star badge and the hub's own forms are not materials. */
   const KIND = [
-    [(u) => u.origin === location.origin && /^\/article\.html$/.test(u.pathname), "post"],
+    [(u) => u.origin === location.origin && /^\/articles\/[\w-]+\.html$/.test(u.pathname), "post"],
     /* the team's sites, on this host or written with either live address (data still uses github.io) */
     [(u) => (u.origin === location.origin || LIVE_HOSTS.includes(u.hostname)) && !HUB_PATHS.test(u.pathname) && !!u.pathname.split("/")[1], "team_site"],
     [(u) => u.hostname === "youtu.be" || (/(^|\.)youtube\.com$/.test(u.hostname) && /^\/(watch|playlist|shorts|live)\b/.test(u.pathname)), "video"],

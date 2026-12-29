@@ -191,6 +191,27 @@ def main():
             err(w, f"slug must be letters, digits and hyphens, got {a.get('slug')!r}")
         if not DATE.fullmatch(str(a.get("date", ""))):
             err(w, "date must look like 2026-11-21")
+        if a.get("updated") is not None and not DATE.fullmatch(str(a["updated"])):
+            err(w, "updated must look like 2026-11-21")
+        if not (a.get("title") and a.get("summary")):
+            err(w, "title and summary are required (they are what search results and shared links show)")
+        if not a.get("url") and not os.path.exists(os.path.join(ROOT, "articles", f"{a.get('slug')}.md")):
+            err(w, f"articles/{a.get('slug')}.md does not exist")
+
+    # addresses that used to exist: each forwards to a page the build writes, or to a page in the repository
+    topic_ids = {t.get("id") for t in (data.get("topics.json") or {}).get("topics") or []}
+    pages = {f"/articles/{a.get('slug')}.html" for a in data.get("articles.json") or [] if not a.get("url")} | {f"/topics/{t}.html" for t in topic_ids} | {
+        "/", "/articles/", "/topics/", "/topics/glossary.html", "/builders/"}
+    old = set()
+    for i, r in enumerate(data.get("redirects.json") or []):
+        w, src, to = f"redirects.json[{i}]", str(r.get("from", "")), str(r.get("to", ""))
+        if not (src.startswith(("/posts/", "/articles/")) and src.endswith(".html")) or ".." in src or src in old or src in pages:
+            err(w, f"from must be a page under /posts/ or /articles/ that no longer exists, listed once, got {src!r}")
+        old.add(src)
+        if to not in pages and not (re.fullmatch(r"/[a-z0-9-]+\.html", to) and os.path.exists(os.path.join(ROOT, to[1:]))):
+            err(w, f"to must be a page of the hub, got {to!r}")
+        if not r.get("title"):
+            err(w, "title is required")
 
     for r in data.get("routes.json") or []:
         w = f"routes.json {r.get('id')!r}"
