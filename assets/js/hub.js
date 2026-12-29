@@ -1148,14 +1148,18 @@
   function renderPartner() {
     const box = $("#partner-list");
     if (!box) return;
-    const items = (state.map.paid || []).filter((p) => p.cover);
+    /* while a banner runs, the card it is about comes first and carries its badge */
+    const now = hanbitBanner(), pick = (now && now.card) || {};
+    const items = (state.map.paid || []).filter((p) => p.cover).sort((a, b) => Number(b.id === pick.id) - Number(a.id === pick.id));
+    box.classList.toggle("has-pick", items.some((p) => p.id === pick.id));
     box.innerHTML = items.map((p) => {
+      const on = p.id === pick.id;
       const out = (p.links || [])[0];
       const who = p.type === "도서" ? "인과추론팀 옮김" : `강사 ${p.credit || ""}`;
-      return `<li class="hb-card">
-        <a class="hb-main" href="${esc(out ? out.url : "#curriculum")}" target="_blank" rel="noopener" aria-label="${esc(`${p.type} ${p.title}, 한빛미디어에서 보기`)}">
+      return `<li class="hb-card${on ? " hb-on" : ""}">
+        <a class="hb-main" href="${esc(out ? out.url : "#curriculum")}" target="_blank" rel="noopener" aria-label="${esc(`${p.type} ${p.title}${on ? `, ${pick.badge}, ${pick.note}` : ""}, 한빛미디어에서 보기`)}">
           <img class="hb-img ${p.type === "도서" ? "book" : "wide"}" src="${esc(p.cover)}" alt="" loading="lazy">
-          <span class="hb-text"><b>${esc(p.title)}</b><span class="hb-who"><span class="hb-type">${esc(p.type)}</span>${esc([who, p.meta].filter(Boolean).join(" · "))}</span></span>
+          <span class="hb-text">${on ? `<span class="hb-pick"><span class="hb-badge">${esc(pick.badge)}</span><span class="hb-note">${esc(pick.note)}</span></span>` : ""}<b>${esc(p.title)}</b><span class="hb-who"><span class="hb-type">${esc(p.type)}</span>${esc([who, p.meta].filter(Boolean).join(" · "))}</span></span>
           <svg class="hb-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4h6v6M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </li>`;
@@ -1164,10 +1168,11 @@
   }
   /* a banner above the two cards, shown only from its first day through its last (Korean time).
      partner_view counts it once per page view, when half of it is on screen; clicks are click_partner in track.js */
+  const hanbitBanner = () => { const today = todayKST(); return ((state.hanbit && state.hanbit.banners) || []).find((x) => x.from <= today && today <= x.until); };
   function renderPartnerBanner() {
-    const box = $("#partner-banner"), today = todayKST();
+    const box = $("#partner-banner");
     if (!box) return;
-    const b = ((state.hanbit && state.hanbit.banners) || []).find((x) => x.from <= today && today <= x.until);
+    const b = hanbitBanner();
     box.hidden = !b;
     if (!b) return;
     /* "first": the book and the lecture lead the section while the banner runs. They move in the page itself,

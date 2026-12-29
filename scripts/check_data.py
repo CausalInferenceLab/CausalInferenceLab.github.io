@@ -364,6 +364,12 @@ def main():
             err(w, "alt must say what the image says")
         if not isinstance(x.get("first", False), bool):
             err(w, "first must be true or false")
+        card = x.get("card")
+        if card is not None:
+            if card.get("id") not in {p.get("id") for p in (data.get("map.json") or {}).get("paid") or []}:
+                err(w, f"card.id must be a paid item in map.json, got {card.get('id')!r}")
+            if not (card.get("badge") and card.get("note")):
+                err(w, "card needs badge and note")
         for size, keys in (("wide", ("src",)), ("narrow", ("src", "src2x"))):
             im = x.get(size) or {}
             if not (is_int(im.get("w")) and is_int(im.get("h"))):
