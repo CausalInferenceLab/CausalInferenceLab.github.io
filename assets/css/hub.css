@@ -2638,6 +2638,14 @@ a.cont-chip { text-decoration: none; }
 .hb-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 1px; }
 .hb-badge { padding: 1px 9px; border-radius: 999px; background: #FFD54A; color: #14162B; font-size: 12.5px; font-weight: 800; }
 .hb-note { font-size: 13.5px; font-weight: 800; color: var(--accent); }
+/* small phones: a smaller picture and no arrow, so the title keeps two lines */
+@media (max-width: 380px) {
+  .hb-on .hb-main { grid-template-columns: auto minmax(0, 1fr); }
+  .hb-on .hb-main .hb-img.wide { width: 60px; height: 38px; }
+  .hb-on .hb-out { display: none; }
+  .hb-on .hb-text b { font-size: 15px; }
+  .hb-on .hb-badge { padding-inline: 8px; font-size: 12px; }
+}
 .hb-type { padding: 0 7px; border-radius: 6px; background: var(--surface-2); font-size: 12px; font-weight: 800; color: var(--ink); }
 .hb-out { width: 14px; height: 14px; color: var(--muted); }
 /* the team's open-source projects */
