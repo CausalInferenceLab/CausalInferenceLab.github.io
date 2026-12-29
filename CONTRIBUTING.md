@@ -35,6 +35,7 @@ PR을 올리기 전에 `python3 scripts/check_data.py`를 실행해 주세요. �
 | `data/leveltest.json` | 레벨 진단 문제를 고칠 때. 문제마다 `band`(L0·L1·L2), 보기 `opts`, 정답 순서 `answer`(0부터), 해설 `why`, 다시 볼 장 `chapter`를 적습니다. `bands`의 `pass`보다 적게 맞힌 첫 구간이 시작 Level이 되고, 모두 넘으면 관심 분야에 따라 Level 3이나 4가 됩니다. |
 | `data/routes.json` | 관심 분야별로 이어서 볼 자료를 바꿀 때. 레벨 진단 결과의 ‘관심 분야에 맞춰 이어서’에 쓰입니다. |
 | `data/articles.json`, `articles/*.md` | 연재 글을 추가할 때. 아래 ‘연재 쓰기’를 보세요. |
+| `data/redirects.json` | 공개했던 주소를 바꾸거나 지울 때. `from`(예전 주소), `to`(새 주소), `title`을 적으면 예전 주소에 새 주소로 보내는 페이지가 생깁니다. |
 | `data/game.json` | ‘상관일까, 인과일까?’ 문항을 고칠 때. `answer`는 `corr` 또는 `cause`이고, 문항마다 웹북 장 링크(`chapter`)를 답니다. |
 | `data/daily.json` | 오늘의 한 문제 문항을 더하거나 고칠 때. 형식은 `game.json`과 같고, 날짜마다 순서대로 돌아갑니다. 인과와 상관 문항을 비슷한 수로 맞춥니다. |
 | `data/stats.json` | 직접 고치지 않습니다. 매주 GitHub Actions가 스타 추이와 기여자 수를 갱신합니다. |
@@ -75,6 +76,17 @@ pip install playwright && python -m playwright install chromium
 python3 scripts/builder_cards.py
 ```
 
+## 글·주제 페이지와 검색
+
+`scripts/build_articles.py`와 `scripts/build_topics.py`가 배포할 때 아래 페이지를 만듭니다. 만들어지는 파일이라 커밋하지 않습니다.
+
+- `articles/<slug>.html`, `articles/index.html`, `feed.xml`: 연재 글과 목록, RSS
+- `topics/<id>.html`, `topics/index.html`, `topics/glossary.html`: 자료실의 주제와 용어집을 글로 풀어 둔 페이지
+- `posts/…`: 옛 블로그 주소에서 새 주소로 보내는 페이지
+- `llms.txt`, `sitemap.xml`(`scripts/build_sitemap.py`)
+
+자료실이나 커뮤니티처럼 브라우저에서 그리는 화면은 검색엔진과 AI 도구가 읽지 못할 수 있습니다. 검색에 걸려야 하는 내용은 이 페이지들처럼 HTML 안에 글자로 들어가게 합니다.
+
 ## 연재 쓰기
 
 허브의 ‘연재’ 섹션은 팀원이 쓰는 글을 모읍니다. 매주 월요일 ‘이번 주 포스트’가 바뀌고, 글쓴이는 작가 카드로 소개됩니다.
@@ -91,7 +103,11 @@ python3 scripts/builder_cards.py
 - `series`와 `episode`를 넣으면 같은 연재의 글이 순서대로 묶이고, 글 아래에 이전 편·다음 편이 생깁니다.
 - `weekOf`(그 주 월요일)를 넣으면 그 주의 ‘이번 주 포스트’로 고정됩니다. 없으면 일주일 안에 올라온 새 글, 그다음은 돌아가며 보여 줍니다.
 - 다른 블로그에 올린 글은 `"url": "https://..."`를 넣으면 그 주소로 연결됩니다(본문 파일은 필요 없습니다).
-- `date`가 미래인 글은 그날(한국 시간)까지 목록에 보이지 않습니다. 연재 여러 편을 PR 하나로 올려 두고, 편마다 `date`와 `weekOf`를 그 주 월요일로 넣으면 한 주에 한 편씩 열립니다. 미리 보려면 `article.html#<slug>`로 직접 엽니다.
+- `date`가 미래인 글은 그날(한국 시간)까지 목록에 보이지 않습니다. 연재 여러 편을 PR 하나로 올려 두고, 편마다 `date`와 `weekOf`를 그 주 월요일로 넣으면 한 주에 한 편씩 열립니다. 미리 보려면 `python3 scripts/build_articles.py --all`로 페이지를 만들고 `python3 -m http.server 8000`에서 `articles/<slug>.html`을 엽니다.
+- 배포할 때 글마다 `articles/<slug>.html`이 만들어집니다. `title`은 검색 결과와 공유 카드의 제목, `summary`는 설명으로 그대로 쓰입니다. 글을 크게 고쳤다면 `"updated": "2026-12-01"`을 넣습니다.
+- 본문에서 다른 연재 글을 가리킬 때는 `[1편](#slug)`처럼 씁니다. 빌드할 때 그 글의 주소로 바뀝니다.
+- 공유 이미지는 `python3 scripts/article_cards.py`로 만들어 `assets/og/articles/<slug>.jpg`를 함께 올립니다. 없으면 허브 공통 이미지가 쓰입니다.
+- 한 번 공개한 `slug`는 바꾸지 않습니다. 검색 결과와 공유 링크가 그 주소를 가리킵니다. 꼭 바꾸거나 지워야 하면 `data/redirects.json`에 예전 주소와 새 주소를 적습니다. 옛 블로그의 `/posts/` 주소도 여기에 있습니다.
 - `"pin": true`를 넣으면 라운지 맨 위에 ‘고정’으로 걸립니다. 출간 소식이나 정오표처럼 오래 보여야 할 글에만 씁니다.
 - `related`에는 `map.json`의 책·강의 id나, `repos.json`에서 `site`가 있는 레포 이름(예: `Causal-Inference-with-Python`)을 넣습니다. 글 아래에 이어지는 자료로 보입니다.
 

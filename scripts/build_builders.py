@@ -105,12 +105,14 @@ def span(cohorts):
     return f"{cohorts[0]}기" if cohorts[0] == cohorts[-1] else f"{cohorts[0]}–{cohorts[-1]}기"
 
 
-def head(title, desc, url, image):
+def head(title, desc, url, image, kind="profile", extra="", styles=()):
+    """The top of every generated page. extra goes into <head> as it is; styles are more files in assets/css."""
+    css = "".join(f'\n<link rel="stylesheet" href="/assets/css/{name}">' for name in styles)
     return f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://iterglow.pseudolab-devfactory.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="/assets/js/ga.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
@@ -119,13 +121,15 @@ def head(title, desc, url, image):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{esc(image)}">
 <meta property="og:url" content="{esc(url)}">
-<meta property="og:type" content="profile">
+<meta property="og:type" content="{esc(kind)}">
+<meta property="og:site_name" content="Causal Inference Hub">
+<meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{esc(url)}">
 <link rel="icon" href="/assets/img/team-mark.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
-<link rel="stylesheet" href="/assets/css/hub.css">
+<link rel="stylesheet" href="/assets/css/hub.css">{css}{extra}
 </head>
 <body class="bpage">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -143,7 +147,7 @@ def head(title, desc, url, image):
 FOOT = """<footer class="site-footer">
   <div class="wrap footer-row">
     <div><p class="footer-brand">가짜연구소 인과추론팀</p><p>러너는 이름 없이 인원수로만 표시합니다.</p></div>
-    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/builders/">Builder 전체</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
+    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/builders/">Builder 전체</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
   </div>
 </footer>
 <script src="/assets/js/track.js" defer></script>

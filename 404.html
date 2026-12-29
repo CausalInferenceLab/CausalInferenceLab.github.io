@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/hub.css">
+<link rel="stylesheet" href="/assets/css/post.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -24,8 +25,13 @@
 <main class="reader" id="main">
   <div class="wrap">
     <h1>페이지를 찾을 수 없습니다</h1>
-    <p class="meta">예전 블로그 주소로 들어오셨다면 글은 읽을거리로 옮겨졌습니다.</p>
-    <p><a class="btn" href="/">허브로 돌아가기</a></p>
+    <p class="meta">주소가 바뀌었거나 지워진 페이지입니다. 찾던 주제나 용어로 검색해 보세요.</p>
+    <form class="nf-search" action="/library.html" role="search">
+      <label class="sr-only" for="nf-q">주제, 방법, 용어로 찾기</label>
+      <input type="search" id="nf-q" name="q" placeholder="이중차분, CUPED, 실험군…" autocomplete="off" enterkeyhint="search">
+      <button type="submit" class="btn">찾기</button>
+    </form>
+    <ul class="nf-links"><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/topics/glossary.html">용어집</a></li><li><a href="/">허브 처음으로</a></li></ul>
   </div>
 </main>
 <script src="/assets/js/track.js" defer></script>

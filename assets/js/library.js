@@ -516,7 +516,7 @@
       /* hub posts tagged with topics join their topic on the day they are published (Korean time) */
       const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
       (posts || []).filter((a) => String(a.date || "") <= today && Array.isArray(a.topics)).sort((a, b) => (a.series === b.series ? (a.episode || 0) - (b.episode || 0) : 0)).forEach((a) => {
-        const url = a.url && /^https:\/\//.test(a.url) ? a.url : `article.html#${encodeURIComponent(a.slug)}`;
+        const url = a.url && /^https:\/\//.test(a.url) ? a.url : `articles/${encodeURIComponent(a.slug)}.html`;
         a.topics.forEach((id) => { const tp = data.topics.find((x) => x.id === id); if (tp) tp.items.push({ kind: "post", repo: "hub", title: a.series && a.episode ? `${a.episode}편: ${a.title}` : a.title, url, by: a.author }); });
       });
     } catch (e) {

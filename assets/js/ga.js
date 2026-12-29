@@ -15,7 +15,13 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", ID, { page_location: location.href, allow_google_signals: false, allow_ad_personalization_signals: false });
+    const cfg = { page_location: location.href, allow_google_signals: false, allow_ad_personalization_signals: false };
+    /* a visit that came through an old address (moved.js): report the site it really came from */
+    try {
+      const from = sessionStorage.getItem("cil-hub-referrer");
+      if (from) { cfg.page_referrer = from; sessionStorage.removeItem("cil-hub-referrer"); }
+    } catch (e) { /* storage off */ }
+    window.gtag("config", ID, cfg);
   }
   try {
     const u = new URL(location.href);
