@@ -5,6 +5,7 @@
       "from": "2026-12-30",
       "until": "2027-01-31",
       "first": true,
+      "card": { "id": "paid-lecture", "badge": "2026 한빛+ 베스트", "note": "지금 반값" },
       "say": "지금 한빛+에서 강의를 반값에 들을 수 있어요.",
       "url": "https://www.hanbit.co.kr/product/C0781073345?utm_source=causalinferencelab&utm_medium=banner&utm_campaign=causal_50off&utm_content=hub_main",
       "alt": "2026 한빛+ 베스트 강의, AI 인과추론 실무. 지금 반값으로 수강하기",
