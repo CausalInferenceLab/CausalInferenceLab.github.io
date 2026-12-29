@@ -79,7 +79,10 @@
   /* ---------- data ---------- */
   async function load() {
     const names = ["repos", "lines", "levels", "map", "routes", "projects", "events", "articles", "builders", "growth", "stats", "featured", "starts", "daily", "stages", "leveltest"];
+    /* the Hanbit banner is optional too: without it the book and the lecture show as usual */
+    const hanbit = getJSON("data/hanbit.json").catch(() => null);
     const data = await Promise.all(names.map((n) => getJSON(`data/${n}.json`)));
+    state.hanbit = await hanbit;
     /* the activity snapshot is optional: the feed asks GitHub live and falls back to it */
     state.activitySnap = await getJSON("data/activity.json").catch(() => ({ updated: null, items: [] }));
     const d = cleanData(Object.fromEntries(names.map((n, i) => [n, data[i]])));
@@ -1157,6 +1160,30 @@
         </a>
       </li>`;
     }).join("");
+    renderPartnerBanner();
+  }
+  /* a banner above the two cards, shown only from its first day through its last (Korean time).
+     partner_view counts it once per page view, when half of it is on screen; clicks are click_partner in track.js */
+  function renderPartnerBanner() {
+    const box = $("#partner-banner"), today = todayKST();
+    if (!box) return;
+    const b = ((state.hanbit && state.hanbit.banners) || []).find((x) => x.from <= today && today <= x.until);
+    box.hidden = !b;
+    if (!b) return;
+    const { wide, narrow } = b;
+    box.innerHTML = `<a class="hb-wide" href="${esc(b.url)}" target="_blank" rel="noopener">
+      <picture>
+        <source media="(max-width: 720px)" srcset="${esc(narrow.src)} ${narrow.w}w, ${esc(narrow.src2x)} ${narrow.w * 2}w" sizes="calc(100vw - 32px)" width="${narrow.w}" height="${narrow.h}">
+        <img src="${esc(wide.src)}" width="${wide.w}" height="${wide.h}" alt="${esc(b.alt)} (한빛미디어, 새 탭)" loading="lazy" decoding="async">
+      </picture>
+    </a>`;
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((ens) => {
+      if (!ens.some((en) => en.isIntersecting)) return;
+      io.disconnect();
+      track("partner_view", { item: "paid-lecture", placement: "hanbit_banner", banner: b.id });
+    }, { threshold: 0.5 });
+    io.observe(box);
   }
 
 

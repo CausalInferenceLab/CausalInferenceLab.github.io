@@ -329,6 +329,25 @@ def main():
                 err(w, "an enabled setup needs flagKey and experimentId for every experiment")
         if ex.get("apiKey"):
             err("experiments.json", "leave apiKey empty; the deploy adds the public SDK key from the ITERGLOW_SDK_KEY secret")
+    for i, x in enumerate((data.get("hanbit.json") or {}).get("banners") or []):
+        w = f"hanbit.json banners[{i}]"
+        token(x.get("id"), w, "id")
+        days = [str(x.get(k, "")) for k in ("from", "until")]
+        if not all(DATE.fullmatch(d) for d in days):
+            err(w, "from and until must be dates like 2027-01-31")
+        elif days[0] > days[1]:
+            err(w, "from is after until")
+        if not re.match(r"https://([\w-]+\.)*hanbit\.co\.kr/", str(x.get("url", ""))):
+            err(w, "url must be an https page on hanbit.co.kr")
+        if not x.get("alt"):
+            err(w, "alt must say what the image says")
+        for size, keys in (("wide", ("src",)), ("narrow", ("src", "src2x"))):
+            im = x.get(size) or {}
+            if not (is_int(im.get("w")) and is_int(im.get("h"))):
+                err(w, f"{size} needs w and h in pixels")
+            for k in keys:
+                if not (im.get(k) and os.path.isfile(os.path.join(ROOT, im[k]))):
+                    err(w, f"{size}.{k} is not a file in the repository: {im.get(k)!r}")
     for i, x in enumerate((data.get("stages.json") or {}).get("items", [])):
         w = f"stages.json items[{i}]"
         token(x.get("id"), w, "id")
