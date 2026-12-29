@@ -2683,7 +2683,12 @@ a.cont-chip { text-decoration: none; }
   .home-top .hb { order: 3; }
   .cm { order: 4; position: static; margin-top: 20px; }
   .home-top .os { order: 5; }
+  .home-top.hb-first .hb { order: 2; }
+  .home-top.hb-first .st-k, .home-top.hb-first .st-grid { order: 3; }
 }
+/* while a banner runs with "first", the book and the lecture come before the free materials */
+.hb-first .hb { margin-top: 0; }
+.hb-first .st-k { margin-top: 28px; }
 @media (max-width: 760px) { .home-top .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-top .os-grid li:nth-child(3) { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .home-top .st-grid, .home-top .os-grid { grid-template-columns: minmax(0, 1fr); } .home-top .os-grid li:nth-child(3) { grid-column: auto; } }
 @media (max-width: 420px) {

@@ -1170,6 +1170,13 @@
     const b = ((state.hanbit && state.hanbit.banners) || []).find((x) => x.from <= today && today <= x.until);
     box.hidden = !b;
     if (!b) return;
+    /* "first": the book and the lecture lead the section while the banner runs. They move in the page itself,
+       so reading and tab order follow; index.html keeps the usual order for the days after */
+    if (b.first) {
+      $("#starts-k").before(box.closest(".hb"));
+      $("#starts-k").hidden = false;
+      $(".home-top").classList.add("hb-first");
+    }
     const { wide, narrow } = b;
     box.innerHTML = `<a class="hb-wide" href="${esc(b.url)}" target="_blank" rel="noopener">
       <picture>

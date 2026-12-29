@@ -44,20 +44,23 @@
     <g fill="none" stroke="url(#hp-g)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path class="hp-k1" d="M283 579 L258 607 L291 639"/><path class="hp-k2" d="M322 574 L306 656"/><path class="hp-k3" d="M351 589 L384 622 L353 655"/></g>
     <rect class="hp-caret" x="402" y="596" width="11" height="58" rx="4" fill="#8be6c4"/></svg>`;
 
-  let data = null, terms = [], defs = {}, events = [], posts = [], things = [], loading = null, root, panel, log, input, opener;
+  let data = null, terms = [], defs = {}, events = [], posts = [], things = [], offer = "", loading = null, root, panel, log, input, opener;
   /* what Pseudo remembers within one conversation, so "더 보여 주세요" or "영상은요?" make sense */
   const mem = { topic: null, shown: 0, term: null };
 
   function load() {
     if (!loading) {
       const get = (p) => fetch(p).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-      loading = Promise.all([get("data/topics.json"), get("data/glossary.json"), get("data/pseudo.json"), get("data/events.json"), get("data/articles.json"), get("data/starts.json"), get("data/featured.json"), get("data/map.json")]).then(([t, g, ps, ev, ar, st, ft, mp]) => {
+      loading = Promise.all([get("data/topics.json"), get("data/glossary.json"), get("data/pseudo.json"), get("data/events.json"), get("data/articles.json"), get("data/starts.json"), get("data/featured.json"), get("data/map.json"), get("data/hanbit.json")]).then(([t, g, ps, ev, ar, st, ft, mp, hb]) => {
         data = t && Array.isArray(t.topics) ? t : { topics: [] };
         terms = g && Array.isArray(g.sections) ? g.sections.flatMap((s) => s.terms || []).filter((x) => x && x.ko && /^term-/.test(x.id || "")) : [];
         defs = (ps && ps.defs) || {};
         events = Array.isArray(ev) ? ev : [];
         posts = Array.isArray(ar) ? ar : [];
         things = siteThings(Array.isArray(st) ? st : [], Array.isArray(ft) ? ft : [], (mp && mp.paid) || []);
+        /* what is on at Hanbit today (Korean time), told only when someone asks about the lecture */
+        const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+        offer = (((hb && hb.banners) || []).find((x) => x.say && x.from <= today && today <= x.until) || {}).say || "";
       });
     }
     return loading;
@@ -346,6 +349,8 @@
     "policy-effect-analytics-agent": /정책\s*효과\s*분석|policy.?effect/i, ccwr: /(^|[^a-z])ccwr($|[^a-z])/i
   };
   const OSS = /에이전트|agent|오픈\s*소스|open\s*source/i, PAID = /실무로\s*통하는|종이\s*책|번역서|한빛|hanbit|유료\s*강의|온라인\s*강의|인강|사고력\s*강화|ai\s*인과추론\s*실무/i;
+  /* asking to buy the lecture: its price, a discount, how to sign up. "할인 효과" is a causal question, not this one */
+  const BUY = /반값|수강료|수강\s*신청|강의.{0,5}(할인(?!\s*효과)|세일|얼마|가격|비용|유료|결제|구매|수강|신청)|(할인|세일)\s*(하는|중인|되는)?\s*강의/;
   function siteThings(starts, featured, paid) {
     const out = [];
     starts.forEach((f) => { if (THING_KEYS[f.target]) out.push({ id: f.target, re: THING_KEYS[f.target], title: f.title, desc: f.desc, url: f.url, note: "주요 자료" }); });
@@ -356,9 +361,13 @@
   function siteAnswer(q) {
     const one = things.find((x) => x.re && x.re.test(q));
     if (one) return { text: one.oss ? `${one.title}${topicMark(one.title)} ${one.desc}${end(one.desc)}.` : `팀의 주요 자료 ‘${one.title}’${end(one.title)}. ${String(one.desc).replace(/\s*·\s*/g, ", ")}${end(one.desc)}.`, links: [{ title: one.title, url: one.url, note: one.note }], chips: one.oss ? ["다른 오픈소스도 있어요?"] : ["처음인데 뭐부터 볼까요?"], matched: `site:${one.id}` };
+    if (BUY.test(q)) {
+      const paid = things.filter((x) => x.paid).sort((a, b) => (b.id === "paid-lecture") - (a.id === "paid-lecture")), free = things.find((x) => x.id === "youtube");
+      if (paid.length) return { text: `${offer || "강의는 한빛미디어에서 들을 수 있어요."} 팀이 옮긴 책으로 만든 강의이고, 가격과 수강 방법은 한빛미디어 페이지에 나와 있어요. 무료로 먼저 보려면 입문 영상부터 보세요.`, links: [...paid, ...(free ? [free] : [])].slice(0, 3).map((x) => ({ title: x.title, url: x.url, note: x.note })), chips: ["처음인데 뭐부터 볼까요?"], matched: "site:buy" };
+    }
     if (PAID.test(q)) {
       const paid = things.filter((x) => x.paid), book = things.find((x) => x.id === "webbook");
-      if (paid.length) return { text: "『실무로 통하는 인과추론 with 파이썬』은 팀이 옮긴 책이고, 이 책으로 만든 강의도 있어요. 둘 다 한빛미디어에서 볼 수 있어요. 무료로 먼저 보려면 웹북부터 보세요.", links: [...paid, ...(book ? [book] : [])].slice(0, 3).map((x) => ({ title: x.title, url: x.url, note: x.note })), chips: ["처음인데 뭐부터 볼까요?"], matched: "site:paid" };
+      if (paid.length) return { text: `『실무로 통하는 인과추론 with 파이썬』은 팀이 옮긴 책이고, 이 책으로 만든 강의도 있어요. 둘 다 한빛미디어에서 볼 수 있어요. ${offer ? `${offer} ` : ""}무료로 먼저 보려면 웹북부터 보세요.`, links: [...paid, ...(book ? [book] : [])].slice(0, 3).map((x) => ({ title: x.title, url: x.url, note: x.note })), chips: ["처음인데 뭐부터 볼까요?"], matched: "site:paid" };
     }
     if (OSS.test(q)) {
       const oss = things.filter((x) => x.oss);
@@ -382,7 +391,7 @@
     if (INTENT.thanks.test(q) && nothingElse) return { text: "도움이 됐다니 저도 기뻐요! 공부하다 또 막히면 언제든 불러 주세요.", links: [], chips: [], matched: "thanks" };
     if (INTENT.greet.test(q) && nothingElse && q.length < 20) return { text: "안녕하세요! 저는 Pseudo예요. 오늘은 어떤 걸 공부해 볼까요?", links: [], chips: SUGGEST[page], matched: "greet" };
     /* questions about the site itself */
-    if (INTENT.event.test(q) && !term && !/스터디/.test(q)) return forumAnswer(q);
+    if (INTENT.event.test(q) && !BUY.test(q) && !term && !/스터디/.test(q)) return forumAnswer(q);
     if (INTENT.ask.test(q) && !term) return { text: "궁금한 건 가짜연구소 디스코드에 편하게 남겨 주세요. 협업이나 강연처럼 따로 이야기할 일은 인과추론팀을 맡고 있는 신진수 님에게 바로 연락해도 돼요.", links: [J.discord, J.linkedin, J.mail], chips: ["같이 하고 싶어요"], matched: "contact" };
     if (INTENT.level.test(q) && !term) return { text: "열 문제만 풀면 지금 어느 레벨에서 시작하면 좋을지 알려 드려요. 3분이면 돼요!", links: [{ title: "내 레벨 진단하기", url: "./?level", note: "10문항 · 3분" }, { title: "커리큘럼 보기", url: "./#curriculum", note: "Level 0–4" }], chips: [], matched: "level" };
     if (INTENT.curriculum.test(q) && !term) return { text: "순서대로 공부하고 싶다면 커리큘럼이 딱이에요. Level 0부터 4까지, 레벨마다 볼 자료가 정해져 있어요.", links: [{ title: "커리큘럼 보기", url: "./#curriculum", note: "Level 0–4" }, { title: "내 레벨 진단하기", url: "./?level", note: "시작 레벨 찾기" }], chips: [], matched: "curriculum" };
@@ -390,7 +399,7 @@
     if (INTENT.glossary.test(q) && !term) return { text: `용어집에 ${terms.length}개가 있어요. 한국어로도, 영어로도 찾을 수 있어요.`, links: [{ title: "용어집 열기", url: "library.html?view=glossary", note: "자료실" }], chips: ["SRM이 뭐예요?", "교란 요인이 뭐예요?"], matched: "glossary" };
 
     /* a material, a project, the book or the lecture named outright */
-    if (!INTENT.join.test(q)) { const site = siteAnswer(q); if (site && !(term && /^site:(oss|paid)$/.test(site.matched) && !PAID.test(q))) return site; }
+    if (!INTENT.join.test(q)) { const site = siteAnswer(q); if (site && !(term && /^site:(oss|paid|buy)$/.test(site.matched) && !PAID.test(q) && !BUY.test(q))) return site; }
     if (INTENT.noexp.test(q) && !term) {
       const ts = ["did", "synthetic", "propensity"].map(topicById).filter(Boolean);
       if (ts.length) return { text: "실험을 못 돌릴 때는 이미 쌓인 관측 데이터로 추정해요. 변화 전후가 있으면 이중차분법, 비교할 대상이 하나뿐이면 통제집단합성법, 비슷한 사람끼리 견줄 수 있으면 매칭과 성향점수를 써요.", links: ts.map(allLink), chips: ["이중차분법이 뭐예요?", "성향점수가 뭐예요?"], matched: "noexp" };

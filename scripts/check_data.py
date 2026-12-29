@@ -341,6 +341,8 @@ def main():
             err(w, "url must be an https page on hanbit.co.kr")
         if not x.get("alt"):
             err(w, "alt must say what the image says")
+        if not isinstance(x.get("first", False), bool):
+            err(w, "first must be true or false")
         for size, keys in (("wide", ("src",)), ("narrow", ("src", "src2x"))):
             im = x.get(size) or {}
             if not (is_int(im.get("w")) and is_int(im.get("h"))):
