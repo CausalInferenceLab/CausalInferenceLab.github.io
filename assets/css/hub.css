@@ -2613,10 +2613,12 @@ a.cont-chip { text-decoration: none; }
 .st-main .d { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .st-card .gh { margin-right: 12px; padding: 5px 9px; border-radius: 999px; background: var(--surface-2); text-decoration: none; }
 .st-card .gh:hover { color: var(--ink); }
-.st-main:focus-visible, .st-card .gh:focus-visible, .hb-main:focus-visible, .os-grid a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+.st-main:focus-visible, .st-card .gh:focus-visible, .hb-main:focus-visible, .hb-wide:focus-visible, .os-grid a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
 /* the book and the lecture with Hanbit Media, right under the six main materials: the same quiet cards as the rest, with a small mark */
 .hb { margin-top: 24px; }
 .hb-mark { align-self: center; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.hb-wide { display: block; margin-bottom: 12px; border-radius: 16px; overflow: hidden; }
+.hb-wide img { display: block; width: 100%; height: auto; }
 .hb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .hb-card { min-width: 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); }
 .hb-card:hover { border-color: var(--ink); }
