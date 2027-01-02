@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://iterglow.pseudolab-devfactory.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="/assets/js/ga.js?v=26a95999"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처치군이 아니라 실험군: 번역하며 정한 인과추론 용어 | Causal Inference Hub</title>
+<meta name="description" content="실험군·대조군, 처치효과, 교란 요인, 잠재 결과, 탄력성과 민감도까지. 용어를 어떻게, 왜 정했는지 적습니다.">
+<meta property="og:title" content="처치군이 아니라 실험군: 번역하며 정한 인과추론 용어 | Causal Inference Hub">
+<meta property="og:description" content="실험군·대조군, 처치효과, 교란 요인, 잠재 결과, 탄력성과 민감도까지. 용어를 어떻게, 왜 정했는지 적습니다.">
+<meta property="og:image" content="https://causalinferencelab.github.io/assets/og/articles/brave-true-terms-02.jpg">
+<meta property="og:url" content="https://causalinferencelab.github.io/articles/brave-true-terms-02.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Causal Inference Hub">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://causalinferencelab.github.io/articles/brave-true-terms-02.html">
+<link rel="icon" href="/assets/img/team-mark.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/hub.css?v=26a95999">
+<link rel="stylesheet" href="/assets/css/post.css?v=26a95999">
+<base href="/">
+<meta property="article:published_time" content="2026-11-02T00:00:00+09:00">
+<link rel="alternate" type="application/rss+xml" title="Causal Inference Hub 연재" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://causalinferencelab.github.io/articles/brave-true-terms-02.html#post", "mainEntityOfPage": "https://causalinferencelab.github.io/articles/brave-true-terms-02.html", "headline": "처치군이 아니라 실험군: 번역하며 정한 인과추론 용어", "description": "실험군·대조군, 처치효과, 교란 요인, 잠재 결과, 탄력성과 민감도까지. 용어를 어떻게, 왜 정했는지 적습니다.", "datePublished": "2026-11-02T00:00:00+09:00", "dateModified": "2026-11-02T00:00:00+09:00", "inLanguage": "ko", "image": "https://causalinferencelab.github.io/assets/og/articles/brave-true-terms-02.jpg", "author": {"@type": "Person", "name": "신진수", "url": "https://causalinferencelab.github.io/builders/shin-jinsoo.html", "sameAs": ["https://www.linkedin.com/in/jinsoo-shin-436060162/"]}, "publisher": {"@type": "Organization", "@id": "https://causalinferencelab.github.io/#org", "name": "가짜연구소 인과추론팀", "url": "https://causalinferencelab.github.io/", "logo": {"@type": "ImageObject", "url": "https://causalinferencelab.github.io/assets/img/team-mark.png"}}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "번역 노트: Brave & True 한국어판", "url": "https://causalinferencelab.github.io/articles/"}, "position": 2}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Causal Inference Hub", "item": "https://causalinferencelab.github.io/"}, {"@type": "ListItem", "position": 2, "name": "연재 글", "item": "https://causalinferencelab.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "처치군이 아니라 실험군: 번역하며 정한 인과추론 용어", "item": "https://causalinferencelab.github.io/articles/brave-true-terms-02.html"}]}]}</script>
+</head>
+<body class="bpage">
+<a class="skip" href="/articles/brave-true-terms-02.html#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="Causal Inference Hub 처음으로"><img class="brand-logo" src="/assets/img/team-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Causal Inference Hub</span><span class="brand-sub">가짜연구소 인과추론팀</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/lounge.html" class="stn s-lounge">커뮤니티</a><a href="/about.html" class="stn s-ml">소개</a><a href="/library.html" class="stn s-topics">자료실</a></nav>
+    <a class="hdr-ev" id="hdr-event" hidden></a>
+    <button type="button" class="pass-btn" data-passport aria-label="활동 여권 열기">여권 <b data-passport-count>0/9</b></button>
+  </div>
+</header>
+<main id="main" class="reader post" data-post="brave-true-terms-02">
+  <div class="wrap post-grid2">
+    <article class="post-main">
+      <header class="post-top">
+        <a class="back" href="/articles/">연재 글</a>
+        <p class="post-series"><a href="/articles/#series-2">번역 노트: Brave &amp; True 한국어판</a> 2편</p>
+        <h1 id="article-title">처치군이 아니라 실험군: 번역하며 정한 인과추론 용어</h1>
+        <p class="post-lead">실험군·대조군, 처치효과, 교란 요인, 잠재 결과, 탄력성과 민감도까지. 용어를 어떻게, 왜 정했는지 적습니다.</p>
+        <p class="meta"><a href="/builders/shin-jinsoo.html" rel="author">신진수</a><time datetime="2026-11-02">2026.11.02</time><span>읽는 데 약 5분</span></p>
+      </header>
+      <details class="toc-small"><summary>목차 <span>8</span></summary><ol><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%B2%98%EC%B9%98%EA%B5%B0%EC%9D%B4-%EC%95%84%EB%8B%88%EB%9D%BC-%EC%8B%A4%ED%97%98%EA%B5%B0">처치군이 아니라 실험군</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%B2%98%EC%B9%98%ED%9A%A8%EA%B3%BC%EB%8A%94-%EB%B6%99%EC%97%AC-%EC%93%B4%EB%8B%A4">처치효과는 붙여 쓴다</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EA%B5%90%EB%9E%80-%EC%9A%94%EC%9D%B8-%EA%B5%90%EB%9E%80-%EA%B5%90%EB%9E%80%ED%8E%B8%ED%96%A5">교란 요인, 교란, 교란편향</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%9E%A0%EC%9E%AC%EC%A0%81-%EA%B2%B0%EA%B3%BC%EC%99%80-%EC%9E%A0%EC%9E%AC-%EA%B2%B0%EA%B3%BC">잠재적 결과와 잠재 결과</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%ED%83%84%EB%A0%A5%EC%84%B1%EA%B3%BC-%EB%AF%BC%EA%B0%90%EB%8F%84">탄력성과 민감도</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EA%B7%B8%EB%9E%98%ED%94%84-%EC%9D%B8%EA%B3%BC-%EB%AA%A8%EB%8D%B8%EC%9D%98-%EB%A7%90%EB%93%A4">그래프 인과 모델의 말들</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%8B%A4%EB%AC%B4-%EC%9E%A5%EB%A9%B4%EC%9D%B4-%EB%B3%B4%EC%9D%B4%EB%8F%84%EB%A1%9D">실무 장면이 보이도록</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%95%84%EC%A7%81-%EC%97%B4%EB%A0%A4-%EC%9E%88%EB%8A%94-%EA%B2%83">아직 열려 있는 것</a></li></ol></details>
+      <div class="prose" id="article-body">
+<p>번역하면서 가장 오래 붙잡고 있던 건 문장이 아니라 단어였습니다. 같은 개념을 장마다 다르게 부르면 독자는 다른 개념으로 읽습니다. 그래서 이번 개정에서는 용어표를 먼저 정하고 30편 전체를 그 표에 맞췄습니다.</p>
+<p>기준은 세 가지였습니다.</p>
+<ol>
+<li><strong>『실무로 통하는 인과추론 with 파이썬』과 같은 말을 쓴다.</strong> 같은 저자의 책을 옮긴 번역서라, 두 책을 오가며 읽는 독자가 많습니다.</li>
+<li><strong>한국어 문장 속에 영어를 남기지 않는다.</strong> <code>counterfactual을 추정</code>, <code>bias가 생깁니다</code>처럼 쓰지 않고, 장마다 처음 나올 때 한 번만 <code>반사실(counterfactual)</code>로 병기합니다.</li>
+<li><strong>뜻이 다른 개념은 다른 말로 구분한다.</strong> 아래 &#39;잠재적 결과와 잠재 결과&#39;가 대표적인 예입니다.</li>
+</ol>
+<p>정한 용어는 모두 웹북 <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/glossary.html" target="_blank" rel="noopener">용어집</a>에 있고, 원본은 저장소의 <a href="https://github.com/CausalInferenceLab/Causal-Inference-with-Python/blob/main/TRANSLATION_GUIDE.md" target="_blank" rel="noopener">번역 가이드</a> 용어표입니다. 이 글에서는 고민이 컸던 것만 골랐습니다.</p>
+<h2 id="처치군이-아니라-실험군">처치군이 아니라 실험군</h2>
+<p>treated group과 control group은 <strong>실험군</strong>과 <strong>대조군</strong>으로 옮겼습니다. 기존 번역에는 처치군, 처치 그룹, 타겟군, 처치된 그룹, 통제군이 장마다 섞여 있었습니다.</p>
+<p>처치군도 틀린 말은 아닙니다. 다만 『실무로 통하는 인과추론』이 실험군·대조군을 쓰고, 국내 실무에서도 A/B 테스트를 이야기할 때 이 표현이 더 익숙합니다. 실험을 하지 않은 관측 데이터에서 &#39;실험군&#39;이라고 부르면 어색하게 들릴 수 있습니다. 그래도 장마다 다른 이름을 쓰는 것보다 &#39;처치를 받은 집단&#39;이라는 한 가지 뜻으로 통일하는 편이 낫다고 판단했습니다. 대신 &#39;처치를 받다&#39;는 <code>처치받다</code>로 붙여 써서 <code>처치받은 대상</code>, <code>처치받지 않았다면</code>처럼 씁니다.</p>
+<h2 id="처치효과는-붙여-쓴다">처치효과는 붙여 쓴다</h2>
+<p>treatment effect는 <strong>처치효과</strong>로 붙여 씁니다. 평균 처치효과(ATE), 조건부 평균 처치효과(CATE), 이질적 처치효과도 같습니다. 띄어 쓴 <code>처치 효과</code>와 붙여 쓴 <code>처치효과</code>가 한 장 안에 섞여 있으면 검색에도 걸리지 않고, 하나의 개념이라는 느낌도 약해집니다.</p>
+<p>같은 이유로 인과추론, 인과효과, 결과변수, 도구변수, 교란편향도 붙여 씁니다. 웹북 검색은 띄어쓰기를 무시하고 찾아 주지만, 문서 자체가 한 가지 표기로 맞춰져 있어야 인용하는 사람도 헷갈리지 않습니다.</p>
+<h2 id="교란-요인-교란-교란편향">교란 요인, 교란, 교란편향</h2>
+<p>confounder는 <strong>교란 요인</strong>, confounding은 <strong>교란</strong>, confounding bias는 <strong>교란편향</strong>입니다. 기존에는 교란변수, 교란 요소, 혼동 요인, 혼란 요인이 섞여 있었습니다.</p>
+<p>&#39;변수&#39;를 쓰지 않은 데는 이유가 있습니다. 원서는 능력(ability)처럼 측정할 수 없는 교란 요인을 자주 다루는데, &#39;교란변수&#39;라고 하면 데이터에 열로 들어 있는 무언가처럼 읽힙니다.</p>
+<h2 id="잠재적-결과와-잠재-결과">잠재적 결과와 잠재 결과</h2>
+<p>potential outcome은 <strong>잠재적 결과</strong>입니다. 처치를 받지 않았을 때와 받았을 때의 결과, Y₀과 Y₁을 말합니다.</p>
+<p>그런데 23장에는 latent outcome이 나옵니다. 전환 여부를 결정하는, 관측되지 않는 연속형 변수입니다. 기존 번역은 이것도 &#39;잠재적 결과&#39;로 옮겨서, 인과추론의 핵심 개념과 전혀 다른 것이 같은 이름을 달고 있었습니다. 이번에는 latent outcome을 <strong>잠재 결과</strong>로 옮기고, 23장에 둘의 차이를 옮긴이 주로 적었습니다. 한 글자 차이지만 독자가 1장의 개념을 떠올리고 23장을 오해하는 일은 막을 수 있습니다.</p>
+<h2 id="탄력성과-민감도">탄력성과 민감도</h2>
+<p>원서는 개정 과정에서 2부 여러 장의 elasticity를 sensitivity로 바꿨습니다. 가격 탄력성처럼 경제학적인 정의(변화율의 비)를 말하는 게 아니라, 처치에 결과가 얼마나 반응하는지를 넓게 가리키기 때문으로 보입니다.</p>
+<p>한국어판은 원서를 따랐습니다. 원서가 sensitivity로 바꾼 곳은 <strong>민감도</strong>(처치 민감도, 누적 민감도 곡선), 아직 elasticity로 남긴 곳은 <strong>탄력성</strong>입니다. 그래서 18·19장은 민감도를, 20·22장 일부와 부록의 몇 편은 탄력성을 씁니다. 한 책 안에서 두 말이 함께 나오는 게 어색할 수 있지만, 원서가 어디를 고쳤고 어디를 남겼는지 독자가 알 수 있게 두는 편이 낫다고 봤습니다.</p>
+<h2 id="그래프-인과-모델의-말들">그래프 인과 모델의 말들</h2>
+<p>4장의 그래프 용어는 처음 읽는 사람에게 가장 낯선 부분입니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>원어</th>
+<th>번역어</th>
+<th>메모</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>collider</td>
+<td>충돌부</td>
+<td>두 화살표가 부딪히는 자리</td>
+</tr>
+<tr>
+<td>backdoor path</td>
+<td>뒷문 경로</td>
+<td>기존 번역은 영어 그대로</td>
+</tr>
+<tr>
+<td>fork</td>
+<td>분기</td>
+<td></td>
+</tr>
+<tr>
+<td>mediator</td>
+<td>매개자</td>
+<td>기존 &#39;매개변수&#39;는 parameter와 겹침</td>
+</tr>
+<tr>
+<td>condition on</td>
+<td>조건부로 두다</td>
+<td>책에서 가장 많이 쓴 표현</td>
+</tr>
+</tbody>
+</table></div>
+<p>mediator를 &#39;매개변수&#39;로 옮기면 parameter(매개변수)와 같은 말이 됩니다. 회귀식을 설명하는 바로 옆 문단에서 둘이 같이 나오기 때문에 <strong>매개자</strong>로 구분했습니다.</p>
+<h2 id="실무-장면이-보이도록">실무 장면이 보이도록</h2>
+<p>원서의 사례는 브라질 핀테크와 미국 학교, 노동 시장이 많습니다. 뜻을 바꾸지 않는 선에서 한국 독자가 장면을 떠올릴 수 있는 말을 골랐습니다.</p>
+<ul>
+<li>white collar / blue collar → <strong>사무직 / 생산직</strong></li>
+<li>collections team → <strong>채권 추심팀</strong></li>
+<li>브라질 화폐 → 장마다 처음만 <code>5헤알(BRL)</code>, 그 뒤는 <code>5헤알</code></li>
+<li>미국 학제(12학년 = 고등학교 졸업)처럼 배경지식이 필요한 곳은 본문을 바꾸지 않고 옮긴이 주로 설명</li>
+</ul>
+<h2 id="아직-열려-있는-것">아직 열려 있는 것</h2>
+<p>모든 용어가 깔끔하게 정해진 건 아닙니다. 이번에 정했지만 더 나은 말이 있을 수 있는 것들입니다.</p>
+<ul>
+<li>subclassification estimator → <strong>층화 추정량</strong> (하위분류 추정량과 마지막까지 고민했습니다)</li>
+<li>explaining away → <strong>다른 요인에 의해 설명되는 현상</strong> (정확하지만 깁니다)</li>
+<li>sharp / fuzzy RD → <strong>계단형 / 경사형 RD</strong> (『실무로 통하는 인과추론』 옮긴이 주 표기)</li>
+<li>nuisance parameter → <strong>장애모수</strong></li>
+</ul>
+<p>용어집에는 이 책에 나오는 용어 말고도, 온라인 실험과 제품 분석에서 팀이 함께 쓰려고 정리하는 표기를 따로 모았습니다. 인과추론과 온라인 실험의 한국어 용어를 팀 안에서만이 아니라 읽는 사람들과 함께 정해 가려고 합니다. 더 나은 번역어가 떠오르면 <a href="https://github.com/CausalInferenceLab/Causal-Inference-with-Python/issues/new?template=term-proposal.yml" target="_blank" rel="noopener">용어 제안</a>으로 남겨 주세요. 논의를 거쳐 용어표에 반영하면 웹북 용어집도 함께 바뀝니다.</p>
+<p>다음 편에서는 번역하며 찾은 원서의 오류와, 그것을 어떻게 처리했는지를 씁니다.</p>
+</div>
+      <div class="post-after" id="article-after">
+        <nav class="series-nav" aria-label="이전 편과 다음 편"><a class="prev" href="/articles/brave-true-webbook-01.html"><span>이전 편</span>『Brave &amp; True』 한국어판, 웹북으로 다시 엽니다</a><a class="next" href="/articles/brave-true-errata-03.html"><span>다음 편</span>원서에서 찾은 오류와 처리한 방법</a></nav>
+        <div class="post-share"><button type="button" class="btn ghost sm" data-copy="https://causalinferencelab.github.io/articles/brave-true-terms-02.html?utm_source=share&amp;utm_medium=copy" data-share="post">링크 복사</button><a class="btn ghost sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcausalinferencelab.github.io%2Farticles%2Fbrave-true-terms-02.html%3Futm_source%3Dshare%26utm_medium%3Dlinkedin" target="_blank" rel="noopener" data-event="share" data-event-params='{"content":"post","method":"linkedin"}'>LinkedIn에 공유</a></div>
+        <div class="writer"><span class="avatar md" aria-hidden="true">신<img src="https://github.com/jsshin2022.png?size=160" alt="" loading="lazy" data-fallback="1"></span><div><b>신진수</b><p>가짜연구소 인과추론팀</p></div><a href="/builders/shin-jinsoo.html">Builder 페이지</a></div>
+        <section class="post-related" aria-labelledby="rel-t"><h2 class="k" id="rel-t">이 글과 이어지는 자료</h2><ul><li><a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/"><img src="/assets/img/team-mark.png" alt="" width="40" height="40"><span><b>Brave &amp; True 인과추론 번역서</b><span>L1 · 무료 · 가짜연구소 인과추론팀</span></span></a></li></ul></section>
+        <section class="parts" aria-labelledby="parts-t"><h2 id="parts-t">번역 노트: Brave &amp; True 한국어판</h2><ol><li><span class="n">1편</span><a href="/articles/brave-true-webbook-01.html">『Brave &amp; True』 한국어판, 웹북으로 다시 엽니다</a></li><li aria-current="true"><span class="n">2편</span><b>처치군이 아니라 실험군: 번역하며 정한 인과추론 용어</b></li><li><span class="n">3편</span><a href="/articles/brave-true-errata-03.html">원서에서 찾은 오류와 처리한 방법</a></li></ol></section>
+      </div>
+    </article>
+    <aside class="post-side"><nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">목차</h2><ol><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%B2%98%EC%B9%98%EA%B5%B0%EC%9D%B4-%EC%95%84%EB%8B%88%EB%9D%BC-%EC%8B%A4%ED%97%98%EA%B5%B0">처치군이 아니라 실험군</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%B2%98%EC%B9%98%ED%9A%A8%EA%B3%BC%EB%8A%94-%EB%B6%99%EC%97%AC-%EC%93%B4%EB%8B%A4">처치효과는 붙여 쓴다</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EA%B5%90%EB%9E%80-%EC%9A%94%EC%9D%B8-%EA%B5%90%EB%9E%80-%EA%B5%90%EB%9E%80%ED%8E%B8%ED%96%A5">교란 요인, 교란, 교란편향</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%9E%A0%EC%9E%AC%EC%A0%81-%EA%B2%B0%EA%B3%BC%EC%99%80-%EC%9E%A0%EC%9E%AC-%EA%B2%B0%EA%B3%BC">잠재적 결과와 잠재 결과</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%ED%83%84%EB%A0%A5%EC%84%B1%EA%B3%BC-%EB%AF%BC%EA%B0%90%EB%8F%84">탄력성과 민감도</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EA%B7%B8%EB%9E%98%ED%94%84-%EC%9D%B8%EA%B3%BC-%EB%AA%A8%EB%8D%B8%EC%9D%98-%EB%A7%90%EB%93%A4">그래프 인과 모델의 말들</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%8B%A4%EB%AC%B4-%EC%9E%A5%EB%A9%B4%EC%9D%B4-%EB%B3%B4%EC%9D%B4%EB%8F%84%EB%A1%9D">실무 장면이 보이도록</a></li><li class="l2"><a href="/articles/brave-true-terms-02.html#%EC%95%84%EC%A7%81-%EC%97%B4%EB%A0%A4-%EC%9E%88%EB%8A%94-%EA%B2%83">아직 열려 있는 것</a></li></ol></nav></aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div><p class="footer-brand">가짜연구소 인과추론팀</p><p>고칠 곳을 찾으셨다면 <a href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/issues" target="_blank" rel="noopener">이슈</a>로 알려 주세요.</p></div>
+    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/topics/glossary.html">용어집</a></li><li><a href="/builders/">Builder</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/track.js?v=26a95999" defer></script>
+<script src="/assets/js/passport.js?v=26a95999" defer></script>
+<script src="/assets/js/header.js?v=26a95999" defer></script>
+<script src="/assets/js/post.js?v=26a95999" defer></script>
+<script src="/assets/js/experiment.js?v=26a95999" defer></script>
+<script src="/assets/js/helper.js?v=26a95999" defer></script>
+</body>
+</html>

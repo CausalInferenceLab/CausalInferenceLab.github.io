@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://iterglow.pseudolab-devfactory.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="/assets/js/ga.js?v=26a95999"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음 | Causal Inference Hub</title>
+<meta name="description" content="장별로 참고한 논문과 더 읽을 자료를 정리했습니다.">
+<meta property="og:title" content="『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음 | Causal Inference Hub">
+<meta property="og:description" content="장별로 참고한 논문과 더 읽을 자료를 정리했습니다.">
+<meta property="og:image" content="https://causalinferencelab.github.io/assets/og/articles/book-references.jpg">
+<meta property="og:url" content="https://causalinferencelab.github.io/articles/book-references.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Causal Inference Hub">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://causalinferencelab.github.io/articles/book-references.html">
+<link rel="icon" href="/assets/img/team-mark.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/hub.css?v=26a95999">
+<link rel="stylesheet" href="/assets/css/post.css?v=26a95999">
+<base href="/">
+<meta property="article:published_time" content="2024-03-11T00:00:00+09:00">
+<link rel="alternate" type="application/rss+xml" title="Causal Inference Hub 연재" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://causalinferencelab.github.io/articles/book-references.html#post", "mainEntityOfPage": "https://causalinferencelab.github.io/articles/book-references.html", "headline": "『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음", "description": "장별로 참고한 논문과 더 읽을 자료를 정리했습니다.", "datePublished": "2024-03-11T00:00:00+09:00", "dateModified": "2024-03-11T00:00:00+09:00", "inLanguage": "ko", "image": "https://causalinferencelab.github.io/assets/og/articles/book-references.jpg", "author": {"@type": "Person", "name": "신진수", "url": "https://causalinferencelab.github.io/builders/shin-jinsoo.html", "sameAs": ["https://www.linkedin.com/in/jinsoo-shin-436060162/"]}, "publisher": {"@type": "Organization", "@id": "https://causalinferencelab.github.io/#org", "name": "가짜연구소 인과추론팀", "url": "https://causalinferencelab.github.io/", "logo": {"@type": "ImageObject", "url": "https://causalinferencelab.github.io/assets/img/team-mark.png"}}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "번역 노트: 실무로 통하는 인과추론", "url": "https://causalinferencelab.github.io/articles/"}, "position": 2}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Causal Inference Hub", "item": "https://causalinferencelab.github.io/"}, {"@type": "ListItem", "position": 2, "name": "연재 글", "item": "https://causalinferencelab.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음", "item": "https://causalinferencelab.github.io/articles/book-references.html"}]}]}</script>
+</head>
+<body class="bpage">
+<a class="skip" href="/articles/book-references.html#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="Causal Inference Hub 처음으로"><img class="brand-logo" src="/assets/img/team-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Causal Inference Hub</span><span class="brand-sub">가짜연구소 인과추론팀</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/lounge.html" class="stn s-lounge">커뮤니티</a><a href="/about.html" class="stn s-ml">소개</a><a href="/library.html" class="stn s-topics">자료실</a></nav>
+    <a class="hdr-ev" id="hdr-event" hidden></a>
+    <button type="button" class="pass-btn" data-passport aria-label="활동 여권 열기">여권 <b data-passport-count>0/9</b></button>
+  </div>
+</header>
+<main id="main" class="reader post" data-post="book-references">
+  <div class="wrap post-grid2">
+    <article class="post-main">
+      <header class="post-top">
+        <a class="back" href="/articles/">연재 글</a>
+        <p class="post-series"><a href="/articles/#series-3">번역 노트: 실무로 통하는 인과추론</a> 2편</p>
+        <h1 id="article-title">『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음</h1>
+        <p class="post-lead">장별로 참고한 논문과 더 읽을 자료를 정리했습니다.</p>
+        <p class="meta"><a href="/builders/shin-jinsoo.html" rel="author">신진수</a><time datetime="2024-03-11">2024.03.11</time></p>
+      </header>
+      <details class="toc-small"><summary>목차 <span>15</span></summary><ol><li class="l2"><a href="/articles/book-references.html#%EB%B2%88%EC%97%AD%EC%84%9C-%EC%98%A8%EB%B3%B4%EB%94%A9-%EC%9E%90%EB%A3%8C">번역서 온보딩 자료</a></li><li class="l2"><a href="/articles/book-references.html#%EB%B2%88%EC%97%AD%EC%84%9C-%EC%B0%B8%EA%B3%A0-%EB%8F%84%EC%84%9C">번역서 참고 도서</a></li><li class="l2"><a href="/articles/book-references.html#%EC%8B%A4%EB%AC%B4%EB%A1%9C-%ED%86%B5%ED%95%98%EB%8A%94-%EC%9D%B8%EA%B3%BC%EC%B6%94%EB%A1%A0-with-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%85%BC%EB%AC%B8-%EB%B0%8F-%EC%9E%90%EB%A3%8C-%EB%AA%A8%EC%9D%8C">실무로 통하는 인과추론 with 파이썬 논문 및 자료 모음</a></li><li class="l3"><a href="/articles/book-references.html#1%EC%9E%A5-%EC%9D%B8%EA%B3%BC%EC%B6%94%EB%A1%A0-%EC%86%8C%EA%B0%9C">1장-인과추론 소개</a></li><li class="l3"><a href="/articles/book-references.html#2%EC%9E%A5-%EB%AC%B4%EC%9E%91%EC%9C%84-%EC%8B%A4%ED%97%98-%EB%B0%8F-%EA%B8%B0%EC%B4%88-%ED%86%B5%EA%B3%84-%EB%A6%AC%EB%B7%B0">2장-무작위 실험 및 기초 통계 리뷰</a></li><li class="l3"><a href="/articles/book-references.html#3%EC%9E%A5-%EA%B7%B8%EB%9E%98%ED%94%84-%EC%9D%B8%EA%B3%BC%EB%AA%A8%EB%8D%B8">3장-그래프 인과모델</a></li><li class="l3"><a href="/articles/book-references.html#4%EC%9E%A5-%EC%9C%A0%EC%9A%A9%ED%95%9C-%EC%84%A0%ED%98%95%ED%9A%8C%EA%B7%80">4장-유용한 선형회귀</a></li><li class="l3"><a href="/articles/book-references.html#5%EC%9E%A5-%EC%84%B1%ED%96%A5%EC%A0%90%EC%88%98">5장-성향점수</a></li><li class="l3"><a href="/articles/book-references.html#6%EC%9E%A5-%EC%9D%B4%EC%A7%88%EC%A0%81-%EC%B2%98%EC%B9%98%ED%9A%A8%EA%B3%BC">6장-이질적 처치효과</a></li><li class="l3"><a href="/articles/book-references.html#7%EC%9E%A5-%EB%A9%94%ED%83%80%EB%9F%AC%EB%84%88">7장-메타러너</a></li><li class="l3"><a href="/articles/book-references.html#8%EC%9E%A5-%EC%9D%B4%EC%A4%91%EC%B0%A8%EB%B6%84%EB%B2%95">8장-이중차분법</a></li><li class="l3"><a href="/articles/book-references.html#9%EC%9E%A5-%ED%86%B5%EC%A0%9C%EC%A7%91%EB%8B%A8%ED%95%A9%EC%84%B1%EB%B2%95">9장-통제집단합성법</a></li><li class="l3"><a href="/articles/book-references.html#10%EC%9E%A5-%EC%8A%A4%EC%9C%84%EC%B9%98%EB%B0%B1-%EC%8B%A4%ED%97%98">10장-스위치백 실험</a></li><li class="l3"><a href="/articles/book-references.html#11%EC%9E%A5-%EB%8F%84%EA%B5%AC%EB%B3%80%EC%88%98">11장-도구변수</a></li><li class="l3"><a href="/articles/book-references.html#12%EC%9E%A5-%EB%8D%94-%EB%B0%B0%EC%9A%B8-%EB%82%B4%EC%9A%A9">12장-더 배울 내용</a></li></ol></details>
+      <div class="prose" id="article-body">
+<p>소스코드가 포함된 자료는 <a href="https://github.com/CausalInferenceLab/causal-inference-in-python-code" target="_blank" rel="noopener">실무로 통하는 인과추론 with 파이썬 Github</a>에서도 만나보실 수 있습니다.</p>
+<ul>
+<li>안녕하세요, &quot;실무로 통하는 인과추론 with 파이썬&quot;을 번역한 신진수입니다.</li>
+<li>이 포스트는 독자 여러분들을 위해 해당 번역서에 대한 논문 및 자료를 정리한 페이지입니다.</li>
+</ul>
+<h2 id="번역서-온보딩-자료">번역서 온보딩 자료</h2>
+<ul>
+<li><a href="https://www.youtube.com/@causaldatascience" target="_blank" rel="noopener">인과추론의 데이터과학 Youtube</a></li>
+<li>Causal Inference for the Brave and True (<a href="https://github.com/matheusfacure/python-causality-handbook" target="_blank" rel="noopener">원서</a> / <a href="https://github.com/CausalInferenceLab/Causal-Inference-with-Python" target="_blank" rel="noopener">번역서</a> / <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/" target="_blank" rel="noopener">웹북</a>)</li>
+</ul>
+<h2 id="번역서-참고-도서">번역서 참고 도서</h2>
+<ul>
+<li><a href="https://web.stanford.edu/~swager/stats361.pdf" target="_blank" rel="noopener">Causal Inference Stanford STATS 361 강의 노트</a></li>
+<li><a href="https://www.amazon.com/Causal-Inference-Statistics-Biomedical-Sciences/dp/0521885884" target="_blank" rel="noopener">Causal Inference for Statistics, Social, and Biomedical Sciences</a></li>
+<li><a href="https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf" target="_blank" rel="noopener">Causal Inference:What If</a></li>
+<li><a href="https://www.scunning.com/mixtape.html" target="_blank" rel="noopener">Causal Inference:The Mixtape</a></li>
+</ul>
+<h2 id="실무로-통하는-인과추론-with-파이썬-논문-및-자료-모음">실무로 통하는 인과추론 with 파이썬 논문 및 자료 모음</h2>
+<h3 id="1장-인과추론-소개">1장-인과추론 소개</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.6 인과효과 식별하기</td>
+<td>더 알아보기</td>
+<td><a href="https://arxiv.org/abs/1912.09104" target="_blank" rel="noopener">Causal Inference and Data Fusion in Econometrics</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2장-무작위-실험-및-기초-통계-리뷰">2장-무작위 실험 및 기초 통계 리뷰</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2.2 A/B 테스트 사례</td>
+<td>시뮬레이션 데이터와 실제 데이터 비교</td>
+<td><a href="https://www.aeaweb.org/articles?id=10.1257/aer.p20161057" target="_blank" rel="noopener">A Randomized Assessment of Online Learning</a></td>
+</tr>
+<tr>
+<td>2.4 가장 위험한 수식</td>
+<td>하워드 웨이너의 유명한 글</td>
+<td><a href="https://www.americanscientist.org/article/the-most-dangerous-equation" target="_blank" rel="noopener">The Most Dangerous Equation</a></td>
+</tr>
+<tr>
+<td>2.5 추정값의 표준오차</td>
+<td>MIT의 통계학 입문 강좌</td>
+<td><a href="https://www.youtube.com/watch?v=VPZD_aij8H0&amp;list=PLUl4u3cNGP60uVBMaoNERc6knT_MgPKS0" target="_blank" rel="noopener">Introduction to statistics</a></td>
+</tr>
+<tr>
+<td>2.6 신뢰구간</td>
+<td>실제 사례: 코로나19 백신의 효과</td>
+<td><a href="https://www.nejm.org/doi/full/10.1056/nejmoa2035389" target="_blank" rel="noopener">Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine</a></td>
+</tr>
+<tr>
+<td>2.8 p 값</td>
+<td>실제 사례: 실제 사례: 대면 강의 vs. 온라인 강의</td>
+<td><a href="https://www.journals.uchicago.edu/doi/10.1086/669930" target="_blank" rel="noopener">Is It Live or Is It Internet? Experimental Estimates of the Effects of Online Instruction on Student Learning</a></td>
+</tr>
+<tr>
+<td>2.10 표본 크기 계산</td>
+<td>더 알아보기</td>
+<td><a href="https://drive.google.com/file/d/1oK2HpKKXeQLX6gQeQpfEaCGZtNr2kR76/view" target="_blank" rel="noopener">A/B Testing Intuition Busters: Common Misunderstandings in Online Controlled Experiments</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3장-그래프-인과모델">3장-그래프 인과모델</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3.7.2 랜덤화 재해석</td>
+<td>민감도 분석과 부분 식별</td>
+<td><a href="https://academic.oup.com/jrsssb/article/82/1/39/7056023" target="_blank" rel="noopener">Making Sense of Sensitivity: Extending Omitted Variable Bias</a></td>
+</tr>
+<tr>
+<td>3.8.1 충돌부를 조건부 설정</td>
+<td>더 알아보기</td>
+<td><a href="https://www.dagitty.net/" target="_blank" rel="noopener">DAGitty</a>, <a href="https://journals.sagepub.com/doi/epub/10.1177/00491241221099552" target="_blank" rel="noopener">A Crash Course in Good and Bad Controls</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4장-유용한-선형회귀">4장-유용한 선형회귀</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4.1 선형회귀의 필요성</td>
+<td>OLS 연구</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304407621001445" target="_blank" rel="noopener">Difference-in-differences with variation in treatment timing</a>, <a href="https://direct.mit.edu/rest/article/104/3/501/97692/Interpreting-OLS-Estimands-When-Treatment-Effects" target="_blank" rel="noopener">Interpreting Ols Estimands When Treatment Effects are Heterogeneous: Smaller Groups</a>, <a href="https://arxiv.org/abs/2106.05024" target="_blank" rel="noopener">Contamination Bias in Linear Regressions</a></td>
+</tr>
+<tr>
+<td>4.7.5 평균 제거와 고정효과</td>
+<td>패널데이터를 사용한 인과추론 논문</td>
+<td><a href="https://www.jstor.org/stable/1913646" target="_blank" rel="noopener">On the Pooling of Time Series and Cross Section Data</a></td>
+</tr>
+<tr>
+<td>4.9 중립 통제변수</td>
+<td>잡음 제거 기법</td>
+<td><a href="http://robotics.stanford.edu/~ronnyk/2013-02CUPEDImprovingSensitivityOfControlledExperiments.pdf" target="_blank" rel="noopener">Improving the Sensitivity of Online Controlled Experiments by Utilizing Pre-Experiment Data</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5장-성향점수">5장-성향점수</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5.1 관리자 교육의 효과</td>
+<td>민감도 분석과 부분 식별</td>
+<td><a href="https://arxiv.org/abs/1902.07409" target="_blank" rel="noopener">Estimating Treatment Effects with Causal Forests: An Application</a></td>
+</tr>
+<tr>
+<td>5.3.3 성향점수 매칭</td>
+<td>민감도 분석과 부분 식별</td>
+<td><a href="https://gking.harvard.edu/publications/why-Propensity-Scores-Should-Not-Be-Used-Formatching" target="_blank" rel="noopener">Why Propensity Scores Should Not Be Used for Matching</a></td>
+</tr>
+<tr>
+<td>5.3.5 역확률 가중치의 분산</td>
+<td>실제 사례: 인과적 콘텍스트 밴딧</td>
+<td><a href="https://arxiv.org/abs/1003.0146" target="_blank" rel="noopener">A Contextual-Bandit Approach to Personalized News Article Recommendation</a></td>
+</tr>
+<tr>
+<td>5.5 이중 강건 추정</td>
+<td>이중 강건 추정량 주석</td>
+<td><a href="https://www.law.berkeley.edu/files/AIPW(1).pdf" target="_blank" rel="noopener">An Introduction to the Augmented Inverse Propensity Weighted Estimator</a></td>
+</tr>
+<tr>
+<td>5.5.2 결과 모델링이 쉬운 경우</td>
+<td>더 알아보기</td>
+<td><a href="https://arxiv.org/pdf/0804.2965.pdf" target="_blank" rel="noopener">Comment: Performance of Double-Robust Estimators When “Inverse Probability” Weights Are Highly Variable</a></td>
+</tr>
+<tr>
+<td>5.6 연속형 처치에서의 일반화 성향점수</td>
+<td>연속형 처치</td>
+<td><a href="https://www.proquest.com/openview/888e50198b2563222f8e2030e5a8c9e7/1?pq-origsite=gscholar&amp;cbl=18750" target="_blank" rel="noopener">Causal inference with a continuous treatment and outcome: Alternative estimators for parametric dose-response functions with applications</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6장-이질적-처치효과">6장-이질적 처치효과</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6.7 누적 이득 곡선</td>
+<td>더 알아보기</td>
+<td><a href="https://github.com/nubank/fklearn" target="_blank" rel="noopener">Nubank fklearn</a>, <a href="https://proceedings.mlr.press/v67/gutierrez17a/gutierrez17a.pdf" target="_blank" rel="noopener">Causal inference and uplift modeling a review of the literature</a>, <a href="https://arxiv.org/abs/2211.01939" target="_blank" rel="noopener">Empirical Analysis of Model Selection for Heterogeneous Causal Effect Estimation</a></td>
+</tr>
+<tr>
+<td>6.8 목표 변환</td>
+<td>더 알아보기</td>
+<td><a href="https://arxiv.org/abs/2007.05188" target="_blank" rel="noopener">Intelligent Credit Limit Management in Consumer Loans Based on Causal Inference</a></td>
+</tr>
+<tr>
+<td>6.9.2 이진 결과</td>
+<td>더 알아보기</td>
+<td><a href="https://jmlr.org/papers/v23/19-480.html" target="_blank" rel="noopener">Causal Classification: Treatment Effect Estimation vs. Outcome Prediction</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="7장-메타러너">7장-메타러너</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7.1 이산형 처치 메타러너</td>
+<td>인과추론 라이브러리</td>
+<td><a href="https://econml.azurewebsites.net/" target="_blank" rel="noopener">EconML 공식문서</a>, <a href="https://causalml.readthedocs.io/en/latest/about.html" target="_blank" rel="noopener">CausalML 공식문서</a></td>
+</tr>
+<tr>
+<td>7.1.1 T 러너</td>
+<td>더 알아보기</td>
+<td><a href="https://www.pnas.org/doi/full/10.1073/pnas.1804597116" target="_blank" rel="noopener">Metalearners for estimating heterogeneous treatment effects using machine learning</a></td>
+</tr>
+<tr>
+<td>7.2.1 S 러너</td>
+<td>S 러너의 편향</td>
+<td><a href="https://www.aeaweb.org/articles?id=10.1257/aer.p20171038" target="_blank" rel="noopener">Double/Debiased/Neyman Machine Learning of Treatment Effects</a></td>
+</tr>
+<tr>
+<td>7.2.2 이중/편향 제거 머신러닝</td>
+<td>트리 기반 및 신경망 러너</td>
+<td><a href="https://proceedings.mlr.press/v130/curth21a/curth21a.pdf" target="_blank" rel="noopener">Nonparametric Estimation of Heterogeneous Treatment Effects:From Theory to Learning Algorithms</a>, <a href="https://proceedings.mlr.press/v48/johansson16.pdf" target="_blank" rel="noopener">Learning Representations for Counterfactual Inference</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="8장-이중차분법">8장-이중차분법</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8.2 표준 이중차분법</td>
+<td>실제 사례: 최저임금과 고용</td>
+<td><a href="https://davidcard.berkeley.edu/papers/njmin-aer.pdf" target="_blank" rel="noopener">Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania</a></td>
+</tr>
+<tr>
+<td>8.2.5 추론</td>
+<td>더 알아보기</td>
+<td><a href="https://academic.oup.com/qje/article/138/1/1/6750017" target="_blank" rel="noopener">When Should You Adjust Standard Errors for Clustering?</a>, <a href="https://www.tandfonline.com/doi/full/10.1080/01621459.2021.1920957" target="_blank" rel="noopener">An Exact and Robust Conformal Inference Method for Counterfactual and Synthetic Controls</a></td>
+</tr>
+<tr>
+<td>8.3 식별 가정</td>
+<td>더 알아보기</td>
+<td><a href="https://cowles.yale.edu/sites/default/files/2022-11/2010.04814.pdf" target="_blank" rel="noopener">When Is Parallel Trends Sensitive to Functional Form?</a></td>
+</tr>
+<tr>
+<td>8.3.2 비기대 가정과 SUTVA</td>
+<td>공간적 파급 효과</td>
+<td><a href="https://arxiv.org/abs/2105.03737" target="_blank" rel="noopener">Difference-in-Differences Estimation with Spatial Spillovers</a></td>
+</tr>
+<tr>
+<td>8.3.5 피드백 없음</td>
+<td>순차적 무시 가능성</td>
+<td><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3979613" target="_blank" rel="noopener">Causal Inference with Time-Series Cross-Sectional Data: A Reflection</a></td>
+</tr>
+<tr>
+<td>8.3.6 이월 효과와 시차종속변수 없음</td>
+<td>순차적 무시 가능성</td>
+<td><a href="https://imai.fas.harvard.edu/research/files/FEmatch.pdf" target="_blank" rel="noopener">When Should We Use Unit Fixed Effects Regression Models for Causal Inference with Longitudinal Data?</a></td>
+</tr>
+<tr>
+<td>8.6.3 최종 결과</td>
+<td>이중 강건 이중차분법</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304407620301901" target="_blank" rel="noopener">Doubly robust difference-in-differences estimators</a></td>
+</tr>
+<tr>
+<td>8.7 처치의 시차 도입</td>
+<td>이중 강건 이중차분법</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304407621001445" target="_blank" rel="noopener">Difference-in-differences with variation in treatment timing</a></td>
+</tr>
+<tr>
+<td>8.7 처치의 시차 도입</td>
+<td>실제 사례: 개발도상국의 고등교육과 성장</td>
+<td><a href="https://sites.google.com/view/khoavu-umn/job-market-paper" target="_blank" rel="noopener">Higher Education Expansion, Labor Market, and Firm Productivity in Vietnam</a></td>
+</tr>
+<tr>
+<td>8.7.1 시간에 따른 이질적 효과</td>
+<td>더 알아보기</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S030440762030378X" target="_blank" rel="noopener">Estimating dynamic treatment effects in event studies with heterogeneous treatment effects</a>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3906345" target="_blank" rel="noopener">Two-Way Fixed Effects, the Two-Way Mundlak Regression, and Difference-in-Differences Estimators</a>, <a href="https://www.sciencedirect.com/science/article/abs/pii/S0304407620303948" target="_blank" rel="noopener">Difference-in-Differences with multiple time periods</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9장-통제집단합성법">9장-통제집단합성법</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>9.4 표준 통제집단합성법</td>
+<td>통제집단합성법에 대한 가정</td>
+<td><a href="https://www.aeaweb.org/articles?id=10.1257/jel.20191450" target="_blank" rel="noopener">Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects</a></td>
+</tr>
+<tr>
+<td>9.7 추론</td>
+<td>더 알아보기</td>
+<td><a href="https://arxiv.org/abs/1712.09089" target="_blank" rel="noopener">An Exact and Robust Conformal Inference Method for Counterfactual and Synthetic Controls</a></td>
+</tr>
+<tr>
+<td>9.8.4 통제집단합성법과 이중차분법</td>
+<td>원본 합성 이중차분법</td>
+<td><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20190159" target="_blank" rel="noopener">Synthetic Difference-in-Differences</a></td>
+</tr>
+<tr>
+<td>9.9 요약</td>
+<td>일반화 통제집단합성법</td>
+<td><a href="https://www.cambridge.org/core/journals/political-analysis/article/generalized-synthetic-control-method-causal-inference-with-interactive-fixed-effects-models/B63A8BD7C239DD4141C67DA10CD0E4F3" target="_blank" rel="noopener">Generalized Synthetic Control Method: Causal Inference with Interactive Fixed Effects Models</a>, <a href="https://www.cambridge.org/core/journals/political-analysis/article/bayesian-alternative-to-synthetic-control-for-comparative-case-studies/C23BD67E4BBBB8C88ADAEAE169696A45" target="_blank" rel="noopener">A Bayesian Alternative to Synthetic Control for Comparative Case Studies</a></td>
+</tr>
+<tr>
+<td>9.9 요약</td>
+<td>실제 사례: causalimpact 라이브러리</td>
+<td><a href="https://github.com/google/CausalImpact?tab=readme-ov-file" target="_blank" rel="noopener">CausalImpact Github</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10장-스위치백-실험">10장-스위치백 실험</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10.2.2 무작위 탐색</td>
+<td>최적화</td>
+<td><a href="https://economics.mit.edu/sites/default/files/2023-02/synthetic%20experiments.pdf" target="_blank" rel="noopener">Synthetic Controls for Experimental Design</a>, <a href="https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2020/03/Wernerfelt-Nils-Doudchenko-Nick-Gilinson-David-and-Taylor-Sean_Designing-Experiments-with-Synthetic-Controls.pdf" target="_blank" rel="noopener">Designing Experiments with Synthetic Controls</a></td>
+</tr>
+<tr>
+<td>10.2.2 무작위 탐색</td>
+<td>다른 실험 목표</td>
+<td><a href="https://proceedings.neurips.cc/paper/2021/hash/48d23e87eb98cc2227b5a8c33fa00680-Abstract.html" target="_blank" rel="noopener">Synthetic Design: An Optimization Approach to Experimental Design with Synthetic Controls</a></td>
+</tr>
+<tr>
+<td>10.3.5 강건한 분산</td>
+<td>더 적은 가정으로 m 찾기</td>
+<td><a href="https://arxiv.org/abs/2009.00148" target="_blank" rel="noopener">Design and Analysis of Switchback Experiments</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="11장-도구변수">11장-도구변수</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11.9.4 밀도 불연속 테스트</td>
+<td>최적화</td>
+<td><a href="https://eml.berkeley.edu/~jmccrary/mccrary2006_DCdensity.pdf" target="_blank" rel="noopener">Manipulation of the Running Variable in the Regression Discontinuity Design: A Density Test</a></td>
+</tr>
+<tr>
+<td>11.10 요약</td>
+<td>최적화</td>
+<td><a href="https://www.jstor.org/stable/2937954" target="_blank" rel="noopener">Does Compulsory School Attendance Affect Schooling and Earnings?</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12장-더-배울-내용">12장-더 배울 내용</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>내용</th>
+<th>자료 링크</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12.1 인과관계 발견</td>
+<td>인과관계 발견</td>
+<td><a href="https://arxiv.org/abs/1903.02278" target="_blank" rel="noopener">Causal Discovery Toolbox: Uncover causal relationships in Python</a></td>
+</tr>
+<tr>
+<td>12.3 인과적 강화학습</td>
+<td>콘텍스트 밴딧</td>
+<td><a href="https://arxiv.org/abs/2211.12004" target="_blank" rel="noopener">Contextual Bandits in a Survey Experiment on Charitable Giving: Within-Experiment Outcomes versus Policy Learning</a></td>
+</tr>
+<tr>
+<td>12.3 인과적 강화학습</td>
+<td>미국 경제학회 웹캐스트</td>
+<td><a href="https://www.aeaweb.org/conference/cont-ed/2022-webcasts" target="_blank" rel="noopener">2022 Continuing Education Webcasts</a></td>
+</tr>
+<tr>
+<td>12.4 인과 예측</td>
+<td>미국 경제학회 웹캐스트</td>
+<td><a href="https://www.aeaweb.org/conference/cont-ed/2019-webcasts" target="_blank" rel="noopener">2019 AEA Continuing Education Webcasts</a></td>
+</tr>
+<tr>
+<td>12.5 도메인 적응</td>
+<td>Concept Drift</td>
+<td><a href="https://ieeexplore.ieee.org/document/8496795" target="_blank" rel="noopener">Learning under Concept Drift: A Review</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+      <div class="post-after" id="article-after">
+        <nav class="series-nav" aria-label="이전 편과 다음 편"><a class="prev" href="/articles/book-release.html"><span>이전 편</span>『실무로 통하는 인과추론 with 파이썬』 출간 안내</a><a class="next" href="/articles/book-epilogue-01.html"><span>다음 편</span>실무에 인과추론을 적용하기 위한 험난한 여정</a></nav>
+        <div class="post-share"><button type="button" class="btn ghost sm" data-copy="https://causalinferencelab.github.io/articles/book-references.html?utm_source=share&amp;utm_medium=copy" data-share="post">링크 복사</button><a class="btn ghost sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcausalinferencelab.github.io%2Farticles%2Fbook-references.html%3Futm_source%3Dshare%26utm_medium%3Dlinkedin" target="_blank" rel="noopener" data-event="share" data-event-params='{"content":"post","method":"linkedin"}'>LinkedIn에 공유</a></div>
+        <div class="writer"><span class="avatar md" aria-hidden="true">신<img src="https://github.com/jsshin2022.png?size=160" alt="" loading="lazy" data-fallback="1"></span><div><b>신진수</b><p>가짜연구소 인과추론팀</p></div><a href="/builders/shin-jinsoo.html">Builder 페이지</a></div>
+        <section class="post-related" aria-labelledby="rel-t"><h2 class="k" id="rel-t">이 글과 이어지는 자료</h2><ul><li><a href="https://www.hanbit.co.kr/store/books/look.php?p_code=B6208936856" target="_blank" rel="noopener"><img src="/assets/img/hanbit-book.jpg" alt="" width="30" height="40"><span><b>실무로 통하는 인과추론</b><span>도서 · 인과추론팀 옮김 · 한빛미디어</span></span></a></li><li><a href="https://www.hanbit.co.kr/product/C0781073345" target="_blank" rel="noopener"><img src="/assets/img/hanbit-lecture.jpg" alt="" width="52" height="40"><span><b>AI 인과추론 실무</b><span>강의 · 강사 신진수 · 한빛미디어</span></span></a></li></ul></section>
+        <section class="parts" aria-labelledby="parts-t"><h2 id="parts-t">번역 노트: 실무로 통하는 인과추론</h2><ol><li><span class="n">1편</span><a href="/articles/book-release.html">『실무로 통하는 인과추론 with 파이썬』 출간 안내</a></li><li aria-current="true"><span class="n">2편</span><b>『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음</b></li><li><span class="n">3편</span><a href="/articles/book-epilogue-01.html">실무에 인과추론을 적용하기 위한 험난한 여정</a></li></ol></section>
+      </div>
+    </article>
+    <aside class="post-side"><nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">목차</h2><ol><li class="l2"><a href="/articles/book-references.html#%EB%B2%88%EC%97%AD%EC%84%9C-%EC%98%A8%EB%B3%B4%EB%94%A9-%EC%9E%90%EB%A3%8C">번역서 온보딩 자료</a></li><li class="l2"><a href="/articles/book-references.html#%EB%B2%88%EC%97%AD%EC%84%9C-%EC%B0%B8%EA%B3%A0-%EB%8F%84%EC%84%9C">번역서 참고 도서</a></li><li class="l2"><a href="/articles/book-references.html#%EC%8B%A4%EB%AC%B4%EB%A1%9C-%ED%86%B5%ED%95%98%EB%8A%94-%EC%9D%B8%EA%B3%BC%EC%B6%94%EB%A1%A0-with-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EB%85%BC%EB%AC%B8-%EB%B0%8F-%EC%9E%90%EB%A3%8C-%EB%AA%A8%EC%9D%8C">실무로 통하는 인과추론 with 파이썬 논문 및 자료 모음</a></li><li class="l3"><a href="/articles/book-references.html#1%EC%9E%A5-%EC%9D%B8%EA%B3%BC%EC%B6%94%EB%A1%A0-%EC%86%8C%EA%B0%9C">1장-인과추론 소개</a></li><li class="l3"><a href="/articles/book-references.html#2%EC%9E%A5-%EB%AC%B4%EC%9E%91%EC%9C%84-%EC%8B%A4%ED%97%98-%EB%B0%8F-%EA%B8%B0%EC%B4%88-%ED%86%B5%EA%B3%84-%EB%A6%AC%EB%B7%B0">2장-무작위 실험 및 기초 통계 리뷰</a></li><li class="l3"><a href="/articles/book-references.html#3%EC%9E%A5-%EA%B7%B8%EB%9E%98%ED%94%84-%EC%9D%B8%EA%B3%BC%EB%AA%A8%EB%8D%B8">3장-그래프 인과모델</a></li><li class="l3"><a href="/articles/book-references.html#4%EC%9E%A5-%EC%9C%A0%EC%9A%A9%ED%95%9C-%EC%84%A0%ED%98%95%ED%9A%8C%EA%B7%80">4장-유용한 선형회귀</a></li><li class="l3"><a href="/articles/book-references.html#5%EC%9E%A5-%EC%84%B1%ED%96%A5%EC%A0%90%EC%88%98">5장-성향점수</a></li><li class="l3"><a href="/articles/book-references.html#6%EC%9E%A5-%EC%9D%B4%EC%A7%88%EC%A0%81-%EC%B2%98%EC%B9%98%ED%9A%A8%EA%B3%BC">6장-이질적 처치효과</a></li><li class="l3"><a href="/articles/book-references.html#7%EC%9E%A5-%EB%A9%94%ED%83%80%EB%9F%AC%EB%84%88">7장-메타러너</a></li><li class="l3"><a href="/articles/book-references.html#8%EC%9E%A5-%EC%9D%B4%EC%A4%91%EC%B0%A8%EB%B6%84%EB%B2%95">8장-이중차분법</a></li><li class="l3"><a href="/articles/book-references.html#9%EC%9E%A5-%ED%86%B5%EC%A0%9C%EC%A7%91%EB%8B%A8%ED%95%A9%EC%84%B1%EB%B2%95">9장-통제집단합성법</a></li><li class="l3"><a href="/articles/book-references.html#10%EC%9E%A5-%EC%8A%A4%EC%9C%84%EC%B9%98%EB%B0%B1-%EC%8B%A4%ED%97%98">10장-스위치백 실험</a></li><li class="l3"><a href="/articles/book-references.html#11%EC%9E%A5-%EB%8F%84%EA%B5%AC%EB%B3%80%EC%88%98">11장-도구변수</a></li><li class="l3"><a href="/articles/book-references.html#12%EC%9E%A5-%EB%8D%94-%EB%B0%B0%EC%9A%B8-%EB%82%B4%EC%9A%A9">12장-더 배울 내용</a></li></ol></nav></aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div><p class="footer-brand">가짜연구소 인과추론팀</p><p>고칠 곳을 찾으셨다면 <a href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/issues" target="_blank" rel="noopener">이슈</a>로 알려 주세요.</p></div>
+    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/topics/glossary.html">용어집</a></li><li><a href="/builders/">Builder</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/track.js?v=26a95999" defer></script>
+<script src="/assets/js/passport.js?v=26a95999" defer></script>
+<script src="/assets/js/header.js?v=26a95999" defer></script>
+<script src="/assets/js/post.js?v=26a95999" defer></script>
+<script src="/assets/js/experiment.js?v=26a95999" defer></script>
+<script src="/assets/js/helper.js?v=26a95999" defer></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://iterglow.pseudolab-devfactory.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="/assets/js/ga.js?v=26a95999"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Double ML과 직교화(Double / Debiased ML) 자료 | Causal Inference Hub</title>
+<meta name="description" content="머신러닝으로 교란을 걸러 내고 남은 변동으로 효과를 추정합니다. 변수가 많고 관계가 복잡할 때 씁니다. 가짜연구소 인과추론팀이 만든 무료 자료 6개(글과 웹북, 코드)와 용어 풀이를 모았습니다.">
+<meta property="og:title" content="Double ML과 직교화(Double / Debiased ML) 자료 | Causal Inference Hub">
+<meta property="og:description" content="머신러닝으로 교란을 걸러 내고 남은 변동으로 효과를 추정합니다. 변수가 많고 관계가 복잡할 때 씁니다. 가짜연구소 인과추론팀이 만든 무료 자료 6개(글과 웹북, 코드)와 용어 풀이를 모았습니다.">
+<meta property="og:image" content="https://causalinferencelab.github.io/assets/img/og-hub.png">
+<meta property="og:url" content="https://causalinferencelab.github.io/topics/dml.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causal Inference Hub">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://causalinferencelab.github.io/topics/dml.html">
+<link rel="icon" href="/assets/img/team-mark.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/hub.css?v=26a95999">
+<link rel="stylesheet" href="/assets/css/post.css?v=26a95999">
+<base href="/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://causalinferencelab.github.io/topics/dml.html", "url": "https://causalinferencelab.github.io/topics/dml.html", "name": "Double ML과 직교화", "alternateName": "Double / Debiased ML", "description": "머신러닝으로 교란을 걸러 내고 남은 변동으로 효과를 추정합니다. 변수가 많고 관계가 복잡할 때 씁니다.", "inLanguage": "ko", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "@id": "https://causalinferencelab.github.io/#org", "name": "가짜연구소 인과추론팀", "url": "https://causalinferencelab.github.io/", "logo": {"@type": "ImageObject", "url": "https://causalinferencelab.github.io/assets/img/team-mark.png"}}, "mainEntity": {"@type": "ItemList", "numberOfItems": 6, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "22장: 편향 제거/직교화 머신러닝", "url": "https://causalinferencelab.github.io/Causal-Inference-with-Python/22-Debiased-Orthogonal-Machine-Learning.html"}, {"@type": "ListItem", "position": 2, "name": "부록: 직교화로 편향 제거하기", "url": "https://causalinferencelab.github.io/Causal-Inference-with-Python/Debiasing-with-Orthogonalization.html"}, {"@type": "ListItem", "position": 3, "name": "17장: 예측 모델 101", "url": "https://causalinferencelab.github.io/Causal-Inference-with-Python/17-Predictive-Models-101.html"}, {"@type": "ListItem", "position": 4, "name": "부록: 예측이 실패할 때", "url": "https://causalinferencelab.github.io/Causal-Inference-with-Python/When-Prediction-Fails.html"}, {"@type": "ListItem", "position": 5, "name": "부록: 예측 지표가 인과 모델에 위험한 이유", "url": "https://causalinferencelab.github.io/Causal-Inference-with-Python/Prediction-Metrics-For-Causal-Models.html"}, {"@type": "ListItem", "position": 6, "name": "Double Machine Learning", "url": "https://causalinferencelab.github.io/awesome-causal-inference-python/main/part2/dml.html"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Causal Inference Hub", "item": "https://causalinferencelab.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주제별 자료", "item": "https://causalinferencelab.github.io/topics/"}, {"@type": "ListItem", "position": 3, "name": "Double ML과 직교화", "item": "https://causalinferencelab.github.io/topics/dml.html"}]}]}</script>
+</head>
+<body class="bpage">
+<a class="skip" href="/topics/dml.html#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="Causal Inference Hub 처음으로"><img class="brand-logo" src="/assets/img/team-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Causal Inference Hub</span><span class="brand-sub">가짜연구소 인과추론팀</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/lounge.html" class="stn s-lounge">커뮤니티</a><a href="/about.html" class="stn s-ml">소개</a><a href="/library.html" class="stn s-topics" aria-current="page">자료실</a></nav>
+    <a class="hdr-ev" id="hdr-event" hidden></a>
+    <button type="button" class="pass-btn" data-passport aria-label="활동 여권 열기">여권 <b data-passport-count>0/9</b></button>
+  </div>
+</header>
+<main id="main" class="reader tp">
+  <div class="wrap tp-grid">
+    <div>
+      <header class="ix-top"><a class="back" href="/topics/">주제별 자료</a><h1>Double ML과 직교화</h1><p class="en" lang="en">Double / Debiased ML</p><p>머신러닝으로 교란을 걸러 내고 남은 변동으로 효과를 추정합니다. 변수가 많고 관계가 복잡할 때 씁니다.</p>
+      <p><a class="btn ghost sm" href="/library.html#dml">자료실에서 난이도와 종류로 고르기</a></p></header>
+      <section class="tp-terms"><h2>먼저 알아 둘 용어</h2><dl class="terms"><div id="term-직교화"><dt>직교화 <span lang="en">orthogonalization</span></dt><dd>처치와 결과에서 공변량으로 설명되는 부분을 먼저 빼고, 남은 부분끼리 관계를 보는 방법이에요. FWL 정리와 Double ML의 핵심이에요.<span class="ch">웹북 <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/22-Debiased-Orthogonal-Machine-Learning.html">22장 편향 제거/직교화 머신러닝</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/Debiasing-with-Orthogonalization.html">부록 A 직교화로 편향 제거하기</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/Debiasing-with-Propensity-Score.html">부록 B 성향점수로 편향 제거하기</a></span></dd></div><div id="term-R-손실-R-러너"><dt>R 손실 / R 러너 <span lang="en">R-loss / R-learner</span></dt><dd>결과와 처치에서 예측 가능한 부분을 먼저 빼고, 남은 잔차로 효과를 학습하는 메타러너예요.<span class="ch">웹북 <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/21-Meta-Learners.html">21장 메타러너</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/22-Debiased-Orthogonal-Machine-Learning.html">22장 편향 제거/직교화 머신러닝</a></span></dd></div><div id="term-이중-머신러닝-편향-제거-머신러닝"><dt>이중 머신러닝 / 편향 제거 머신러닝 <span lang="en">double / debiased machine learning (DML)</span></dt><dd>머신러닝으로 결과와 처치에서 교란 부분을 걷어 내고, 남은 잔차끼리 효과를 추정하는 방법이에요.<span class="ch">웹북 <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/22-Debiased-Orthogonal-Machine-Learning.html">22장 편향 제거/직교화 머신러닝</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/23-Challenges-with-Effect-Heterogeneity-and-Nonlinearity.html">23장 효과 이질성과 비선형성</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/24-The-Diff-in-Diff-Saga.html">24장 이중차분법 시리즈</a></span></dd></div><div id="term-편향-제거"><dt>편향 제거 <span lang="en">debiasing</span></dt><dd>추정에 끼어든 편향을 없애는 작업이에요. 직교화나 성향점수로 교란의 영향을 빼는 방법이 있어요.<span class="ch">웹북 <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/22-Debiased-Orthogonal-Machine-Learning.html">22장 편향 제거/직교화 머신러닝</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/23-Challenges-with-Effect-Heterogeneity-and-Nonlinearity.html">23장 효과 이질성과 비선형성</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/Debiasing-with-Orthogonalization.html">부록 A 직교화로 편향 제거하기</a></span></dd></div></dl></section>
+      <section class="tp-kind"><h2>글과 웹북 <span>5</span></h2><ul class="tp-list"><li><a class="t" href="https://causalinferencelab.github.io/Causal-Inference-with-Python/22-Debiased-Orthogonal-Machine-Learning.html">22장: 편향 제거/직교화 머신러닝</a><span class="m"><span>Brave &amp; True 인과추론 번역서</span></span></li><li><a class="t" href="https://causalinferencelab.github.io/Causal-Inference-with-Python/Debiasing-with-Orthogonalization.html">부록: 직교화로 편향 제거하기</a><span class="m"><span>Brave &amp; True 인과추론 번역서</span></span></li><li><a class="t" href="https://causalinferencelab.github.io/Causal-Inference-with-Python/17-Predictive-Models-101.html">17장: 예측 모델 101</a><span class="m"><span>Brave &amp; True 인과추론 번역서</span></span></li><li><a class="t" href="https://causalinferencelab.github.io/Causal-Inference-with-Python/When-Prediction-Fails.html">부록: 예측이 실패할 때</a><span class="m"><span>Brave &amp; True 인과추론 번역서</span></span></li><li><a class="t" href="https://causalinferencelab.github.io/Causal-Inference-with-Python/Prediction-Metrics-For-Causal-Models.html">부록: 예측 지표가 인과 모델에 위험한 이유</a><span class="m"><span>Brave &amp; True 인과추론 번역서</span></span></li></ul></section><section class="tp-kind"><h2>코드 <span>1</span></h2><ul class="tp-list"><li><a class="t" href="https://causalinferencelab.github.io/awesome-causal-inference-python/main/part2/dml.html">Double Machine Learning</a><span class="m"><span>메서드 코드북</span></span></li></ul></section>
+    </div>
+    <aside class="tp-side"><nav aria-labelledby="tp-side-t"><h2 id="tp-side-t">인과추론의 다른 주제</h2><ul><li><a href="/topics/why-causal.html">상관과 인과</a></li><li><a href="/topics/dag.html">그래프 인과 모델</a></li><li><a href="/topics/regression.html">회귀분석</a></li><li><a href="/topics/propensity.html">매칭과 성향점수</a></li><li><a href="/topics/iv.html">도구변수와 불응</a></li><li><a href="/topics/did.html">이중차분법과 패널 데이터</a></li><li><a href="/topics/synthetic.html">통제집단합성법</a></li><li><a href="/topics/rdd.html">회귀 불연속 설계</a></li><li><a href="/topics/hte.html">이질적 처치효과와 메타러너</a></li><li class=on><a href="/topics/dml.html" aria-current=page>Double ML과 직교화</a></li><li><a href="/topics/policy.html">정책 학습과 예산 배분</a></li><li><a href="/topics/marketing.html">마케팅 효과 측정</a></li><li><a href="/topics/discovery.html">인과 발견</a></li><li><a href="/topics/clinical.html">임상·관찰 연구</a></li></ul></nav></aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div><p class="footer-brand">가짜연구소 인과추론팀</p><p>고칠 곳을 찾으셨다면 <a href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/issues" target="_blank" rel="noopener">이슈</a>로 알려 주세요.</p></div>
+    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/topics/glossary.html">용어집</a></li><li><a href="/builders/">Builder</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/track.js?v=26a95999" defer></script>
+<script src="/assets/js/passport.js?v=26a95999" defer></script>
+<script src="/assets/js/header.js?v=26a95999" defer></script>
+<script src="/assets/js/post.js?v=26a95999" defer></script>
+<script src="/assets/js/experiment.js?v=26a95999" defer></script>
+<script src="/assets/js/helper.js?v=26a95999" defer></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://iterglow.pseudolab-devfactory.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="/assets/js/ga.js?v=26a95999"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>데이터가 많은데, 왜 결정의 순간엔 망설여질까? | Causal Inference Hub</title>
+<meta name="description" content="서론. 쿠폰을 뿌렸더니 매출이 올랐다는 말을 믿어도 될까요? 데이터는 많은데 결정 앞에서 망설이는 이유와, 실험 문화를 다섯 단계(ABCDE)로 보는 틀을 소개합니다.">
+<meta property="og:title" content="데이터가 많은데, 왜 결정의 순간엔 망설여질까? | Causal Inference Hub">
+<meta property="og:description" content="서론. 쿠폰을 뿌렸더니 매출이 올랐다는 말을 믿어도 될까요? 데이터는 많은데 결정 앞에서 망설이는 이유와, 실험 문화를 다섯 단계(ABCDE)로 보는 틀을 소개합니다.">
+<meta property="og:image" content="https://causalinferencelab.github.io/assets/og/articles/abcde-01-introduction.jpg">
+<meta property="og:url" content="https://causalinferencelab.github.io/articles/abcde-01-introduction.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Causal Inference Hub">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://causalinferencelab.github.io/articles/abcde-01-introduction.html">
+<link rel="icon" href="/assets/img/team-mark.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/hub.css?v=26a95999">
+<link rel="stylesheet" href="/assets/css/post.css?v=26a95999">
+<base href="/">
+<meta property="article:published_time" content="2026-11-16T00:00:00+09:00">
+<link rel="alternate" type="application/rss+xml" title="Causal Inference Hub 연재" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://causalinferencelab.github.io/articles/abcde-01-introduction.html#post", "mainEntityOfPage": "https://causalinferencelab.github.io/articles/abcde-01-introduction.html", "headline": "데이터가 많은데, 왜 결정의 순간엔 망설여질까?", "description": "서론. 쿠폰을 뿌렸더니 매출이 올랐다는 말을 믿어도 될까요? 데이터는 많은데 결정 앞에서 망설이는 이유와, 실험 문화를 다섯 단계(ABCDE)로 보는 틀을 소개합니다.", "datePublished": "2026-11-16T00:00:00+09:00", "dateModified": "2026-11-16T00:00:00+09:00", "inLanguage": "ko", "image": "https://causalinferencelab.github.io/assets/og/articles/abcde-01-introduction.jpg", "author": {"@type": "Person", "name": "신진수", "url": "https://causalinferencelab.github.io/builders/shin-jinsoo.html", "sameAs": ["https://www.linkedin.com/in/jinsoo-shin-436060162/"]}, "publisher": {"@type": "Organization", "@id": "https://causalinferencelab.github.io/#org", "name": "가짜연구소 인과추론팀", "url": "https://causalinferencelab.github.io/", "logo": {"@type": "ImageObject", "url": "https://causalinferencelab.github.io/assets/img/team-mark.png"}}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "데이터 기반 의사결정 문화 만들기", "url": "https://causalinferencelab.github.io/articles/"}, "position": 1}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Causal Inference Hub", "item": "https://causalinferencelab.github.io/"}, {"@type": "ListItem", "position": 2, "name": "연재 글", "item": "https://causalinferencelab.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "데이터가 많은데, 왜 결정의 순간엔 망설여질까?", "item": "https://causalinferencelab.github.io/articles/abcde-01-introduction.html"}]}]}</script>
+</head>
+<body class="bpage">
+<a class="skip" href="/articles/abcde-01-introduction.html#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="Causal Inference Hub 처음으로"><img class="brand-logo" src="/assets/img/team-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Causal Inference Hub</span><span class="brand-sub">가짜연구소 인과추론팀</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/lounge.html" class="stn s-lounge">커뮤니티</a><a href="/about.html" class="stn s-ml">소개</a><a href="/library.html" class="stn s-topics">자료실</a></nav>
+    <a class="hdr-ev" id="hdr-event" hidden></a>
+    <button type="button" class="pass-btn" data-passport aria-label="활동 여권 열기">여권 <b data-passport-count>0/9</b></button>
+  </div>
+</header>
+<main id="main" class="reader post" data-post="abcde-01-introduction">
+  <div class="wrap post-grid2">
+    <article class="post-main">
+      <header class="post-top">
+        <a class="back" href="/articles/">연재 글</a>
+        <p class="post-series"><a href="/articles/#series-1">데이터 기반 의사결정 문화 만들기</a> 1편</p>
+        <h1 id="article-title">데이터가 많은데, 왜 결정의 순간엔 망설여질까?</h1>
+        <p class="post-lead">서론. 쿠폰을 뿌렸더니 매출이 올랐다는 말을 믿어도 될까요? 데이터는 많은데 결정 앞에서 망설이는 이유와, 실험 문화를 다섯 단계(ABCDE)로 보는 틀을 소개합니다.</p>
+        <p class="meta"><a href="/builders/shin-jinsoo.html" rel="author">신진수</a><time datetime="2026-11-16">2026.11.16</time><span>읽는 데 약 5분</span></p>
+      </header>
+      <details class="toc-small"><summary>목차 <span>4</span></summary><ol><li class="l2"><a href="/articles/abcde-01-introduction.html#1-fewer-the-facts-the-stronger-the-opinion">1. Fewer the facts, the stronger the opinion</a></li><li class="l2"><a href="/articles/abcde-01-introduction.html#2-%EC%99%9C-%EC%9D%B8%EA%B3%BC%EC%B6%94%EB%A1%A0%EA%B3%BC-%EC%8B%A4%ED%97%98%EC%9D%B4-%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80">2. 왜 인과추론과 실험이 필요한가</a></li><li class="l2"><a href="/articles/abcde-01-introduction.html#3-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EA%B8%B0%EB%B0%98-%EB%AC%B8%ED%99%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A7%B9%EC%8B%A0%EC%9D%B4-%EC%95%84%EB%8B%88%EB%8B%A4">3. 데이터 기반 문화 = 데이터 맹신이 아니다</a></li><li class="l2"><a href="/articles/abcde-01-introduction.html#4-%EC%8B%9C%EA%B0%84%EC%9D%B4-%EB%AC%B4%ED%95%9C%ED%95%98%EB%8B%A4%EB%A9%B4-%EB%A7%8E%EC%9D%80-%EC%9D%98%EA%B2%AC%EB%8F%84-%EA%B4%9C%EC%B0%AE%EC%8A%B5%EB%8B%88%EB%8B%A4">4. 시간이 무한하다면 많은 의견도 괜찮습니다</a></li></ol></details>
+      <div class="prose" id="article-body">
+<p>데이터 분석가 그리고 데이터 과학자가 회의실에서 가장 자주 듣는 말이 있습니다.</p>
+<blockquote>
+<p>이번에 쿠폰 뿌렸더니 전환율이 올랐어요.
+신규 유저한테는 30%는 줘야 반응이 오던데요.
+기능 출시하고 나서 리텐션이 좋아진 것 같아요.</p>
+</blockquote>
+<p>다들 자신 있게 말합니다. 그런데 정말 쿠폰 때문에 매출이 올랐을까요? 그 시기에 시즌 이벤트가 같이 있지 않았나요? 30%를 받은 유저들은 원래부터 활성도가 높던 분들 아닐까요?</p>
+<p>이 질문 하나만 던져도 회의실 공기가 바뀝니다. <strong>강한 의견</strong>이 갑자기 갈 곳을 잃거든요. 그리고 정작 결정을 내려야 하는 순간, 우리는 망설이게 됩니다. <strong>데이터는 많은데, 그래서 뭘 해야 하는지는 모르겠는 상태</strong>로요.</p>
+<hr>
+<h2 id="1-fewer-the-facts-the-stronger-the-opinion">1. Fewer the facts, the stronger the opinion</h2>
+<p>데이터 기반 문화를 만들어 본 사람이라면 누구나 한 번쯤 마주치는 풍경이 있습니다.</p>
+<ul>
+<li>Waterfall 방식(기획·개발 후 Live 출시)에 익숙한 조직</li>
+<li>리더십은 데이터의 필요성을 강하게 느끼지 못하고</li>
+<li>실무자는 고객 가치보다 데이터 기술 자체에 집착하고</li>
+<li>그래서 양쪽이 공통의 평가 기준을 잃은 채, 사실보다 &#39;의견&#39;이 많아지고</li>
+<li>데이터와 실험은 자기 주장을 뒷받침하는 도구로 전락하고, 정작 가장 중요한 고객의 목소리는 머릿속에서 잊혀져 간다</li>
+</ul>
+<p>이 마지막 풍경이 가장 무섭습니다. 사람이 많이 모인 자리일수록 <strong>&quot;제 경험상 이렇습니다&quot;</strong>라는 말이 데이터를 이기거든요. 그리고 그 경험은 대개 <strong>상관관계를 인과관계로 착각</strong>한 결과입니다.</p>
+<blockquote>
+<p>데이터가 적은 곳일수록, 의견이 강하다.</p>
+</blockquote>
+<p>쿠폰을 뿌렸더니 매출이 올랐다는 건 상관관계입니다. 쿠폰 때문에 매출이 올랐다는 건 인과관계고요. 이 둘을 구분하지 못하면, 우리는 다음 분기에도 똑같은 쿠폰을 뿌리면서 예산의 75%를 낭비하게 됩니다.</p>
+<p>&quot;<a href="https://www.amazon.com/Experimentation-Works-Surprising-Business-Experiments/dp/163369710X" target="_blank" rel="noopener"><strong>Experimentation Works</strong></a>&quot;라는 책에서는 실험 조직으로 나아가기 위한 5단계 모델을 제시합니다. 글이 제가 겪은 모든 과정을 완벽히 담아낼 수는 없겠지만, <strong>이 5단계 모델을 빌려 제가 직면했던 도전과 배운 경험을 단계별로 풀어보고자 합니다.</strong></p>
+<ul>
+<li>Awareness → Belief → Commitment → Diffusion → Embeddedness</li>
+</ul>
+<hr>
+<p>이 모델을 빌려서, 오늘은 그 첫 단계인 <strong>Awareness 이전의 도입부</strong>이며, 왜 우리는 결정의 순간에 망설이는가, 그리고 그 망설임을 어디서부터 풀어가야 하는가에 대한 글입니다.</p>
+<h2 id="2-왜-인과추론과-실험이-필요한가">2. 왜 인과추론과 실험이 필요한가</h2>
+<p>결정의 순간에 망설이는 이유는 단순합니다. 우리가 보고 있는 게 &quot;<strong>무엇이 일어났는가</strong>&quot;까지일 뿐, &quot;<strong>무엇이 무엇을 움직였는가</strong>&quot;는 아니기 때문입니다.</p>
+<p>대시보드는 매일 숫자를 보여줍니다. 매출이 올랐다, DAU가 늘었다, 전환율이 개선됐다. 그런데 이 숫자들은 <strong>결과</strong>일 뿐 <strong>원인</strong>이 아닙니다. 누군가가 &quot;왜 올랐죠?&quot;라고 물으면, 우리는 그럴듯한 가설을 댑니다.</p>
+<ul>
+<li>아마 신규 캠페인 덕분이겠죠?</li>
+<li>당연히 제품에 추가된 새 기능 출시 효과 아닐까요?</li>
+</ul>
+<p>하지만 이 답들은 검증되지 않은 직관입니다.</p>
+<blockquote>
+<p>인과추론은 바로 이 지점에서 시작됩니다.</p>
+</blockquote>
+<p>&quot;A 때문에 B가 일어났다&quot;고 말하려면, A가 없었을 때 B가 어땠을지를 따져 묻는 능력이 필요합니다. 같은 기간에 캠페인이 없었다면 매출이 어땠을까? 비슷한 유저인데 쿠폰을 못 받은 그룹은 어떻게 행동했을까? 이런 질문을 설계로 풀어내는 게 실험이고, 관측 데이터로 풀어내는 게 인과추론의 다양한 방법론입니다.</p>
+<p>여기서 한 가지 더 짚어둘 게 있어요. 우리가 가진 <strong>편향(Bias)</strong> 입니다. 사람은 누구나 자기 경험과 익숙한 맥락 안에서 가설을 세웁니다.</p>
+<ul>
+<li>원래 우리 유저는 이런 사람들이야</li>
+<li>우리 상품에서 이 유형의 카테고리는 원래 이렇게 돌아가</li>
+</ul>
+<p>이 익숙함이 새로운 가능성을 보지 못하게 막습니다. 인과추론은 이 편향을 의식적으로 드러내고 분리해내는 작업이기도 합니다.</p>
+<p>결정의 순간에 망설이는 이유는 결국 이겁니다. <strong>우리는 무엇이 무엇을 움직였는지 모르고, 그걸 따져 물을 도구를 갖고 있지 않기 때문입니다. 인과추론과 실험은 그 도구를 손에 쥐어주는 일</strong>이고요.</p>
+<h2 id="3-데이터-기반-문화-데이터-맹신이-아니다">3. 데이터 기반 문화 = 데이터 맹신이 아니다</h2>
+<p>여기서 한 가지 짚고 싶은 게 있어요. 데이터 기반 문화는 데이터를 맹신하자는 게 아닙니다.</p>
+<blockquote>
+<p>구성원 각자가 가설을 세우고, 스스로 검증해볼 수 있는 토양을 만드는 것입니다.</p>
+</blockquote>
+<p>&quot;신규 유저에게는 30%, 장기 유저에게는 15%&quot;라는 결정이 있다고 해봅시다. 이게 누군가의 경험과 직관에서 나온 숫자라면, 다음 담당자가 바뀌면 또 다른 숫자가 등장합니다. 그런데 이게 실험으로 검증된 결과라면, <strong>축적할 수 있는 조직의 자산</strong>으로 남습니다.</p>
+<p><strong>리더십의 중요성은 아무리 강조해도 지나치지 않습니다</strong>. 프로덕트 회의에서 데이터 조직에게 가장 먼저 이야기할 기회를 주는 리더가 있다면, 그 조직은 이미 절반 이상 와 있는 겁니다. 데이터로 먼저 대화를 시작할 수 있다는 경험은 그만큼 강력하거든요.</p>
+<p>하지만 아무리 리더가 적극적이라도, 실무자가 그저 주어진 프로젝트를 수동적으로 분석하는 것으로만 인식한다면 문화는 뿌리내리지 못합니다. 결국 실무자 스스로가 자기 제품을 사랑해야 하고, 고객의 목소리에 호기심을 가져야 합니다.</p>
+<p>궁극적으로 우리가 만들고 싶은 건 데이터 분석가가 필요 없는 날일지도 모릅니다. 모두가 신뢰할 수 있는 결과로 고객 경험을 증진시키는 조직. <strong>단기 매출이 아닌, 고객이 떠나지 않게 만드는 데 데이터를 쓰는 조직</strong>이요.</p>
+<h2 id="4-시간이-무한하다면-많은-의견도-괜찮습니다">4. 시간이 무한하다면 많은 의견도 괜찮습니다</h2>
+<p>하지만 우리가 제품을 만들고 동료들고 함께 일하는 과정에서 시간은 무한하지 않습니다. 시간이 무한하다면 직관에 맡겨도 됩니다. 결국엔 원하는 정답에 도달할 테니까요.</p>
+<p>그런데 시간이 유한하면, 우리는 <strong>틀린 가설을 빨리 버리고 맞는 가설로 갈아타는 능력</strong>이 필요해집니다. 그게 <strong>온라인 실험이고, 인과추론</strong>입니다.</p>
+<blockquote>
+<p>AI가 정답이 있는 문제를 풀어주는 시대에, 인간이 해야 할 일은 결국 풀어야 할 문제를 정의하는 것 아닐까요?</p>
+</blockquote>
+<p>결정의 순간에 망설이지 않으려면, 데이터를 더 많이 모으기 전에 &quot;<strong>무엇이 무엇을 움직였는가</strong>&quot;를 물을 줄 알아야 합니다.</p>
+<hr>
+<p>다시 그 회의실로 돌아가봅시다. 누군가 &quot;쿠폰 때문에 매출이 올랐다&quot;고 자신 있게 말하던 그 순간으로요.</p>
+<p>다음 글에서 다룰 <strong>Awareness</strong>는, 그 방 안의 누구도 아직 <strong>&quot;실험이 필요하다&quot;고 느끼지 못하는 지점에서 출발</strong>합니다. 그리고 여기에 가장 어려운 역설이 있습니다. <strong>실험이 가장 필요한 조직일수록, 그게 필요하다는 걸 가장 늦게 깨닫는다는 것</strong>.</p>
+<p>제가 그 첫 인식을 만들기 위해 실제로 했던 시도와, 거기서 깨진 것들을 다음 글에서 풀어보겠습니다.</p>
+<hr>
+<p>이 글은 브런치북 <a href="https://brunch.co.kr/brunchbook/abcde-data" target="_blank" rel="noopener">「데이터 기반 의사결정 문화 만들기」</a> 1화를 옮긴 것입니다. 원문은 <a href="https://brunch.co.kr/@5e1098b63d5d44b/11" target="_blank" rel="noopener">브런치</a>에서 볼 수 있습니다. 같은 글이 <a href="https://www.hanbit.co.kr/channel/view.html?cmscode=CMS3917415772" target="_blank" rel="noopener">한빛미디어 채널 H</a>에도 실려 있습니다.</p>
+</div>
+      <div class="post-after" id="article-after">
+        <nav class="series-nav" aria-label="이전 편과 다음 편"><span></span><a class="next" href="/articles/abcde-02-awareness.html"><span>다음 편</span>의견은 넘치는데 왜 아무도 확신하지 못할까</a></nav>
+        <div class="post-share"><button type="button" class="btn ghost sm" data-copy="https://causalinferencelab.github.io/articles/abcde-01-introduction.html?utm_source=share&amp;utm_medium=copy" data-share="post">링크 복사</button><a class="btn ghost sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcausalinferencelab.github.io%2Farticles%2Fabcde-01-introduction.html%3Futm_source%3Dshare%26utm_medium%3Dlinkedin" target="_blank" rel="noopener" data-event="share" data-event-params='{"content":"post","method":"linkedin"}'>LinkedIn에 공유</a></div>
+        <div class="writer"><span class="avatar md" aria-hidden="true">신<img src="https://github.com/jsshin2022.png?size=160" alt="" loading="lazy" data-fallback="1"></span><div><b>신진수</b><p>가짜연구소 인과추론팀</p></div><a href="/builders/shin-jinsoo.html">Builder 페이지</a></div>
+        
+        <section class="parts" aria-labelledby="parts-t"><h2 id="parts-t">데이터 기반 의사결정 문화 만들기</h2><ol><li aria-current="true"><span class="n">1편</span><b>데이터가 많은데, 왜 결정의 순간엔 망설여질까?</b></li><li><span class="n">2편</span><a href="/articles/abcde-02-awareness.html">의견은 넘치는데 왜 아무도 확신하지 못할까</a></li><li><span class="n">3편</span><a href="/articles/abcde-03-belief.html">한 번의 실험이 조직을 바꾼다: 믿음이 생기는 순간</a></li><li><span class="n">4편</span><a href="/articles/abcde-04-commitment.html">균열을 구조로: 실험이 제품을 만드는 방식이 되는 순간</a></li><li><span class="n">5편</span><a href="/articles/abcde-05-diffusion-1.html">한 팀의 무기에서 모두의 기본기로: 실험이 조직의 공용어가 되는 순간</a></li><li><span class="n">6편</span><a href="/articles/abcde-06-diffusion-2.html">실험은 많아졌는데, 우리는 더 잘 배우고 있는가</a></li><li><span class="n">7편</span><a href="/articles/abcde-07-embeddedness.html">누구도 시키지 않는데 모두가 실험하는 조직: 실험이 습관이 되는 순간</a></li></ol></section>
+      </div>
+    </article>
+    <aside class="post-side"><nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">목차</h2><ol><li class="l2"><a href="/articles/abcde-01-introduction.html#1-fewer-the-facts-the-stronger-the-opinion">1. Fewer the facts, the stronger the opinion</a></li><li class="l2"><a href="/articles/abcde-01-introduction.html#2-%EC%99%9C-%EC%9D%B8%EA%B3%BC%EC%B6%94%EB%A1%A0%EA%B3%BC-%EC%8B%A4%ED%97%98%EC%9D%B4-%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80">2. 왜 인과추론과 실험이 필요한가</a></li><li class="l2"><a href="/articles/abcde-01-introduction.html#3-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EA%B8%B0%EB%B0%98-%EB%AC%B8%ED%99%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A7%B9%EC%8B%A0%EC%9D%B4-%EC%95%84%EB%8B%88%EB%8B%A4">3. 데이터 기반 문화 = 데이터 맹신이 아니다</a></li><li class="l2"><a href="/articles/abcde-01-introduction.html#4-%EC%8B%9C%EA%B0%84%EC%9D%B4-%EB%AC%B4%ED%95%9C%ED%95%98%EB%8B%A4%EB%A9%B4-%EB%A7%8E%EC%9D%80-%EC%9D%98%EA%B2%AC%EB%8F%84-%EA%B4%9C%EC%B0%AE%EC%8A%B5%EB%8B%88%EB%8B%A4">4. 시간이 무한하다면 많은 의견도 괜찮습니다</a></li></ol></nav></aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div><p class="footer-brand">가짜연구소 인과추론팀</p><p>고칠 곳을 찾으셨다면 <a href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/issues" target="_blank" rel="noopener">이슈</a>로 알려 주세요.</p></div>
+    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/topics/glossary.html">용어집</a></li><li><a href="/builders/">Builder</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/track.js?v=26a95999" defer></script>
+<script src="/assets/js/passport.js?v=26a95999" defer></script>
+<script src="/assets/js/header.js?v=26a95999" defer></script>
+<script src="/assets/js/post.js?v=26a95999" defer></script>
+<script src="/assets/js/experiment.js?v=26a95999" defer></script>
+<script src="/assets/js/helper.js?v=26a95999" defer></script>
+</body>
+</html>

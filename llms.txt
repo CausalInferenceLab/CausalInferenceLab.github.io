@@ -1,0 +1,53 @@
+# Causal Inference Hub
+
+> 가짜연구소 인과추론팀이 2022년부터 만든 인과추론·온라인 실험 오픈소스와 무료 학습 자료를 모은 한국어 사이트입니다.
+
+## 시작하기
+
+- [허브](https://causalinferencelab.github.io/): 단계별 커리큘럼과 최신 소식
+- [Brave & True 한국어판 웹북](https://causalinferencelab.github.io/Causal-Inference-with-Python/): Causal Inference for The Brave and True 전 장과 부록의 한국어 번역, 파이썬 코드 포함
+- [용어집](https://causalinferencelab.github.io/topics/glossary.html): 인과추론과 온라인 실험 용어의 한국어·영어 풀이
+- [팀 소개](https://causalinferencelab.github.io/about.html): 팀, Builder, 행사
+
+## 주제별 자료
+
+- [상관과 인과 (Correlation vs. Causation)](https://causalinferencelab.github.io/topics/why-causal.html): 상관이 왜 인과가 아닌지, 잠재적 결과와 반사실로 처음 정리합니다. 어느 방법을 배우든 여기서 출발합니다.
+- [그래프 인과 모델 (Causal Graphs (DAG))](https://causalinferencelab.github.io/topics/dag.html): 변수 사이 인과 구조를 그림으로 그리고, 무엇을 통제해야 하고 무엇을 통제하면 안 되는지 가립니다.
+- [회귀분석 (Linear Regression)](https://causalinferencelab.github.io/topics/regression.html): 회귀로 교란을 통제해 효과를 추정합니다. 다른 방법 대부분이 회귀를 기반으로 하므로 먼저 익혀 두면 좋습니다.
+- [매칭과 성향점수 (Matching & Propensity Score)](https://causalinferencelab.github.io/topics/propensity.html): 처치를 받을 확률로 비슷한 사람끼리 비교하거나 가중치를 줘서, 관찰 데이터에서 무작위 실험에 가까운 비교를 만듭니다.
+- [도구변수와 불응 (Instrumental Variables & LATE)](https://causalinferencelab.github.io/topics/iv.html): 배정과 실제 처치가 어긋날 때(불응), 처치에만 영향을 주는 변수로 효과를 추정합니다.
+- [이중차분법과 패널 데이터 (Difference-in-Differences)](https://causalinferencelab.github.io/topics/did.html): 처치 전후 변화를 대조군의 변화와 비교합니다. 정책, 업데이트, 지역 출시처럼 무작위 배정이 없을 때 가장 자주 씁니다.
+- [통제집단합성법 (Synthetic Control)](https://causalinferencelab.github.io/topics/synthetic.html): 처치를 받은 단위가 하나뿐일 때, 다른 단위를 가중 합성해 '처치가 없었다면'의 궤적을 만듭니다.
+- [회귀 불연속 설계 (Regression Discontinuity)](https://causalinferencelab.github.io/topics/rdd.html): 점수나 기준선 바로 위아래 사람을 비교해 효과를 냅니다. 기준이 처치를 완전히 정하지 않으면 Fuzzy RDD를 씁니다.
+- [이질적 처치효과와 메타러너 (Heterogeneous Effects & Meta-learners)](https://causalinferencelab.github.io/topics/hte.html): 효과가 사람마다 어떻게 다른지(CATE) 추정합니다. 누구에게 쿠폰을 줄지, 어떤 세그먼트에 기능을 켤지 정할 때 씁니다.
+- [Double ML과 직교화 (Double / Debiased ML)](https://causalinferencelab.github.io/topics/dml.html): 머신러닝으로 교란을 걸러 내고 남은 변동으로 효과를 추정합니다. 변수가 많고 관계가 복잡할 때 씁니다.
+- [정책 학습과 예산 배분 (Policy Learning & Uplift)](https://causalinferencelab.github.io/topics/policy.html): 추정한 효과로 '누구에게 처치를 줄지' 규칙을 만들고, 예산 안에서 효과가 가장 큰 대상을 고릅니다.
+- [마케팅 효과 측정 (Marketing Measurement)](https://causalinferencelab.github.io/topics/marketing.html): 광고와 캠페인이 실제로 매출을 늘렸는지 따집니다. 베이지안 모델, 멀티터치 기여도, 준실험, 고객 생애 가치까지 Marketing Science 스터디의 발표를 모았습니다.
+- [인과 발견 (Causal Discovery)](https://causalinferencelab.github.io/topics/discovery.html): 데이터에서 인과 구조 자체를 찾아냅니다. 그래프를 미리 그리기 어려운 운영·장애 분석 같은 곳에서 씁니다.
+- [임상·관찰 연구 (Target Trial & Real-World Evidence)](https://causalinferencelab.github.io/topics/clinical.html): 무작위 임상시험을 할 수 없을 때 관찰 데이터로 시험을 흉내 내는 방법과, 규제기관이 요구하는 근거 기준을 다룹니다.
+- [A/B 테스트 기초 (A/B Testing Basics)](https://causalinferencelab.github.io/topics/ab-basics.html): 무작위 배정이 왜 인과효과를 보장하는지, 실험 하나를 설계해서 결과를 읽기까지의 과정을 처음부터 따라갑니다.
+- [지표와 OEC (Metrics & OEC)](https://causalinferencelab.github.io/topics/metrics.html): 무엇으로 성공을 판단할지 정합니다. 핵심 지표, 가드레일 지표, 여러 지표를 묶은 종합 평가 기준(OEC)을 다룹니다.
+- [검정과 통계 이론 (Statistics for Experiments)](https://causalinferencelab.github.io/topics/stats.html): 표본 크기, 유의수준, 검정력, 신뢰구간처럼 실험 결과를 읽는 데 필요한 통계를 정리합니다.
+- [분산 감소와 민감도 (Variance Reduction)](https://causalinferencelab.github.io/topics/variance.html): 같은 트래픽으로 더 작은 효과를 잡아냅니다. 분산 추정의 함정, 공변량 보정(CUPED), 트리거링을 다룹니다.
+- [A/A 테스트와 SRM (Trustworthiness: A/A & SRM)](https://causalinferencelab.github.io/topics/trust.html): 결과를 믿어도 되는지 먼저 확인합니다. A/A 테스트, 표본 비율 불일치(SRM), 신뢰 가드레일 지표를 다룹니다.
+- [간섭과 스위치백 실험 (Interference & Switchback)](https://causalinferencelab.github.io/topics/interference.html): 사용자끼리 영향을 주고받으면 A/B 비교가 깨집니다. 실험 간 누출, 네트워크 효과, 지역 실험과 스위치백 실험을 다룹니다.
+- [장기 효과와 단계적 확대 (Long-term Effects & Ramp-up)](https://causalinferencelab.github.io/topics/long-term.html): 짧은 실험으로 장기 효과를 어떻게 추정할지, 노출 비율을 어떻게 늘려 갈지 다룹니다.
+- [실험 분석의 확장 (Beyond the Average Effect)](https://causalinferencelab.github.io/topics/exp-analysis.html): 평균 효과 다음 단계입니다. 세그먼트별 효과, 실험 설계에서의 매칭, 불응이 있을 때의 분석으로 넓힙니다.
+- [실험 플랫폼 (Experimentation Platforms)](https://causalinferencelab.github.io/topics/platform.html): 국내외 회사가 실험 플랫폼을 어떻게 만들고, 지표를 어떻게 계산하고, 배정을 어떻게 나누는지 기술 블로그로 모았습니다.
+- [실험 문화 (Experimentation Culture)](https://causalinferencelab.github.io/topics/culture.html): 실험을 한 번 하는 것과 조직이 매주 실험하는 것은 다릅니다. 실험 문화를 만든 회사들의 경험을 모았습니다.
+
+## 연재 글
+
+- [누구도 시키지 않는데 모두가 실험하는 조직: 실험이 습관이 되는 순간](https://causalinferencelab.github.io/articles/abcde-07-embeddedness.html): Embeddedness 편. 누가 시키지 않아도 중요한 결정 앞에서 먼저 가설을 세우는 조직. 틀려도 괜찮은 바닥과 리더 자신이라는 벽.
+- [실험은 많아졌는데, 우리는 더 잘 배우고 있는가](https://causalinferencelab.github.io/articles/abcde-06-diffusion-2.html): Diffusion 2편. 실험 수는 확산의 결과일 뿐 목적이 아닙니다. 실험의 숨은 가치는 잘못된 결정을 막는 데 있고, 데이터 조직의 역할도 달라져야 합니다.
+- [한 팀의 무기에서 모두의 기본기로: 실험이 조직의 공용어가 되는 순간](https://causalinferencelab.github.io/articles/abcde-05-diffusion-1.html): Diffusion 1편. 실험이 데이터팀의 무기에서 모두의 기본기가 될 때 필요한 네 가지: 도구와 표준, 공용어, 교육, 권한과 책임.
+- [균열을 구조로: 실험이 제품을 만드는 방식이 되는 순간](https://causalinferencelab.github.io/articles/abcde-04-commitment.html): Commitment 편. 한 사람의 용기로 생긴 균열을 조직의 뼈대로 굳히는 단계. 실험을 자원과 제도, 측정과 인센티브로 약속하는 방법.
+- [한 번의 실험이 조직을 바꾼다: 믿음이 생기는 순간](https://causalinferencelab.github.io/articles/abcde-03-belief.html): Belief 편. 거대한 전략보다 작은 실험 하나가 누군가의 확신에 균열을 냅니다. 믿음이 생기는 순간과, 놀라운 결과일수록 먼저 의심해야 하는 이유.
+- [의견은 넘치는데 왜 아무도 확신하지 못할까](https://causalinferencelab.github.io/articles/abcde-02-awareness.html): Awareness 편. 조직이 데이터가 필요하다고 느끼는 순간은 데이터가 부족할 때가 아니라, 회의실에 사실보다 의견이 많다는 걸 알아챌 때입니다.
+- [데이터가 많은데, 왜 결정의 순간엔 망설여질까?](https://causalinferencelab.github.io/articles/abcde-01-introduction.html): 서론. 쿠폰을 뿌렸더니 매출이 올랐다는 말을 믿어도 될까요? 데이터는 많은데 결정 앞에서 망설이는 이유와, 실험 문화를 다섯 단계(ABCDE)로 보는 틀을 소개합니다.
+- [원서에서 찾은 오류와 처리한 방법](https://causalinferencelab.github.io/articles/brave-true-errata-03.html): 코드 출력과 다른 숫자, 수식과 반대로 말하는 설명. 번역하며 멈춘 곳과 옮긴이 주로 처리한 원칙을 정리합니다.
+- [처치군이 아니라 실험군: 번역하며 정한 인과추론 용어](https://causalinferencelab.github.io/articles/brave-true-terms-02.html): 실험군·대조군, 처치효과, 교란 요인, 잠재 결과, 탄력성과 민감도까지. 용어를 어떻게, 왜 정했는지 적습니다.
+- [『Brave & True』 한국어판, 웹북으로 다시 엽니다](https://causalinferencelab.github.io/articles/brave-true-webbook-01.html): 원서 25장과 부록 5편을 모두 옮기고 네 번 검수한 전면 개정, 그리고 새 웹북에서 달라진 점을 정리합니다.
+- [실무에 인과추론을 적용하기 위한 험난한 여정](https://causalinferencelab.github.io/articles/book-epilogue-01.html): 번역서 에필로그에 담은 5단계 여정을 프라임 카드 사례로 풀어 씁니다.
+- [『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음](https://causalinferencelab.github.io/articles/book-references.html): 장별로 참고한 논문과 더 읽을 자료를 정리했습니다.
+- [『실무로 통하는 인과추론 with 파이썬』 출간 안내](https://causalinferencelab.github.io/articles/book-release.html): 한국의 데이터 실무자를 위한 인과추론 첫 기본서를 소개합니다.

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://iterglow.pseudolab-devfactory.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="/assets/js/ga.js?v=26a95999"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>『Brave &amp; True』 한국어판, 웹북으로 다시 엽니다 | Causal Inference Hub</title>
+<meta name="description" content="원서 25장과 부록 5편을 모두 옮기고 네 번 검수한 전면 개정, 그리고 새 웹북에서 달라진 점을 정리합니다.">
+<meta property="og:title" content="『Brave &amp; True』 한국어판, 웹북으로 다시 엽니다 | Causal Inference Hub">
+<meta property="og:description" content="원서 25장과 부록 5편을 모두 옮기고 네 번 검수한 전면 개정, 그리고 새 웹북에서 달라진 점을 정리합니다.">
+<meta property="og:image" content="https://causalinferencelab.github.io/assets/og/articles/brave-true-webbook-01.jpg">
+<meta property="og:url" content="https://causalinferencelab.github.io/articles/brave-true-webbook-01.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Causal Inference Hub">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://causalinferencelab.github.io/articles/brave-true-webbook-01.html">
+<link rel="icon" href="/assets/img/team-mark.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/hub.css?v=26a95999">
+<link rel="stylesheet" href="/assets/css/post.css?v=26a95999">
+<base href="/">
+<meta property="article:published_time" content="2026-10-26T00:00:00+09:00">
+<link rel="alternate" type="application/rss+xml" title="Causal Inference Hub 연재" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://causalinferencelab.github.io/articles/brave-true-webbook-01.html#post", "mainEntityOfPage": "https://causalinferencelab.github.io/articles/brave-true-webbook-01.html", "headline": "『Brave & True』 한국어판, 웹북으로 다시 엽니다", "description": "원서 25장과 부록 5편을 모두 옮기고 네 번 검수한 전면 개정, 그리고 새 웹북에서 달라진 점을 정리합니다.", "datePublished": "2026-10-26T00:00:00+09:00", "dateModified": "2026-10-26T00:00:00+09:00", "inLanguage": "ko", "image": "https://causalinferencelab.github.io/assets/og/articles/brave-true-webbook-01.jpg", "author": {"@type": "Person", "name": "신진수", "url": "https://causalinferencelab.github.io/builders/shin-jinsoo.html", "sameAs": ["https://www.linkedin.com/in/jinsoo-shin-436060162/"]}, "publisher": {"@type": "Organization", "@id": "https://causalinferencelab.github.io/#org", "name": "가짜연구소 인과추론팀", "url": "https://causalinferencelab.github.io/", "logo": {"@type": "ImageObject", "url": "https://causalinferencelab.github.io/assets/img/team-mark.png"}}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "번역 노트: Brave & True 한국어판", "url": "https://causalinferencelab.github.io/articles/"}, "position": 1}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Causal Inference Hub", "item": "https://causalinferencelab.github.io/"}, {"@type": "ListItem", "position": 2, "name": "연재 글", "item": "https://causalinferencelab.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "『Brave & True』 한국어판, 웹북으로 다시 엽니다", "item": "https://causalinferencelab.github.io/articles/brave-true-webbook-01.html"}]}]}</script>
+</head>
+<body class="bpage">
+<a class="skip" href="/articles/brave-true-webbook-01.html#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="Causal Inference Hub 처음으로"><img class="brand-logo" src="/assets/img/team-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Causal Inference Hub</span><span class="brand-sub">가짜연구소 인과추론팀</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/lounge.html" class="stn s-lounge">커뮤니티</a><a href="/about.html" class="stn s-ml">소개</a><a href="/library.html" class="stn s-topics">자료실</a></nav>
+    <a class="hdr-ev" id="hdr-event" hidden></a>
+    <button type="button" class="pass-btn" data-passport aria-label="활동 여권 열기">여권 <b data-passport-count>0/9</b></button>
+  </div>
+</header>
+<main id="main" class="reader post" data-post="brave-true-webbook-01">
+  <div class="wrap post-grid2">
+    <article class="post-main">
+      <header class="post-top">
+        <a class="back" href="/articles/">연재 글</a>
+        <p class="post-series"><a href="/articles/#series-2">번역 노트: Brave &amp; True 한국어판</a> 1편</p>
+        <h1 id="article-title">『Brave &amp; True』 한국어판, 웹북으로 다시 엽니다</h1>
+        <p class="post-lead">원서 25장과 부록 5편을 모두 옮기고 네 번 검수한 전면 개정, 그리고 새 웹북에서 달라진 점을 정리합니다.</p>
+        <p class="meta"><a href="/builders/shin-jinsoo.html" rel="author">신진수</a><time datetime="2026-10-26">2026.10.26</time><span>읽는 데 약 4분</span></p>
+      </header>
+      <details class="toc-small"><summary>목차 <span>5</span></summary><ol><li class="l2"><a href="/articles/brave-true-webbook-01.html#%EC%99%9C-%EB%8B%A4%EC%8B%9C-%EC%98%AE%EA%B2%BC%EB%82%98">왜 다시 옮겼나</a></li><li class="l2"><a href="/articles/brave-true-webbook-01.html#%EB%AC%B4%EC%97%87%EC%9D%B4-%EB%B0%94%EB%80%8C%EC%97%88%EB%82%98">무엇이 바뀌었나</a></li><li class="l2"><a href="/articles/brave-true-webbook-01.html#%EC%9B%B9%EB%B6%81%EC%9C%BC%EB%A1%9C-%EC%9D%BD%EA%B8%B0">웹북으로 읽기</a></li><li class="l2"><a href="/articles/brave-true-webbook-01.html#%ED%97%88%EB%B8%8C%EC%97%90%EC%84%9C-%EC%9D%B4-%EC%B1%85%EC%9D%98-%EC%9E%90%EB%A6%AC">허브에서 이 책의 자리</a></li><li class="l2"><a href="/articles/brave-true-webbook-01.html#%ED%95%A8%EA%BB%98-%EB%A7%8C%EB%93%A4%EC%96%B4-%EC%A3%BC%EC%84%B8%EC%9A%94">함께 만들어 주세요</a></li></ol></details>
+      <div class="prose" id="article-body">
+<p>안녕하세요, 가짜연구소 인과추론팀 <a href="https://www.linkedin.com/in/jinsoo-shin-436060162/" target="_blank" rel="noopener">신진수</a>입니다.</p>
+<p>Matheus Facure의 『Causal Inference for The Brave and True』 한국어판을 전면 개정해 웹북으로 다시 열었습니다. 이 연재 &#39;번역 노트: Brave &amp; True 한국어판&#39;에서는 무엇을 고쳤고, 용어를 왜 그렇게 정했고, 원서에서 무엇을 찾았는지를 세 편에 걸쳐 정리합니다. 첫 편은 이번 개정의 전체 그림입니다.</p>
+<ul>
+<li>웹북: <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/" target="_blank" rel="noopener">Python으로 하는 인과추론</a></li>
+<li>저장소: <a href="https://github.com/CausalInferenceLab/Causal-Inference-with-Python" target="_blank" rel="noopener">CausalInferenceLab/Causal-Inference-with-Python</a></li>
+</ul>
+<h2 id="왜-다시-옮겼나">왜 다시 옮겼나</h2>
+<p>이 번역은 2022년부터 2023년까지 가짜연구소 4기에서 6기에 걸쳐 스터디를 하며 처음 만들었습니다. 그 사이 원서는 꾸준히 바뀌었습니다. 장이 늘었고, 수식 기호가 바뀌었고, 2부 여러 장은 elasticity를 sensitivity로 고쳐 썼습니다. 한국어판은 그 변화를 따라가지 못했고, 처음 번역할 때 생긴 누락과 오역도 남아 있었습니다.</p>
+<p>그래서 이번에는 고칠 곳만 고치는 대신, 원서 최신판과 한 셀씩 다시 맞췄습니다.</p>
+<h2 id="무엇이-바뀌었나">무엇이 바뀌었나</h2>
+<p><strong>원서 전체를 옮겼습니다.</strong> 1부 16장, 2부 9장, 부록 5편까지 모두 한국어로 읽을 수 있습니다. 25장 합성 이중차분법과 부록 5편(직교화와 성향점수로 편향 제거하기, 예측이 실패하는 경우, 예측 지표의 함정, 통제집단합성법의 컨포멀 추론)은 이번에 처음 옮겼습니다.</p>
+<p><strong>네 번 검수했습니다.</strong> 오역 → 문맥과 용어 → 오역 재점검 → 윤문 순서입니다. 장마다 번역자 메모와 독립 감수 기록을 따로 남겼습니다. 몇 가지 예를 들면 이렇습니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표, 가로로 스크롤할 수 있습니다"><table>
+<thead>
+<tr>
+<th>장</th>
+<th>기존 번역</th>
+<th>바로잡은 번역</th>
+<th>무엇이 문제였나</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1장</td>
+<td>고객 라인을 변경하게 된다면</td>
+<td>고객의 신용 한도를 바꿨을 때</td>
+<td>customer line은 신용 한도(credit line)</td>
+</tr>
+<tr>
+<td>2장</td>
+<td>처치 효과라고 하는 타겟군과 대조군 간의 작은 차이</td>
+<td>실험군과 대조군의 단순한 평균 차이를 처치효과라고 부를 수 있습니다</td>
+<td>simple difference를 &#39;작은 차이&#39;로 옮김</td>
+</tr>
+<tr>
+<td>7장</td>
+<td>핀테크 데이터 수집팀</td>
+<td>채권 추심팀</td>
+<td>collections team</td>
+</tr>
+<tr>
+<td>10장</td>
+<td>해당 차이는 변수의 스케일에 따라 변하지 않습니다</td>
+<td>이 거리는 특성의 스케일에 따라 값이 달라집니다</td>
+<td>not invariant를 반대로 옮김</td>
+</tr>
+</tbody>
+</table></div>
+<p>빠진 문장도 다시 넣었습니다. 저자의 농담과 밈 설명이 특히 많이 빠져 있었는데, 이 책의 매력은 가볍게 읽히면서도 엄밀하다는 데 있어서 하나하나 살렸습니다.</p>
+<p><strong>용어를 하나로 맞췄습니다.</strong> 같은 저자의 책을 옮긴 『실무로 통하는 인과추론 with 파이썬』(한빛미디어)과 같은 용어를 씁니다. 두 책을 함께 읽어도 헷갈리지 않게 하려는 것입니다. 용어를 어떻게 정했는지는 다음 편에서 자세히 씁니다.</p>
+<h2 id="웹북으로-읽기">웹북으로 읽기</h2>
+<p>예전 Jupyter Book 대신 Quarto로 만든 웹북에서 읽습니다. 읽는 사람 입장에서 달라진 점은 이렇습니다.</p>
+<ul>
+<li><strong>검색:</strong> 왼쪽 위 검색(단축키 <code>/</code> 또는 <code>Ctrl+K</code>)에 한국어나 영어 용어를 넣으면 됩니다. 띄어쓰기가 달라도 찾아 줍니다.</li>
+<li><strong>용어집:</strong> <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/glossary.html" target="_blank" rel="noopener">용어집</a>에서 번역어, 원어, 그 용어를 다루는 장을 한 번에 봅니다. 용어마다 고유 주소가 있어서 블로그나 사내 문서에서 링크로 인용할 수 있습니다.</li>
+<li><strong>장별 댓글:</strong> 장 끝 &#39;의견 나누기&#39;에 GitHub 계정으로 댓글을 남기면 장별로 GitHub Discussions에 모입니다.</li>
+<li><strong>읽은 장 기록:</strong> 장을 끝까지 읽으면 왼쪽 목차에 ✓가 붙고, 다음에 오면 첫 화면에서 이어 읽을 수 있습니다. 기록은 내 브라우저에만 남습니다.</li>
+</ul>
+<p>코드와 출력은 원서 노트북 그대로입니다. 노트북 파일은 저장소에서 내려받아 직접 실행할 수 있습니다.</p>
+<h2 id="허브에서-이-책의-자리">허브에서 이 책의 자리</h2>
+<p>이 책은 Causal Inference Hub 커리큘럼의 Level 1(어떻게 추정하나)에 있습니다. 개념을 먼저 가볍게 잡고 싶다면 Level 0의 <a href="https://causalinferencelab.github.io/causal-studio/" target="_blank" rel="noopener">영상으로 여는 인과추론</a>부터 보고 넘어와도 좋습니다. 다 읽은 뒤에는 관심에 따라 이어 가면 됩니다.</p>
+<ul>
+<li>내 데이터에 적용해 보고 싶다면: <a href="https://causalinferencelab.github.io/#station=causal-inference-practice" target="_blank" rel="noopener">산업 사례 템플릿</a></li>
+<li>메타러너와 이중 머신러닝을 코드로 더 익히고 싶다면: <a href="https://causalinferencelab.github.io/#station=causal-inference-with-causalML" target="_blank" rel="noopener">CausalML 스터디</a></li>
+<li>A/B 테스트를 제대로 하고 싶다면: <a href="https://causalinferencelab.github.io/#station=OCE-Materials" target="_blank" rel="noopener">온라인 통제 실험</a></li>
+</ul>
+<p>웹북 장 끝에도 그 장 다음에 보면 좋은 허브 자료를 하나씩 붙여 두었습니다. 웹북에서 한 장을 끝까지 읽으면 허브 활동 여권에 &#39;웹북 독자&#39; 스탬프도 찍힙니다.</p>
+<h2 id="함께-만들어-주세요">함께 만들어 주세요</h2>
+<p>번역은 전문 번역가가 아니라 데이터 분석가, 데이터 과학자, 연구자가 했습니다. 아무리 검수해도 놓친 곳이 있을 겁니다.</p>
+<ul>
+<li>어색하거나 틀린 문장은 <a href="https://github.com/CausalInferenceLab/Causal-Inference-with-Python/issues" target="_blank" rel="noopener">이슈</a>로 알려 주시거나 직접 PR을 보내 주세요. 번역 원칙은 <a href="https://github.com/CausalInferenceLab/Causal-Inference-with-Python/blob/main/TRANSLATION_GUIDE.md" target="_blank" rel="noopener">번역 가이드</a>에 있습니다.</li>
+<li>더 나은 번역어가 있다면 <a href="https://github.com/CausalInferenceLab/Causal-Inference-with-Python/issues/new?template=term-proposal.yml" target="_blank" rel="noopener">용어 제안</a>으로 남겨 주세요.</li>
+<li>원서가 바뀌면 매달 확인해서 한국어판에 반영합니다.</li>
+</ul>
+<p>한국어 번역에 흔쾌히 동의해 준 Matheus Facure와, 2022년부터 함께 번역하고 이번 개정까지 함께한 인과추론팀 멤버들에게 감사드립니다.</p>
+<p>다음 편에서는 &#39;처치군이 아니라 실험군&#39;, &#39;탄력성과 민감도&#39;처럼 번역하며 정한 용어와 그 이유를 씁니다.</p>
+</div>
+      <div class="post-after" id="article-after">
+        <nav class="series-nav" aria-label="이전 편과 다음 편"><span></span><a class="next" href="/articles/brave-true-terms-02.html"><span>다음 편</span>처치군이 아니라 실험군: 번역하며 정한 인과추론 용어</a></nav>
+        <div class="post-share"><button type="button" class="btn ghost sm" data-copy="https://causalinferencelab.github.io/articles/brave-true-webbook-01.html?utm_source=share&amp;utm_medium=copy" data-share="post">링크 복사</button><a class="btn ghost sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcausalinferencelab.github.io%2Farticles%2Fbrave-true-webbook-01.html%3Futm_source%3Dshare%26utm_medium%3Dlinkedin" target="_blank" rel="noopener" data-event="share" data-event-params='{"content":"post","method":"linkedin"}'>LinkedIn에 공유</a></div>
+        <div class="writer"><span class="avatar md" aria-hidden="true">신<img src="https://github.com/jsshin2022.png?size=160" alt="" loading="lazy" data-fallback="1"></span><div><b>신진수</b><p>가짜연구소 인과추론팀</p></div><a href="/builders/shin-jinsoo.html">Builder 페이지</a></div>
+        <section class="post-related" aria-labelledby="rel-t"><h2 class="k" id="rel-t">이 글과 이어지는 자료</h2><ul><li><a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/"><img src="/assets/img/team-mark.png" alt="" width="40" height="40"><span><b>Brave &amp; True 인과추론 번역서</b><span>L1 · 무료 · 가짜연구소 인과추론팀</span></span></a></li></ul></section>
+        <section class="parts" aria-labelledby="parts-t"><h2 id="parts-t">번역 노트: Brave &amp; True 한국어판</h2><ol><li aria-current="true"><span class="n">1편</span><b>『Brave &amp; True』 한국어판, 웹북으로 다시 엽니다</b></li><li><span class="n">2편</span><a href="/articles/brave-true-terms-02.html">처치군이 아니라 실험군: 번역하며 정한 인과추론 용어</a></li><li><span class="n">3편</span><a href="/articles/brave-true-errata-03.html">원서에서 찾은 오류와 처리한 방법</a></li></ol></section>
+      </div>
+    </article>
+    <aside class="post-side"><nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">목차</h2><ol><li class="l2"><a href="/articles/brave-true-webbook-01.html#%EC%99%9C-%EB%8B%A4%EC%8B%9C-%EC%98%AE%EA%B2%BC%EB%82%98">왜 다시 옮겼나</a></li><li class="l2"><a href="/articles/brave-true-webbook-01.html#%EB%AC%B4%EC%97%87%EC%9D%B4-%EB%B0%94%EB%80%8C%EC%97%88%EB%82%98">무엇이 바뀌었나</a></li><li class="l2"><a href="/articles/brave-true-webbook-01.html#%EC%9B%B9%EB%B6%81%EC%9C%BC%EB%A1%9C-%EC%9D%BD%EA%B8%B0">웹북으로 읽기</a></li><li class="l2"><a href="/articles/brave-true-webbook-01.html#%ED%97%88%EB%B8%8C%EC%97%90%EC%84%9C-%EC%9D%B4-%EC%B1%85%EC%9D%98-%EC%9E%90%EB%A6%AC">허브에서 이 책의 자리</a></li><li class="l2"><a href="/articles/brave-true-webbook-01.html#%ED%95%A8%EA%BB%98-%EB%A7%8C%EB%93%A4%EC%96%B4-%EC%A3%BC%EC%84%B8%EC%9A%94">함께 만들어 주세요</a></li></ol></nav></aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div><p class="footer-brand">가짜연구소 인과추론팀</p><p>고칠 곳을 찾으셨다면 <a href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/issues" target="_blank" rel="noopener">이슈</a>로 알려 주세요.</p></div>
+    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/topics/glossary.html">용어집</a></li><li><a href="/builders/">Builder</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/track.js?v=26a95999" defer></script>
+<script src="/assets/js/passport.js?v=26a95999" defer></script>
+<script src="/assets/js/header.js?v=26a95999" defer></script>
+<script src="/assets/js/post.js?v=26a95999" defer></script>
+<script src="/assets/js/experiment.js?v=26a95999" defer></script>
+<script src="/assets/js/helper.js?v=26a95999" defer></script>
+</body>
+</html>

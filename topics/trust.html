@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://iterglow.pseudolab-devfactory.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="/assets/js/ga.js?v=26a95999"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A/A 테스트와 SRM(Trustworthiness: A/A &amp; SRM) 자료 | Causal Inference Hub</title>
+<meta name="description" content="결과를 믿어도 되는지 먼저 확인합니다. A/A 테스트, 표본 비율 불일치(SRM), 신뢰 가드레일 지표를 다룹니다. 가짜연구소 인과추론팀이 만든 무료 자료 2개(발표 자료)와 용어 풀이를 모았습니다.">
+<meta property="og:title" content="A/A 테스트와 SRM(Trustworthiness: A/A &amp; SRM) 자료 | Causal Inference Hub">
+<meta property="og:description" content="결과를 믿어도 되는지 먼저 확인합니다. A/A 테스트, 표본 비율 불일치(SRM), 신뢰 가드레일 지표를 다룹니다. 가짜연구소 인과추론팀이 만든 무료 자료 2개(발표 자료)와 용어 풀이를 모았습니다.">
+<meta property="og:image" content="https://causalinferencelab.github.io/assets/img/og-hub.png">
+<meta property="og:url" content="https://causalinferencelab.github.io/topics/trust.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causal Inference Hub">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://causalinferencelab.github.io/topics/trust.html">
+<link rel="icon" href="/assets/img/team-mark.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/hub.css?v=26a95999">
+<link rel="stylesheet" href="/assets/css/post.css?v=26a95999">
+<base href="/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://causalinferencelab.github.io/topics/trust.html", "url": "https://causalinferencelab.github.io/topics/trust.html", "name": "A/A 테스트와 SRM", "alternateName": "Trustworthiness: A/A & SRM", "description": "결과를 믿어도 되는지 먼저 확인합니다. A/A 테스트, 표본 비율 불일치(SRM), 신뢰 가드레일 지표를 다룹니다.", "inLanguage": "ko", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "@id": "https://causalinferencelab.github.io/#org", "name": "가짜연구소 인과추론팀", "url": "https://causalinferencelab.github.io/", "logo": {"@type": "ImageObject", "url": "https://causalinferencelab.github.io/assets/img/team-mark.png"}}, "mainEntity": {"@type": "ItemList", "numberOfItems": 2, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "9회: A/A 테스트", "url": "https://github.com/CausalInferenceLab/OCE-Materials/blob/main/%EB%B0%9C%ED%91%9C%20%EC%9E%90%EB%A3%8C/20240507_A%3AA%20%ED%85%8C%EC%8A%A4%ED%8A%B8.pdf"}, {"@type": "ListItem", "position": 2, "name": "11회: 표본 비율 불일치(SRM)와 신뢰 가드레일 지표", "url": "https://github.com/CausalInferenceLab/OCE-Materials/blob/main/%EB%B0%9C%ED%91%9C%20%EC%9E%90%EB%A3%8C/20240521_%EC%83%98%ED%94%8C%20%EB%B9%84%EC%9C%A8%20%EB%B6%88%EC%9D%BC%EC%B9%98%20%EB%B0%8F%20%EA%B8%B0%ED%83%80%20%EC%8B%A0%EB%A2%B0%20%EA%B4%80%EB%A0%A8%20%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC%20%EC%B2%99%EB%8F%84.pdf"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Causal Inference Hub", "item": "https://causalinferencelab.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주제별 자료", "item": "https://causalinferencelab.github.io/topics/"}, {"@type": "ListItem", "position": 3, "name": "A/A 테스트와 SRM", "item": "https://causalinferencelab.github.io/topics/trust.html"}]}]}</script>
+</head>
+<body class="bpage">
+<a class="skip" href="/topics/trust.html#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="Causal Inference Hub 처음으로"><img class="brand-logo" src="/assets/img/team-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Causal Inference Hub</span><span class="brand-sub">가짜연구소 인과추론팀</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/lounge.html" class="stn s-lounge">커뮤니티</a><a href="/about.html" class="stn s-ml">소개</a><a href="/library.html" class="stn s-topics" aria-current="page">자료실</a></nav>
+    <a class="hdr-ev" id="hdr-event" hidden></a>
+    <button type="button" class="pass-btn" data-passport aria-label="활동 여권 열기">여권 <b data-passport-count>0/9</b></button>
+  </div>
+</header>
+<main id="main" class="reader tp">
+  <div class="wrap tp-grid">
+    <div>
+      <header class="ix-top"><a class="back" href="/topics/">주제별 자료</a><h1>A/A 테스트와 SRM</h1><p class="en" lang="en">Trustworthiness: A/A &amp; SRM</p><p>결과를 믿어도 되는지 먼저 확인합니다. A/A 테스트, 표본 비율 불일치(SRM), 신뢰 가드레일 지표를 다룹니다.</p>
+      <p><a class="btn ghost sm" href="/library.html#trust">자료실에서 난이도와 종류로 고르기</a></p></header>
+      <section class="tp-terms"><h2>먼저 알아 둘 용어</h2><dl class="terms"><div id="term-A-B-테스트-A-A-테스트"><dt>A/B 테스트 / A/A 테스트 <span lang="en">A/B test / A/A test</span></dt><dd>사용자를 무작위로 A(기존)와 B(새 버전)에 나눠 지표를 비교하는 실험이에요. A/A 테스트는 같은 버전 둘을 비교해서 실험 시스템이 제대로 도는지 확인해요.<span class="ch">웹북 <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/03-Stats-Review-The-Most-Dangerous-Equation.html">3장 통계 복습: 가장 위험한 수식</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html">5장 선형회귀의 터무니없는 효과</a>, <a href="https://causalinferencelab.github.io/Causal-Inference-with-Python/06-Grouped-and-Dummy-Regression.html">6장 그룹 회귀와 더미 회귀</a></span></dd></div><div id="term-표본-비율-불일치-SRM"><dt>표본 비율 불일치(SRM) <span lang="en">sample ratio mismatch (SRM)</span></dt><dd>실험군과 대조군에 실제로 들어온 사용자 비율이 계획(예: 50:50)과 통계적으로 다른 거예요. 배정이나 로깅에 문제가 있다는 신호라, 결과를 믿기 전에 꼭 확인해요.</dd></div></dl></section>
+      <section class="tp-kind"><h2>발표 자료 <span>2</span></h2><ul class="tp-list"><li><a class="t" href="https://github.com/CausalInferenceLab/OCE-Materials/blob/main/%EB%B0%9C%ED%91%9C%20%EC%9E%90%EB%A3%8C/20240507_A%3AA%20%ED%85%8C%EC%8A%A4%ED%8A%B8.pdf" target=_blank rel=noopener>9회: A/A 테스트</a><span class="m"><span>박혜지</span> <span>온라인 통제 실험</span></span></li><li><a class="t" href="https://github.com/CausalInferenceLab/OCE-Materials/blob/main/%EB%B0%9C%ED%91%9C%20%EC%9E%90%EB%A3%8C/20240521_%EC%83%98%ED%94%8C%20%EB%B9%84%EC%9C%A8%20%EB%B6%88%EC%9D%BC%EC%B9%98%20%EB%B0%8F%20%EA%B8%B0%ED%83%80%20%EC%8B%A0%EB%A2%B0%20%EA%B4%80%EB%A0%A8%20%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC%20%EC%B2%99%EB%8F%84.pdf" target=_blank rel=noopener>11회: 표본 비율 불일치(SRM)와 신뢰 가드레일 지표</a><span class="m"><span>문정하</span> <span>온라인 통제 실험</span></span></li></ul></section>
+    </div>
+    <aside class="tp-side"><nav aria-labelledby="tp-side-t"><h2 id="tp-side-t">온라인 실험의 다른 주제</h2><ul><li><a href="/topics/ab-basics.html">A/B 테스트 기초</a></li><li><a href="/topics/metrics.html">지표와 OEC</a></li><li><a href="/topics/stats.html">검정과 통계 이론</a></li><li><a href="/topics/variance.html">분산 감소와 민감도</a></li><li class=on><a href="/topics/trust.html" aria-current=page>A/A 테스트와 SRM</a></li><li><a href="/topics/interference.html">간섭과 스위치백 실험</a></li><li><a href="/topics/long-term.html">장기 효과와 단계적 확대</a></li><li><a href="/topics/exp-analysis.html">실험 분석의 확장</a></li><li><a href="/topics/platform.html">실험 플랫폼</a></li><li><a href="/topics/culture.html">실험 문화</a></li></ul></nav></aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div><p class="footer-brand">가짜연구소 인과추론팀</p><p>고칠 곳을 찾으셨다면 <a href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/issues" target="_blank" rel="noopener">이슈</a>로 알려 주세요.</p></div>
+    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/topics/glossary.html">용어집</a></li><li><a href="/builders/">Builder</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/track.js?v=26a95999" defer></script>
+<script src="/assets/js/passport.js?v=26a95999" defer></script>
+<script src="/assets/js/header.js?v=26a95999" defer></script>
+<script src="/assets/js/post.js?v=26a95999" defer></script>
+<script src="/assets/js/experiment.js?v=26a95999" defer></script>
+<script src="/assets/js/helper.js?v=26a95999" defer></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://iterglow.pseudolab-devfactory.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="/assets/js/ga.js?v=26a95999"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인과추론·실험 연재 글 | Causal Inference Hub</title>
+<meta name="description" content="가짜연구소 인과추론팀이 쓰는 인과추론과 온라인 실험 글 13편. 실험 문화 만들기, 인과추론 번역 용어와 정오표, 『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음을 연재별로 모았습니다.">
+<meta property="og:title" content="인과추론·실험 연재 글 | Causal Inference Hub">
+<meta property="og:description" content="가짜연구소 인과추론팀이 쓰는 인과추론과 온라인 실험 글 13편. 실험 문화 만들기, 인과추론 번역 용어와 정오표, 『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음을 연재별로 모았습니다.">
+<meta property="og:image" content="https://causalinferencelab.github.io/assets/img/og-hub.png">
+<meta property="og:url" content="https://causalinferencelab.github.io/articles/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causal Inference Hub">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://causalinferencelab.github.io/articles/">
+<link rel="icon" href="/assets/img/team-mark.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-/uC/GIvKJ/9RN6i1izHoBY9ubYo60OAsQRNQ3NRFiNsN+N/MVQJHD5OYcZz6wvwn" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/hub.css?v=26a95999">
+<link rel="stylesheet" href="/assets/css/post.css?v=26a95999">
+<base href="/">
+<link rel="alternate" type="application/rss+xml" title="Causal Inference Hub 연재" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://causalinferencelab.github.io/articles/", "url": "https://causalinferencelab.github.io/articles/", "name": "연재 글", "description": "가짜연구소 인과추론팀이 쓰는 인과추론과 온라인 실험 글 13편. 실험 문화 만들기, 인과추론 번역 용어와 정오표, 『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음을 연재별로 모았습니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "@id": "https://causalinferencelab.github.io/#org", "name": "가짜연구소 인과추론팀", "url": "https://causalinferencelab.github.io/", "logo": {"@type": "ImageObject", "url": "https://causalinferencelab.github.io/assets/img/team-mark.png"}}, "hasPart": [{"@type": "BlogPosting", "headline": "누구도 시키지 않는데 모두가 실험하는 조직: 실험이 습관이 되는 순간", "url": "https://causalinferencelab.github.io/articles/abcde-07-embeddedness.html", "datePublished": "2026-12-28"}, {"@type": "BlogPosting", "headline": "실험은 많아졌는데, 우리는 더 잘 배우고 있는가", "url": "https://causalinferencelab.github.io/articles/abcde-06-diffusion-2.html", "datePublished": "2026-12-21"}, {"@type": "BlogPosting", "headline": "한 팀의 무기에서 모두의 기본기로: 실험이 조직의 공용어가 되는 순간", "url": "https://causalinferencelab.github.io/articles/abcde-05-diffusion-1.html", "datePublished": "2026-12-14"}, {"@type": "BlogPosting", "headline": "균열을 구조로: 실험이 제품을 만드는 방식이 되는 순간", "url": "https://causalinferencelab.github.io/articles/abcde-04-commitment.html", "datePublished": "2026-12-07"}, {"@type": "BlogPosting", "headline": "한 번의 실험이 조직을 바꾼다: 믿음이 생기는 순간", "url": "https://causalinferencelab.github.io/articles/abcde-03-belief.html", "datePublished": "2026-11-30"}, {"@type": "BlogPosting", "headline": "의견은 넘치는데 왜 아무도 확신하지 못할까", "url": "https://causalinferencelab.github.io/articles/abcde-02-awareness.html", "datePublished": "2026-11-23"}, {"@type": "BlogPosting", "headline": "데이터가 많은데, 왜 결정의 순간엔 망설여질까?", "url": "https://causalinferencelab.github.io/articles/abcde-01-introduction.html", "datePublished": "2026-11-16"}, {"@type": "BlogPosting", "headline": "원서에서 찾은 오류와 처리한 방법", "url": "https://causalinferencelab.github.io/articles/brave-true-errata-03.html", "datePublished": "2026-11-09"}, {"@type": "BlogPosting", "headline": "처치군이 아니라 실험군: 번역하며 정한 인과추론 용어", "url": "https://causalinferencelab.github.io/articles/brave-true-terms-02.html", "datePublished": "2026-11-02"}, {"@type": "BlogPosting", "headline": "『Brave & True』 한국어판, 웹북으로 다시 엽니다", "url": "https://causalinferencelab.github.io/articles/brave-true-webbook-01.html", "datePublished": "2026-10-26"}, {"@type": "BlogPosting", "headline": "실무에 인과추론을 적용하기 위한 험난한 여정", "url": "https://causalinferencelab.github.io/articles/book-epilogue-01.html", "datePublished": "2024-03-18"}, {"@type": "BlogPosting", "headline": "『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음", "url": "https://causalinferencelab.github.io/articles/book-references.html", "datePublished": "2024-03-11"}, {"@type": "BlogPosting", "headline": "『실무로 통하는 인과추론 with 파이썬』 출간 안내", "url": "https://causalinferencelab.github.io/articles/book-release.html", "datePublished": "2024-03-05"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Causal Inference Hub", "item": "https://causalinferencelab.github.io/"}, {"@type": "ListItem", "position": 2, "name": "연재 글", "item": "https://causalinferencelab.github.io/articles/"}]}]}</script>
+</head>
+<body class="bpage">
+<a class="skip" href="/articles/#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="Causal Inference Hub 처음으로"><img class="brand-logo" src="/assets/img/team-mark.png" alt="" width="34" height="34"><span class="brand-text"><span class="brand-name">Causal Inference Hub</span><span class="brand-sub">가짜연구소 인과추론팀</span></span></a>
+    <nav class="site-nav" aria-label="주요 메뉴"><a href="/#curriculum" class="stn s-main">커리큘럼</a><a href="/lounge.html" class="stn s-lounge">커뮤니티</a><a href="/about.html" class="stn s-ml">소개</a><a href="/library.html" class="stn s-topics">자료실</a></nav>
+    <a class="hdr-ev" id="hdr-event" hidden></a>
+    <button type="button" class="pass-btn" data-passport aria-label="활동 여권 열기">여권 <b data-passport-count>0/9</b></button>
+  </div>
+</header>
+<main id="main" class="reader ix">
+  <div class="wrap">
+    <header class="ix-top"><h1>연재 글</h1><p>인과추론팀이 쓰는 글입니다. 연재마다 1편부터 순서대로 읽을 수 있습니다. 질문이나 다른 사람의 글은 <a href="/lounge.html">커뮤니티</a>에 있습니다.</p></header>
+    <section class="ix-series" id="series-1"><h2>데이터 기반 의사결정 문화 만들기 <span>7편</span></h2><ol><li><a href="/articles/abcde-01-introduction.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;abcde-01-introduction&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">1편</span><span class="t"><b>데이터가 많은데, 왜 결정의 순간엔 망설여질까?</b><span>서론. 쿠폰을 뿌렸더니 매출이 올랐다는 말을 믿어도 될까요? 데이터는 많은데 결정 앞에서 망설이는 이유와, 실험 문화를 다섯 단계(ABCDE)로 보는 틀을 소개합니다.</span></span><span class="d"><time datetime="2026-11-16">2026.11.16</time><span>약 5분</span></span></a></li><li><a href="/articles/abcde-02-awareness.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;abcde-02-awareness&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">2편</span><span class="t"><b>의견은 넘치는데 왜 아무도 확신하지 못할까</b><span>Awareness 편. 조직이 데이터가 필요하다고 느끼는 순간은 데이터가 부족할 때가 아니라, 회의실에 사실보다 의견이 많다는 걸 알아챌 때입니다.</span></span><span class="d"><time datetime="2026-11-23">2026.11.23</time><span>약 6분</span></span></a></li><li><a href="/articles/abcde-03-belief.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;abcde-03-belief&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">3편</span><span class="t"><b>한 번의 실험이 조직을 바꾼다: 믿음이 생기는 순간</b><span>Belief 편. 거대한 전략보다 작은 실험 하나가 누군가의 확신에 균열을 냅니다. 믿음이 생기는 순간과, 놀라운 결과일수록 먼저 의심해야 하는 이유.</span></span><span class="d"><time datetime="2026-11-30">2026.11.30</time><span>약 5분</span></span></a></li><li><a href="/articles/abcde-04-commitment.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;abcde-04-commitment&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">4편</span><span class="t"><b>균열을 구조로: 실험이 제품을 만드는 방식이 되는 순간</b><span>Commitment 편. 한 사람의 용기로 생긴 균열을 조직의 뼈대로 굳히는 단계. 실험을 자원과 제도, 측정과 인센티브로 약속하는 방법.</span></span><span class="d"><time datetime="2026-12-07">2026.12.07</time><span>약 7분</span></span></a></li><li><a href="/articles/abcde-05-diffusion-1.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;abcde-05-diffusion-1&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">5편</span><span class="t"><b>한 팀의 무기에서 모두의 기본기로: 실험이 조직의 공용어가 되는 순간</b><span>Diffusion 1편. 실험이 데이터팀의 무기에서 모두의 기본기가 될 때 필요한 네 가지: 도구와 표준, 공용어, 교육, 권한과 책임.</span></span><span class="d"><time datetime="2026-12-14">2026.12.14</time><span>약 8분</span></span></a></li><li><a href="/articles/abcde-06-diffusion-2.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;abcde-06-diffusion-2&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">6편</span><span class="t"><b>실험은 많아졌는데, 우리는 더 잘 배우고 있는가</b><span>Diffusion 2편. 실험 수는 확산의 결과일 뿐 목적이 아닙니다. 실험의 숨은 가치는 잘못된 결정을 막는 데 있고, 데이터 조직의 역할도 달라져야 합니다.</span></span><span class="d"><time datetime="2026-12-21">2026.12.21</time><span>약 8분</span></span></a></li><li><a href="/articles/abcde-07-embeddedness.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;abcde-07-embeddedness&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">7편</span><span class="t"><b>누구도 시키지 않는데 모두가 실험하는 조직: 실험이 습관이 되는 순간</b><span>Embeddedness 편. 누가 시키지 않아도 중요한 결정 앞에서 먼저 가설을 세우는 조직. 틀려도 괜찮은 바닥과 리더 자신이라는 벽.</span></span><span class="d"><time datetime="2026-12-28">2026.12.28</time><span>약 7분</span></span></a></li></ol></section><section class="ix-series" id="series-2"><h2>번역 노트: Brave &amp; True 한국어판 <span>3편</span></h2><ol><li><a href="/articles/brave-true-webbook-01.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;brave-true-webbook-01&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">1편</span><span class="t"><b>『Brave &amp; True』 한국어판, 웹북으로 다시 엽니다</b><span>원서 25장과 부록 5편을 모두 옮기고 네 번 검수한 전면 개정, 그리고 새 웹북에서 달라진 점을 정리합니다.</span></span><span class="d"><time datetime="2026-10-26">2026.10.26</time><span>약 4분</span></span></a></li><li><a href="/articles/brave-true-terms-02.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;brave-true-terms-02&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">2편</span><span class="t"><b>처치군이 아니라 실험군: 번역하며 정한 인과추론 용어</b><span>실험군·대조군, 처치효과, 교란 요인, 잠재 결과, 탄력성과 민감도까지. 용어를 어떻게, 왜 정했는지 적습니다.</span></span><span class="d"><time datetime="2026-11-02">2026.11.02</time><span>약 5분</span></span></a></li><li><a href="/articles/brave-true-errata-03.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;brave-true-errata-03&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">3편</span><span class="t"><b>원서에서 찾은 오류와 처리한 방법</b><span>코드 출력과 다른 숫자, 수식과 반대로 말하는 설명. 번역하며 멈춘 곳과 옮긴이 주로 처리한 원칙을 정리합니다.</span></span><span class="d"><time datetime="2026-11-09">2026.11.09</time><span>약 4분</span></span></a></li></ol></section><section class="ix-series" id="series-3"><h2>번역 노트: 실무로 통하는 인과추론 <span>3편</span></h2><ol><li><a href="/articles/book-release.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;book-release&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">1편</span><span class="t"><b>『실무로 통하는 인과추론 with 파이썬』 출간 안내</b><span>한국의 데이터 실무자를 위한 인과추론 첫 기본서를 소개합니다.</span></span><span class="d"><time datetime="2024-03-05">2024.03.05</time><span>약 5분</span></span></a></li><li><a href="/articles/book-references.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;book-references&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">2편</span><span class="t"><b>『실무로 통하는 인과추론 with 파이썬』 논문·자료 모음</b><span>장별로 참고한 논문과 더 읽을 자료를 정리했습니다.</span></span><span class="d"><time datetime="2024-03-11">2024.03.11</time></span></a></li><li><a href="/articles/book-epilogue-01.html" data-event="read_post" data-event-params='{&quot;post&quot;: &quot;book-epilogue-01&quot;, &quot;placement&quot;: &quot;article_index&quot;}'>
+          <span class="n">3편</span><span class="t"><b>실무에 인과추론을 적용하기 위한 험난한 여정</b><span>번역서 에필로그에 담은 5단계 여정을 프라임 카드 사례로 풀어 씁니다.</span></span><span class="d"><time datetime="2024-03-18">2024.03.18</time><span>약 5분</span></span></a></li></ol></section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div><p class="footer-brand">가짜연구소 인과추론팀</p><p>고칠 곳을 찾으셨다면 <a href="https://github.com/CausalInferenceLab/CausalInferenceLab.github.io/issues" target="_blank" rel="noopener">이슈</a>로 알려 주세요.</p></div>
+    <ul class="footer-links"><li><a href="/">허브</a></li><li><a href="/articles/">연재 글</a></li><li><a href="/topics/">주제별 자료</a></li><li><a href="/topics/glossary.html">용어집</a></li><li><a href="/builders/">Builder</a></li><li><a href="https://github.com/CausalInferenceLab" target="_blank" rel="noopener">GitHub</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/track.js?v=26a95999" defer></script>
+<script src="/assets/js/passport.js?v=26a95999" defer></script>
+<script src="/assets/js/header.js?v=26a95999" defer></script>
+<script src="/assets/js/post.js?v=26a95999" defer></script>
+<script src="/assets/js/experiment.js?v=26a95999" defer></script>
+<script src="/assets/js/helper.js?v=26a95999" defer></script>
+</body>
+</html>
